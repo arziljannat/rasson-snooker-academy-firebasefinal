@@ -653,11 +653,14 @@ if (ROLE !== "admin") {
 
         if (!name) return alert("Enter table name");
 
+        // Pool tables always use Rs. 7 per minute for both rate options.
+        const isPoolTable = /^pools?\b/i.test(name);
+
         // 🔥 FIREBASE SAVE
         await addDoc(collection(window.db, "tables"), {
             table_id: name,
-            frame_rate: Number(frame) || 8,
-            century_rate: Number(cen) || 10,
+            frame_rate: isPoolTable ? 7 : (Number(frame) || 8),
+            century_rate: isPoolTable ? 7 : (Number(cen) || 10),
             branch: BRANCH
         });
 
@@ -1875,23 +1878,26 @@ function runTimer(id) {
 
     t.playSeconds = Math.floor((Date.now() - t.checkinTime) / 1000);
 
-    // FIXED BILLING
-    const rate = t.selectedRate || (
-    t.playType === "century"
-        ? t.centuryRate
-        : t.frameRate
-);
-// 🔥 MINIMUM 10 MINUTES BILLING
-let chargeMinutes = Math.ceil(t.playSeconds / 60);
+    const isPoolTable = /^pools?\b/i.test(String(t.name || ""));
+    const chargeMinutes = Math.ceil(t.playSeconds / 60);
 
-// ✅ minimum 10 minutes
-if (chargeMinutes < 10) {
-    chargeMinutes = 10;
-}
-
-let rawAmount = chargeMinutes * rate;
-
-t.liveAmount = smartRoundAmount(rawAmount);
+    if (isPoolTable) {
+        // Pool: Rs. 100 minimum for the first 15 minutes.
+        // After 15 minutes, add Rs. 7 per extra minute, then apply normal rounding.
+        const poolBillMinutes = Math.max(15, chargeMinutes);
+        const rawAmount = 100 + Math.max(0, poolBillMinutes - 15) * 7;
+        t.liveAmount = smartRoundAmount(rawAmount);
+    } else {
+        // Existing Table and Room billing remains unchanged: 10-minute minimum.
+        const rate = t.selectedRate || (
+            t.playType === "century"
+                ? t.centuryRate
+                : t.frameRate
+        );
+        const billMinutes = Math.max(10, chargeMinutes);
+        const rawAmount = billMinutes * rate;
+        t.liveAmount = smartRoundAmount(rawAmount);
+    }
 
 
     updateDisplay(id);
