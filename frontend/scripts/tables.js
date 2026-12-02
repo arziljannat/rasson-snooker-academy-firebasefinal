@@ -3889,30 +3889,6 @@ async function openShiftSummary() {
     let s2 = shift2 ? { ...shift2 } : null;
 
     const now = Date.now();
-    const formatSnapshotClock = timestamp => timestamp
-        ? new Date(timestamp).toLocaleTimeString("en-PK", {
-            timeZone: "Asia/Karachi",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true
-        })
-        : "--:--";
-    const snapshotWatermarkLines = [String(BRANCH || "RASSON").toUpperCase()];
-    [s1, s2].forEach((shift, index) => {
-        if (!shift) return;
-        const shiftName = "SHIFT " + (index + 1);
-        const closeIsRunning = String(shift.closeTime || "").toLowerCase() === "running";
-        snapshotWatermarkLines.push(
-            shiftName,
-            "OPEN " + formatSnapshotClock(shift.startMs),
-            "CLOSE " + (closeIsRunning ? "RUNNING" : formatSnapshotClock(shift.endMs))
-        );
-    });
-    if (shiftWatermarkBox) {
-        shiftWatermarkBox.dataset.shiftArt = snapshotWatermarkLines.join("\\n");
-    }
-
-
     // ==========================================
     // SHIFT 1 NOT CLOSED YET
     // SHOW LIVE SHIFT 1
@@ -4135,6 +4111,30 @@ liveData.closingCash =
 
             ...liveData
         };
+    }
+
+
+    const formatSnapshotClock = timestamp => timestamp
+        ? new Date(timestamp).toLocaleTimeString("en-PK", {
+            timeZone: "Asia/Karachi",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        })
+        : "--:--";
+    const snapshotWatermarkLines = [String(BRANCH || "RASSON").toUpperCase()];
+    [s1, s2].forEach((shift, index) => {
+        if (!shift) return;
+        const shiftName = "SHIFT " + (index + 1);
+        const closeIsRunning = String(shift.closeTime || "").toLowerCase() === "running";
+        snapshotWatermarkLines.push(
+            shiftName,
+            "OPEN " + formatSnapshotClock(shift.startMs),
+            "CLOSE " + (closeIsRunning ? "RUNNING" : formatSnapshotClock(shift.endMs))
+        );
+    });
+    if (shiftWatermarkBox) {
+        shiftWatermarkBox.dataset.shiftArt = snapshotWatermarkLines.join("\n");
     }
 
 
