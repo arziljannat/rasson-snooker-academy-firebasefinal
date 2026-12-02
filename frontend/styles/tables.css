@@ -6298,3 +6298,125 @@ and (max-width: 900px) {
         overflow: auto !important;
     }
 }
+
+
+/* TABLE HISTORY — FIT EVERYTHING WITHOUT HORIZONTAL SCROLL */
+#tableHistoryPopup .popup-box {
+    width: 98vw !important;
+    max-width: 1800px !important;
+    box-sizing: border-box !important;
+    padding: 18px 20px !important;
+    align-items: stretch !important;
+    overflow-x: hidden !important;
+}
+#tableHistoryPopup > .popup-box > label {
+    display: block !important;
+    width: 100% !important;
+    margin: 5px auto 3px !important;
+    text-align: center !important;
+}
+#tableHistoryPopup #tableHistoryDateSelect,
+#tableHistoryPopup #tableHistoryTableSelect {
+    display: block !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 3px auto 9px !important;
+    padding: 7px 30px 7px 12px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+#tableHistoryPopup .history-summary-counters {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 9px !important;
+    margin: 10px auto 15px !important;
+    box-sizing: border-box !important;
+}
+#tableHistoryPopup .history-summary-box {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 8px !important;
+}
+#tableHistoryPopup .history-line {
+    min-width: 0 !important;
+    gap: 4px !important;
+}
+#tableHistoryPopup .history-line span {
+    font-size: 11px !important;
+}
+#tableHistoryPopup .history-line strong {
+    font-size: 16px !important;
+}
+#tableHistoryPopup .history-money {
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
+#tableHistoryPopup .table-mobile-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+#tableHistoryPopup .history-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+#tableHistoryPopup .history-table th,
+#tableHistoryPopup .history-table td {
+    min-width: 0 !important;
+    padding: 8px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+#tableHistoryPopup .history-table th:nth-child(1),
+#tableHistoryPopup .history-table td:nth-child(1) { width: 4% !important; }
+#tableHistoryPopup .history-table th:nth-child(2),
+#tableHistoryPopup .history-table td:nth-child(2),
+#tableHistoryPopup .history-table th:nth-child(3),
+#tableHistoryPopup .history-table td:nth-child(3) { width: 13% !important; }
+#tableHistoryPopup .history-table th:nth-child(4),
+#tableHistoryPopup .history-table td:nth-child(4) { width: 7% !important; }
+#tableHistoryPopup .history-table th:nth-child(5),
+#tableHistoryPopup .history-table td:nth-child(5) { width: 6% !important; }
+#tableHistoryPopup .history-table th:nth-child(6),
+#tableHistoryPopup .history-table td:nth-child(6),
+#tableHistoryPopup .history-table th:nth-child(7),
+#tableHistoryPopup .history-table td:nth-child(7),
+#tableHistoryPopup .history-table th:nth-child(8),
+#tableHistoryPopup .history-table td:nth-child(8),
+#tableHistoryPopup .history-table th:nth-child(9),
+#tableHistoryPopup .history-table td:nth-child(9),
+#tableHistoryPopup .history-table th:nth-child(10),
+#tableHistoryPopup .history-table td:nth-child(10) { width: 8% !important; }
+#tableHistoryPopup .history-table th:nth-child(11),
+#tableHistoryPopup .history-table td:nth-child(11),
+#tableHistoryPopup .history-table th:nth-child(12),
+#tableHistoryPopup .history-table td:nth-child(12) { width: 5% !important; }
+#tableHistoryPopup .popup-buttons {
+    width: 100% !important;
+    text-align: center !important;
+}
+@media screen and (max-width: 900px) {
+    #tableHistoryPopup .history-summary-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    #tableHistoryPopup .history-table th,
+    #tableHistoryPopup .history-table td {
+        font-size: 9px !important;
+        padding: 6px 2px !important;
+    }
+}
