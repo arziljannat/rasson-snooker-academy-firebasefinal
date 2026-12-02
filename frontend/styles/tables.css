@@ -5960,3 +5960,40 @@ and (max-width: 900px) {
         font-size: 24px !important;
     }
 }
+
+
+/* DAY HISTORY — INDIVIDUAL CENTERED WATERMARKS INSIDE EACH SUMMARY BOX */
+#dayHistoryPopup .summary-box {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+}
+#dayHistoryPopup .summary-box::before {
+    content: attr(data-day-summary-art) !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 50% 8px auto !important;
+    transform: translateY(-50%) rotate(-6deg) !important;
+    display: block !important;
+    width: calc(100% - 16px) !important;
+    color: rgba(226,193,126,.14) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(32px, 5vw, 68px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .09em !important;
+    line-height: 1.12 !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    text-shadow: 0 0 18px rgba(226,193,126,.14), 0 0 35px rgba(0,255,204,.09) !important;
+}
+#dayHistoryPopup .summary-box > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+@media (max-width: 700px) {
+    #dayHistoryPopup .summary-box::before {
+        font-size: 30px !important;
+    }
+}
