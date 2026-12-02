@@ -3850,9 +3850,9 @@ async function openShiftSummary() {
     let title = document.getElementById("shiftSummaryTitle");
 
     // Visual-only branch watermark for the Shift Snapshot popup.
-    const shiftPopupBox = document.querySelector("#shiftSummaryPopup .popup-box");
-    if (shiftPopupBox) {
-        shiftPopupBox.dataset.shiftArt =
+    const shiftWatermarkBox = document.querySelector("#shiftSummaryPopup .popup-box");
+    if (shiftWatermarkBox) {
+        shiftWatermarkBox.dataset.shiftArt =
             String(BRANCH || "RASSON").toUpperCase() + " • SHIFT SNAPSHOT";
     }
 
