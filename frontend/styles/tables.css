@@ -4350,3 +4350,299 @@ and (max-width: 900px) {
         font-size: 22px !important;
     }
 }
+
+
+/* =========================================================
+   RASSON LUXURY HISTORY POPUP — REFINED NAV + DATA UI
+   Scoped only to the individual Table History popup.
+========================================================= */
+
+/* Keep the arrows close to the title instead of at popup edges. */
+#historyPopup .history-heading-nav {
+    display: flex !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 13px !important;
+    margin: 0 auto 25px !important;
+}
+
+#historyPopup .history-heading-nav #historyTableTitle {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: min(70vw, 760px) !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    font-size: clamp(25px, 2.2vw, 36px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    color: #fff !important;
+    text-shadow: 0 0 8px rgba(0,255,204,.55), 0 0 20px rgba(0,255,204,.18) !important;
+}
+
+#historyPopup .history-nav-arrow {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    border: 1px solid rgba(232,196,112,.95) !important;
+    border-radius: 13px !important;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.13), transparent 42%),
+        linear-gradient(135deg, #25332e 0%, #111a17 52%, #302416 100%) !important;
+    color: #f6d88f !important;
+    font-size: 34px !important;
+    box-shadow:
+        0 0 7px rgba(0,255,204,.24),
+        0 0 15px rgba(220,181,94,.24),
+        inset 0 1px 0 rgba(255,255,255,.2),
+        inset 0 -4px 8px rgba(0,0,0,.45) !important;
+}
+
+#historyPopup .history-nav-arrow:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.07) !important;
+    border-color: #00ffd0 !important;
+    color: #fff !important;
+    box-shadow:
+        0 0 12px rgba(0,255,204,.65),
+        0 0 24px rgba(220,181,94,.4),
+        inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+/* Richer, consistent summary cards. */
+#historyPopup .history-summary-counters {
+    gap: 12px !important;
+    margin: 0 auto 18px !important;
+    width: min(100%, 1120px) !important;
+}
+
+#historyPopup .history-summary-box {
+    position: relative !important;
+    overflow: hidden !important;
+    min-height: 142px !important;
+    padding: 15px 14px !important;
+    border-radius: 16px !important;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.012) 58%),
+        #0c1714 !important;
+    backdrop-filter: blur(8px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.09),
+        0 8px 22px rgba(0,0,0,.28) !important;
+    transition: transform .2s ease, box-shadow .2s ease !important;
+}
+
+#historyPopup .history-summary-box:hover {
+    transform: translateY(-3px) !important;
+}
+
+#historyPopup .history-summary-box.green {
+    border: 1px solid rgba(0,255,145,.85) !important;
+    box-shadow: 0 0 13px rgba(0,255,145,.15), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+#historyPopup .history-summary-box.gold {
+    border: 1px solid rgba(255,211,91,.9) !important;
+    box-shadow: 0 0 13px rgba(255,211,91,.15), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+#historyPopup .history-summary-box.red {
+    border: 1px solid rgba(255,91,105,.9) !important;
+    box-shadow: 0 0 13px rgba(255,91,105,.15), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+#historyPopup .history-title {
+    margin-bottom: 11px !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px !important;
+    color: #f5f7f6 !important;
+}
+
+#historyPopup .history-line {
+    margin: 5px 0 !important;
+}
+
+#historyPopup .history-line span {
+    color: #cbd6d1 !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+}
+
+#historyPopup .history-line strong {
+    color: #42ffcf !important;
+    font-size: 17px !important;
+    text-shadow: 0 0 9px rgba(0,255,204,.48) !important;
+}
+
+#historyPopup .history-money {
+    margin-top: 4px !important;
+    color: #52f5b5 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    text-shadow: 0 0 8px rgba(0,255,145,.25) !important;
+}
+
+#historyPopup .history-summary-box hr {
+    border-top: 1px solid rgba(255,255,255,.13) !important;
+    margin: 9px 0 !important;
+}
+
+/* Premium table frame, readable headers and restrained row highlights. */
+#historyPopup .table-mobile-wrapper {
+    border: 1px solid rgba(119,167,150,.2) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(0,0,0,.12)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 10px 26px rgba(0,0,0,.22) !important;
+}
+
+#historyPopup .history-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+#historyPopup .history-table thead {
+    background: linear-gradient(180deg, #10211c, #08130f) !important;
+}
+
+#historyPopup .history-table thead th {
+    padding: 16px 12px !important;
+    color: #54ffe5 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    letter-spacing: .35px !important;
+    border-bottom: 1px solid rgba(0,255,180,.65) !important;
+    text-shadow: 0 0 8px rgba(0,255,204,.22) !important;
+}
+
+#historyPopup .history-table tbody td {
+    padding: 15px 12px !important;
+    color: #edf5f1 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid rgba(255,255,255,.055) !important;
+}
+
+#historyPopup .history-table tbody tr:nth-child(odd) {
+    background: rgba(255,255,255,.025) !important;
+}
+
+#historyPopup .history-table tbody tr:nth-child(even) {
+    background: rgba(0,255,145,.035) !important;
+}
+
+#historyPopup .history-table tbody tr:hover {
+    background: rgba(0,255,190,.09) !important;
+}
+
+#historyPopup .history-table .paid,
+#historyPopup .history-table .unpaid {
+    display: inline-block !important;
+    min-width: 66px !important;
+    padding: 7px 13px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: .55px !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,.22) !important;
+}
+
+#historyPopup .history-table .paid {
+    background: linear-gradient(135deg, #00e890, #00a96b) !important;
+    color: #03150e !important;
+}
+
+#historyPopup .history-table .unpaid {
+    background: linear-gradient(135deg, #ff6878, #d92e48) !important;
+    color: #fff !important;
+}
+
+#historyPopup .history-table input[type="checkbox"] {
+    accent-color: #00eeb0 !important;
+    transform: scale(1.2) !important;
+}
+
+/* Footer actions match the same luxury finish. */
+#historyPopup .popup-buttons {
+    gap: 16px !important;
+    margin-top: 17px !important;
+}
+
+#historyPopup .popup-buttons button {
+    min-height: 44px !important;
+    padding: 10px 24px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    letter-spacing: .25px !important;
+    background: linear-gradient(135deg, rgba(0,255,170,.16), rgba(0,100,75,.12)) !important;
+    box-shadow: 0 0 12px rgba(0,255,170,.18), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+
+#historyPopup #closeHistoryBtn {
+    background: linear-gradient(135deg, rgba(255,75,90,.18), rgba(100,15,25,.2)) !important;
+    border-color: rgba(255,92,105,.9) !important;
+    box-shadow: 0 0 12px rgba(255,75,90,.2), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+
+@media screen and (max-width: 900px) {
+    #historyPopup .history-summary-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+    }
+    #historyPopup .history-summary-box:last-child {
+        grid-column: auto !important;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #historyPopup .history-heading-nav {
+        gap: 8px !important;
+        margin-bottom: 17px !important;
+    }
+    #historyPopup .history-heading-nav #historyTableTitle {
+        font-size: 21px !important;
+        letter-spacing: .4px !important;
+        max-width: calc(100vw - 150px) !important;
+    }
+    #historyPopup .history-nav-arrow {
+        flex-basis: 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+        font-size: 29px !important;
+    }
+    #historyPopup .history-summary-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+    }
+    #historyPopup .history-summary-box {
+        min-height: 118px !important;
+        padding: 11px 10px !important;
+    }
+    #historyPopup .history-title {
+        font-size: 11px !important;
+    }
+    #historyPopup .history-line span {
+        font-size: 11px !important;
+    }
+    #historyPopup .history-line strong {
+        font-size: 15px !important;
+    }
+    #historyPopup .history-money {
+        font-size: 12px !important;
+    }
+    #historyPopup .popup-buttons {
+        flex-wrap: wrap !important;
+        gap: 9px !important;
+    }
+    #historyPopup .popup-buttons button {
+        min-height: 40px !important;
+        padding: 8px 13px !important;
+        font-size: 12px !important;
+    }
+}
