@@ -2893,6 +2893,26 @@ async function markSelectedHistoryPaid(tableId, indexes) {
 
 
 
+ /******************************************************
+ * NAVIGATE BETWEEN TABLE HISTORY POPUPS
+ ******************************************************/
+async function navigateHistoryTable(direction) {
+    const orderedTables = sortGameBillLocations(
+        tables.map(table => ({ table_id: table.name, table }))
+    ).map(item => item.table);
+
+    const currentIndex = orderedTables.findIndex(
+        table => String(table.id) === String(window.currentHistoryTableId)
+    );
+
+    if (currentIndex < 0) return;
+
+    const nextIndex = currentIndex + Number(direction);
+    if (nextIndex < 0 || nextIndex >= orderedTables.length) return;
+
+    await openHistory(orderedTables[nextIndex].id);
+}
+
 /******************************************************
  * OPEN HISTORY POPUP (FULL FIX)
  ******************************************************/
@@ -2904,6 +2924,12 @@ async function openHistory(id) {
 
     let t = tables.find(x => String(x.id) === String(id));
 
+    if (!t) {
+        alert("Table history not found ❌");
+        return;
+    }
+
+    window.currentHistoryTableId = String(id);
 
         // ==========================================
     // HISTORY SUMMARY COUNTERS
@@ -3050,6 +3076,26 @@ document.getElementById("historyShift2UnpaidAmount").textContent =
     let body = document.getElementById("historyTableBody");
   document.getElementById("historyTableTitle").innerText =
 `History - ${t.name}`;
+
+    const historyNavTables = sortGameBillLocations(
+        tables.map(table => ({ table_id: table.name, table }))
+    ).map(item => item.table);
+    const historyNavIndex = historyNavTables.findIndex(
+        table => String(table.id) === String(id)
+    );
+    const previousHistoryButton = document.getElementById("historyPrevTableBtn");
+    const nextHistoryButton = document.getElementById("historyNextTableBtn");
+
+    if (previousHistoryButton) {
+        previousHistoryButton.disabled = historyNavIndex <= 0;
+        previousHistoryButton.onclick = () => navigateHistoryTable(-1);
+    }
+    if (nextHistoryButton) {
+        nextHistoryButton.disabled =
+            historyNavIndex < 0 || historyNavIndex >= historyNavTables.length - 1;
+        nextHistoryButton.onclick = () => navigateHistoryTable(1);
+    }
+
     body.innerHTML = "";
 
     // 🔥 LATEST CHECKOUT FIRST
