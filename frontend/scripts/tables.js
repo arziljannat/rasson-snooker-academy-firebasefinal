@@ -7937,7 +7937,8 @@ dateSel.innerHTML += `<option value="${i}">${operationalDate.getFullYear()}-${St
         .join("");
 
     document.getElementById("tableHistoryBranch").innerText =
-        "Branch: " + (BRANCH || "Rasson1");
+        (BRANCH || "Rasson1").toUpperCase().replace(/([A-Z]+)([0-9]+)/, "$1 $2") +
+        "  •  TABLE PERFORMANCE RECORD";
 
     loadSelectedTableHistory();
 
