@@ -7184,8 +7184,8 @@ async function loadDaySummaryFirebase() {
 
         dayHistoryBox.dataset.dayHistoryArt =
             String(BRANCH || "RASSON").toUpperCase() +
-            "\\n" + dateLabel +
-            "\\n" + startLabel + " – " + endLabel;
+            "\n" + dateLabel +
+            "\n" + startLabel + " – " + endLabel;
     }
 
     // Load historical table-wise GAME bills for the selected operational day.
