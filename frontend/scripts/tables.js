@@ -3853,7 +3853,7 @@ async function openShiftSummary() {
     const shiftWatermarkBox = document.querySelector("#shiftSummaryPopup .popup-box");
     if (shiftWatermarkBox) {
         shiftWatermarkBox.dataset.shiftArt =
-            String(BRANCH || "RASSON").toUpperCase() + " • SHIFT SNAPSHOT";
+            String(BRANCH || "RASSON").toUpperCase() + "\nSHIFT\nSNAPSHOT";
     }
 
     // ==========================================
