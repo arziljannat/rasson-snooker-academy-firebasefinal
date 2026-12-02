@@ -5731,3 +5731,112 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* =========================================================
+   DAY HISTORY — PREMIUM SUMMARY TYPOGRAPHY + SHIFT BILL WATERMARKS
+   Visual-only styling. No totals or calculations changed.
+========================================================= */
+#dayHistoryPopup .summary-box {
+    padding: 18px 20px !important;
+    border: 1px solid rgba(218,185,119,.62) !important;
+    border-radius: 20px !important;
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(0,255,204,.085), transparent 44%),
+        linear-gradient(135deg, rgba(13,29,24,.96), rgba(7,15,13,.94) 58%, rgba(28,23,14,.88)) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.30), 0 0 20px rgba(0,255,190,.07), inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+#dayHistoryPopup .summary-heading {
+    margin: 0 0 15px !important;
+    padding: 13px 16px !important;
+    border: 1px solid rgba(218,185,119,.38) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(100deg, rgba(218,185,119,.13), rgba(0,255,195,.075)) !important;
+    color: #ffe8b2 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(18px, 1.7vw, 23px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .045em !important;
+    text-shadow: 0 0 12px rgba(218,185,119,.2) !important;
+}
+#dayHistoryPopup .summary-section-title {
+    margin: 15px 0 7px !important;
+    padding: 10px 14px !important;
+    border: 1px solid rgba(218,185,119,.22) !important;
+    border-left: 4px solid #d8b76a !important;
+    border-radius: 10px !important;
+    background: linear-gradient(100deg, rgba(218,185,119,.11), rgba(0,255,195,.065)) !important;
+    color: #8fffe0 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    letter-spacing: .045em !important;
+    text-transform: uppercase !important;
+}
+#dayHistoryPopup .summary-row {
+    padding: 10px 13px !important;
+    border-bottom: 1px solid rgba(255,255,255,.065) !important;
+    border-radius: 7px !important;
+    color: #eaf2ec !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+}
+#dayHistoryPopup .summary-row span:first-child {
+    color: #d9e5dd !important;
+    font-weight: 650 !important;
+}
+#dayHistoryPopup .summary-row span:last-child {
+    color: #8fffe0 !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    font-variant-numeric: tabular-nums !important;
+    text-shadow: 0 0 10px rgba(0,255,204,.16) !important;
+}
+#dayHistoryPopup .summary-row.total {
+    margin-top: 5px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    border: 1px solid rgba(218,185,119,.28) !important;
+    background: linear-gradient(90deg, rgba(218,185,119,.10), rgba(0,255,195,.065)) !important;
+    color: #ffe8b2 !important;
+    font-size: 15px !important;
+}
+#dayHistoryPopup .day-history-game-breakdown::before {
+    content: attr(data-shift-watermark) !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 18% 0 auto !important;
+    display: block !important;
+    width: 100% !important;
+    color: rgba(226,193,126,.15) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(25px, 4.2vw, 58px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .08em !important;
+    line-height: 1.18 !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    overflow-wrap: anywhere !important;
+    transform: rotate(-7deg) !important;
+    pointer-events: none !important;
+    text-shadow: 0 0 18px rgba(226,193,126,.12), 0 0 35px rgba(0,255,204,.08) !important;
+}
+#dayHistoryPopup .day-history-game-breakdown > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+#dayHistoryPopup .day-history-game-breakdown .table-mobile-wrapper {
+    position: relative !important;
+    z-index: 1 !important;
+}
+@media (max-width: 700px) {
+    #dayHistoryPopup .summary-box {
+        padding: 13px 10px !important;
+    }
+    #dayHistoryPopup .summary-heading {
+        font-size: 17px !important;
+    }
+    #dayHistoryPopup .summary-row,
+    #dayHistoryPopup .summary-row span:last-child {
+        font-size: 12px !important;
+    }
+}
