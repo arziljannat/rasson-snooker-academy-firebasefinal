@@ -5874,10 +5874,19 @@ and (max-width: 900px) {
     height: auto !important;
     max-height: none !important;
 }
-#shiftSummaryPopup #shiftSnapshotSection .table-mobile-wrapper,
-#shiftSummaryPopup #shiftSnapshotSection table,
-#shiftSummaryPopup #shiftSummaryBody {
+#shiftSummaryPopup #shiftSnapshotSection .table-mobile-wrapper {
+    display: block !important;
+    visibility: visible !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection table {
     display: table !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+#shiftSummaryPopup #shiftSummaryBody {
+    display: table-row-group !important;
     visibility: visible !important;
     opacity: 1 !important;
 }
