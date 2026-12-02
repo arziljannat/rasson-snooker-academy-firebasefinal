@@ -5478,3 +5478,143 @@ and (max-width: 900px) {
         padding: 8px 3px !important;
     }
 }
+
+
+/* =========================================================
+   RASSON SIGNATURE — DAY HISTORY WATERMARK THEME
+   Visual-only styling; summary values and calculations untouched.
+========================================================= */
+#dayHistoryPopup .popup-box {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow-x: hidden !important;
+    border: 1px solid rgba(211,178,111,.8) !important;
+    border-radius: 25px !important;
+    background:
+        radial-gradient(ellipse at 50% -18%, rgba(0,255,202,.15), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(188,145,72,.11), transparent 38%),
+        linear-gradient(145deg, #0c1714 0%, #07100e 48%, #101a15 100%) !important;
+    box-shadow:
+        0 0 0 1px rgba(0,255,190,.15),
+        0 0 38px rgba(0,255,180,.12),
+        0 0 65px rgba(0,0,0,.65),
+        inset 0 1px 0 rgba(255,255,255,.1),
+        inset 0 0 65px rgba(0,0,0,.3) !important;
+}
+
+#dayHistoryPopup .popup-box::before {
+    content: attr(data-day-history-art) !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    top: 29% !important;
+    left: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    color: rgba(226,193,126,.17) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(36px, 6.2vw, 92px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .1em !important;
+    line-height: 1.04 !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    overflow-wrap: anywhere !important;
+    transform: rotate(-7deg) !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    text-shadow: 0 0 18px rgba(226,193,126,.14), 0 0 42px rgba(0,255,204,.11) !important;
+}
+
+#dayHistoryPopup .popup-box::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 12px !important;
+    border: 1px solid rgba(211,178,111,.13) !important;
+    border-radius: 17px !important;
+    background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.012) 19px 20px, transparent 21px 38px) !important;
+    pointer-events: none !important;
+}
+
+#dayHistoryPopup .popup-box > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+#dayHistoryPopup .popup-box > h2 {
+    color: #fff4d8 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(26px, 2.3vw, 36px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .06em !important;
+    text-align: center !important;
+    text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 13px rgba(0,255,204,.22), 0 0 24px rgba(213,177,106,.16) !important;
+    padding: 8px 15px !important;
+    border: 1px solid rgba(218,185,119,.28) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(110deg, rgba(218,185,119,.07), rgba(0,255,195,.055), rgba(218,185,119,.07)) !important;
+}
+
+#dayHistoryPopup .day-history-main-heading {
+    color: #f0d79e !important;
+    border: 1px solid rgba(218,185,119,.58) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(110deg, rgba(218,185,119,.09), rgba(0,255,195,.06), rgba(218,185,119,.09)) !important;
+    box-shadow: 0 0 15px rgba(0,255,180,.09), inset 0 1px 0 rgba(255,255,255,.07) !important;
+    text-shadow: 0 0 10px rgba(218,185,119,.2) !important;
+}
+
+#dayHistoryPopup .summary-box {
+    position: relative !important;
+    z-index: 1 !important;
+    border: 1px solid rgba(218,185,119,.48) !important;
+    border-radius: 18px !important;
+    background: rgba(5,14,12,.28) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 28px rgba(0,0,0,.18) !important;
+    backdrop-filter: blur(1.5px) !important;
+    -webkit-backdrop-filter: blur(1.5px) !important;
+}
+
+#dayHistoryPopup .summary-heading {
+    color: #fff0c9 !important;
+    border-bottom-color: rgba(218,185,119,.65) !important;
+    text-shadow: 0 0 12px rgba(0,255,204,.2), 0 0 12px rgba(218,185,119,.18) !important;
+}
+
+#dayHistoryPopup .summary-section-title {
+    color: #f0d79e !important;
+    border-left-color: #d8b76a !important;
+    background: linear-gradient(90deg, rgba(218,185,119,.12), rgba(0,255,195,.045)) !important;
+}
+
+#dayHistoryPopup .summary-row {
+    color: #e8eee8 !important;
+    border-bottom: 1px solid rgba(255,255,255,.045) !important;
+}
+
+#dayHistoryPopup .summary-row span:last-child {
+    color: #8fffe0 !important;
+    text-shadow: 0 0 8px rgba(0,255,204,.12) !important;
+}
+
+#dayHistoryPopup .summary-row.total {
+    border-top: 1px solid rgba(218,185,119,.55) !important;
+    color: #fff0c9 !important;
+    background: rgba(218,185,119,.075) !important;
+    border-radius: 9px !important;
+}
+
+#dayHistoryPopup .table-mobile-wrapper {
+    position: relative !important;
+    z-index: 1 !important;
+    border: 1px solid rgba(218,185,119,.48) !important;
+    border-radius: 17px !important;
+    background: rgba(5,14,12,.22) !important;
+}
+
+#dayHistoryPopup .popup-buttons button {
+    border-radius: 12px !important;
+}
