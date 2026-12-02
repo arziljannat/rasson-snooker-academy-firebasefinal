@@ -5765,8 +5765,8 @@ function buildShiftTableBreakdownHtml(shiftLabel, tableTotals, expenses, shiftOp
         })
         : '--:--';
     const watermarkText = String(shiftLabel || 'SHIFT').toUpperCase() +
-        '\\nOPEN ' + formatShiftClock(shiftOpenMs) +
-        '\\nCLOSE ' + formatShiftClock(shiftCloseMs);
+        '\nOPEN ' + formatShiftClock(shiftOpenMs) +
+        '\nCLOSE ' + formatShiftClock(shiftCloseMs);
     return '<section class="day-history-game-breakdown" data-shift-watermark="' + watermarkText + '" style="margin-top:18px;padding:14px;border:1px solid rgba(0,220,190,.35);border-radius:12px;background:rgba(0,0,0,.16)">' +
       '<h3 style="margin:0 0 10px;color:#20d9c0">' + shiftLabel + ' — Table-wise Game Bill</h3>' +
       '<div class="table-mobile-wrapper"><table class="history-table neon-table"><thead><tr><th>Table</th><th style="text-align:right">Game Bill</th></tr></thead>' +
