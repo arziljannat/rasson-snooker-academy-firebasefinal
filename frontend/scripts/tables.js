@@ -3849,6 +3849,13 @@ async function openShiftSummary() {
     let summaryBody = document.getElementById("shiftSummaryBody");
     let title = document.getElementById("shiftSummaryTitle");
 
+    // Visual-only branch watermark for the Shift Snapshot popup.
+    const shiftPopupBox = document.querySelector("#shiftSummaryPopup .popup-box");
+    if (shiftPopupBox) {
+        shiftPopupBox.dataset.shiftArt =
+            String(BRANCH || "RASSON").toUpperCase() + " • SHIFT SNAPSHOT";
+    }
+
     // ==========================================
     // TITLE / BUTTON
     // ==========================================
