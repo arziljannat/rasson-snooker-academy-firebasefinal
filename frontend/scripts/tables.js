@@ -7756,9 +7756,9 @@ async function loadDaySummaryFirebase() {
     
     // Give each Day History summary its own centered watermark.
     const daySummaryWatermarks = [
-        ["dayShift1Body", "SHIFT 1\\nSUMMARY"],
-        ["dayShift2Body", "SHIFT 2\\nSUMMARY"],
-        ["dayCombinedBody", "COMBINED\\nSUMMARY"]
+        ["dayShift1Body", "SHIFT 1\nSUMMARY"],
+        ["dayShift2Body", "SHIFT 2\nSUMMARY"],
+        ["dayCombinedBody", "COMBINED\nSUMMARY"]
     ];
     daySummaryWatermarks.forEach(([bodyId, watermark]) => {
         const summaryPanel = document.querySelector("#" + bodyId + " .summary-box");
