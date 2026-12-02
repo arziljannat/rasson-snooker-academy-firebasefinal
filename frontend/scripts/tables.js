@@ -7150,6 +7150,44 @@ async function loadDaySummaryFirebase() {
     const s2 = d.shift2 || {};
     const c  = d.combined || {};
 
+    // Visual-only branch/date/operational-time watermark for Day History.
+    const dayHistoryBox = document.querySelector("#dayHistoryPopup .popup-box");
+    if (dayHistoryBox) {
+        const operationalDate = s1.startMs
+            ? new Date(s1.startMs)
+            : new Date(d.date);
+        const dateLabel = Number.isFinite(operationalDate.getTime())
+            ? operationalDate.toLocaleDateString("en-PK", {
+                timeZone: "Asia/Karachi",
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            })
+            : String(d.date || "DATE");
+
+        const startLabel = s1.startMs
+            ? new Date(s1.startMs).toLocaleTimeString("en-PK", {
+                timeZone: "Asia/Karachi",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            })
+            : "--:--";
+        const endLabel = s2.endMs
+            ? new Date(s2.endMs).toLocaleTimeString("en-PK", {
+                timeZone: "Asia/Karachi",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            })
+            : "--:--";
+
+        dayHistoryBox.dataset.dayHistoryArt =
+            String(BRANCH || "RASSON").toUpperCase() +
+            "\\n" + dateLabel +
+            "\\n" + startLabel + " – " + endLabel;
+    }
+
     // Load historical table-wise GAME bills for the selected operational day.
     // This is read-only and follows the same checkout-window rules as Shift Snap.
     const selectedDayId = Number(d.day_id);
