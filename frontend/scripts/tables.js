@@ -3077,6 +3077,15 @@ document.getElementById("historyShift2UnpaidAmount").textContent =
   document.getElementById("historyTableTitle").innerText =
 `History - ${t.name}`;
 
+    // Decorative watermark only: current branch + selected table identity.
+    const historyPopupBox = document.querySelector("#historyPopup .history-popup-box");
+    if (historyPopupBox) {
+        historyPopupBox.setAttribute(
+            "data-history-art",
+            `${BRANCH || "Rasson"}  •  ${t.name || "Table"}`.toUpperCase()
+        );
+    }
+
     const historyNavTables = sortGameBillLocations(
         tables.map(table => ({ table_id: table.name, table }))
     ).map(item => item.table);
