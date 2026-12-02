@@ -6228,3 +6228,73 @@ and (max-width: 900px) {
         font-size: 17px !important;
     }
 }
+
+
+/* TABLE HISTORY DETAIL GRID — RESTORE VISIBLE SESSION DATA */
+#tableHistoryPopup .table-mobile-wrapper {
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    min-height: 90px !important;
+    max-height: 52vh !important;
+    overflow: auto !important;
+    flex: 0 0 auto !important;
+}
+#tableHistoryPopup .history-table {
+    display: table !important;
+    visibility: visible !important;
+    width: 100% !important;
+    min-width: 1080px !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+}
+#tableHistoryPopup .history-table thead {
+    display: table-header-group !important;
+    visibility: visible !important;
+}
+#tableHistoryPopup .history-table tbody {
+    display: table-row-group !important;
+    visibility: visible !important;
+}
+#tableHistoryPopup .history-table tr {
+    display: table-row !important;
+    visibility: visible !important;
+}
+#tableHistoryPopup .history-table th,
+#tableHistoryPopup .history-table td {
+    display: table-cell !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+#tableHistoryPopup #tableHistoryDetailBody tr td {
+    padding: 11px 10px !important;
+    color: #f1eee5 !important;
+}
+#tableHistoryPopup #tableHistoryDetailBody tr:hover td {
+    background: rgba(0,255,195,.055) !important;
+}
+#tableHistoryPopup #tableHistoryBranch {
+    display: table !important;
+    margin: 12px auto 16px !important;
+    padding: 9px 20px !important;
+    border: 1px solid rgba(218,185,119,.58) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(110deg, rgba(218,185,119,.11), rgba(0,255,195,.075), rgba(218,185,119,.11)) !important;
+    color: #ffe6ad !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+    text-shadow: 0 0 10px rgba(0,255,204,.2), 0 0 12px rgba(218,185,119,.2) !important;
+    box-shadow: 0 0 14px rgba(0,255,190,.08), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+@media screen and (max-width: 700px) {
+    #tableHistoryPopup .table-mobile-wrapper {
+        max-height: 46vh !important;
+        overflow: auto !important;
+    }
+}
