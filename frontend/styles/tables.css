@@ -6003,8 +6003,8 @@ and (max-width: 900px) {
 #tableHistoryPopup .popup-box {
     position: relative !important;
     isolation: isolate !important;
-    width: min(96vw, 1480px) !important;
-    max-width: 1480px !important;
+    width: min(98vw, 1580px) !important;
+    max-width: 1580px !important;
     max-height: 94vh !important;
     padding: 24px !important;
     overflow-x: hidden !important;
