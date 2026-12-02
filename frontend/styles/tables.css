@@ -5853,3 +5853,81 @@ and (max-width: 900px) {
 #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown::before {
     color: rgba(226,193,126,.12) !important;
 }
+
+
+/* =========================================================
+   SHIFT SUMMARY — THREE SEPARATE, PROPERLY SCOPED WATERMARKS
+   1) Summary data panel: branch + SHIFT SUMMARY
+   2) Shift 1 game bill panel: its own shift/open/close watermark
+   3) Shift 2 game bill panel: its own shift/open/close watermark
+========================================================= */
+#shiftSummaryPopup .popup-box::before {
+    content: none !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection::before {
+    content: attr(data-shift-summary-art) !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 27% 0 auto !important;
+    display: block !important;
+    width: 100% !important;
+    color: rgba(226,193,126,.14) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(34px, 5.2vw, 76px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .09em !important;
+    line-height: 1.08 !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    transform: rotate(-6deg) !important;
+    text-shadow: 0 0 18px rgba(226,193,126,.14), 0 0 35px rgba(0,255,204,.09) !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown::before {
+    content: attr(data-shift-watermark) !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 20% 0 auto !important;
+    display: block !important;
+    width: 100% !important;
+    color: rgba(226,193,126,.13) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(25px, 4vw, 54px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .075em !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    transform: rotate(-6deg) !important;
+    text-shadow: 0 0 16px rgba(226,193,126,.12), 0 0 30px rgba(0,255,204,.08) !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+@media (max-width: 700px) {
+    #shiftSummaryPopup #shiftSnapshotSection::before {
+        font-size: 32px !important;
+    }
+    #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown::before {
+        font-size: 24px !important;
+    }
+}
