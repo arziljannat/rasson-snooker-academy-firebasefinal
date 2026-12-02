@@ -245,7 +245,17 @@
 <!-- HISTORY POPUP -->
 <div id="historyPopup" class="popup hidden">
     <div class="popup-box history-popup-box">
-        <h2 id="historyTableTitle">Table History</h2>
+        <div class="history-heading-nav">
+            <button id="historyPrevTableBtn" class="history-nav-arrow" type="button"
+                aria-label="Previous table" title="Previous table">
+                <span aria-hidden="true">‹</span>
+            </button>
+            <h2 id="historyTableTitle">Table History</h2>
+            <button id="historyNextTableBtn" class="history-nav-arrow" type="button"
+                aria-label="Next table" title="Next table">
+                <span aria-hidden="true">›</span>
+            </button>
+        </div>
 
         <!-- HISTORY SUMMARY COUNTERS -->
 <div class="history-summary-counters">
