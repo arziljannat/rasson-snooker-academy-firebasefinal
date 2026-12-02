@@ -3852,8 +3852,7 @@ async function openShiftSummary() {
     // Visual-only branch watermark for the Shift Snapshot popup.
     const shiftWatermarkBox = document.querySelector("#shiftSummaryPopup .popup-box");
     if (shiftWatermarkBox) {
-        shiftWatermarkBox.dataset.shiftArt =
-            String(BRANCH || "RASSON").toUpperCase() + "\nSHIFT\nSNAPSHOT";
+        shiftWatermarkBox.dataset.shiftArt = "";
     }
 
     // ==========================================
@@ -4114,29 +4113,12 @@ liveData.closingCash =
     }
 
 
-    const formatSnapshotClock = timestamp => timestamp
-        ? new Date(timestamp).toLocaleTimeString("en-PK", {
-            timeZone: "Asia/Karachi",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true
-        })
-        : "--:--";
-    const snapshotWatermarkLines = [String(BRANCH || "RASSON").toUpperCase()];
-    [s1, s2].forEach((shift, index) => {
-        if (!shift) return;
-        const shiftName = "SHIFT " + (index + 1);
-        const closeIsRunning = String(shift.closeTime || "").toLowerCase() === "running";
-        snapshotWatermarkLines.push(
-            shiftName,
-            "OPEN " + formatSnapshotClock(shift.startMs),
-            "CLOSE " + (closeIsRunning ? "RUNNING" : formatSnapshotClock(shift.endMs))
-        );
-    });
-    if (shiftWatermarkBox) {
-        shiftWatermarkBox.dataset.shiftArt = snapshotWatermarkLines.join("\n");
+    // One watermark belongs only to the summary-data panel.
+    const shiftSnapshotPanel = document.querySelector("#shiftSummaryPopup #shiftSnapshotSection");
+    if (shiftSnapshotPanel) {
+        shiftSnapshotPanel.dataset.shiftSummaryArt =
+            String(BRANCH || "RASSON").toUpperCase() + "\nSHIFT SUMMARY";
     }
-
 
     // ==========================================
     // COMBINED
