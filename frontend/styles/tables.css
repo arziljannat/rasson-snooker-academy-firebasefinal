@@ -5840,3 +5840,16 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* Shift Snapshot watermark: branch + each shift's open/close state */
+#shiftSummaryPopup .popup-box::before {
+    top: 23% !important;
+    font-size: clamp(25px, 4.2vw, 58px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: .075em !important;
+    color: rgba(226,193,126,.13) !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown::before {
+    color: rgba(226,193,126,.12) !important;
+}
