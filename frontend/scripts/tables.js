@@ -7753,6 +7753,22 @@ async function loadDaySummaryFirebase() {
         </td>
     </tr>
 `;
+    
+    // Give each Day History summary its own centered watermark.
+    const daySummaryWatermarks = [
+        ["dayShift1Body", "SHIFT 1\\nSUMMARY"],
+        ["dayShift2Body", "SHIFT 2\\nSUMMARY"],
+        ["dayCombinedBody", "COMBINED\\nSUMMARY"]
+    ];
+    daySummaryWatermarks.forEach(([bodyId, watermark]) => {
+        const summaryPanel = document.querySelector("#" + bodyId + " .summary-box");
+        if (summaryPanel) summaryPanel.dataset.daySummaryArt = watermark;
+    });
+
+    // Keep the old popup-wide watermark empty; each summary panel owns its art.
+    const dayHistoryPopupBox = document.querySelector("#dayHistoryPopup .popup-box");
+    if (dayHistoryPopupBox) dayHistoryPopupBox.dataset.dayHistoryArt = "";
+
 }
 
   
