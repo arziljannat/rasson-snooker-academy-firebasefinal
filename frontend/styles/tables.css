@@ -4893,3 +4893,282 @@ and (max-width: 900px) {
         font-size: 10px !important;
     }
 }
+
+
+/* =========================================================
+   RASSON SIGNATURE ART-DECO HISTORY EXPERIENCE
+   Visual-only styling. Dynamic watermark shows selected branch + table.
+========================================================= */
+
+#historyPopup .history-popup-box {
+    position: relative !important;
+    isolation: isolate !important;
+    border: 1px solid rgba(211,178,111,.8) !important;
+    border-radius: 25px !important;
+    background:
+        radial-gradient(ellipse at 50% -18%, rgba(0,255,202,.15), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(188,145,72,.11), transparent 38%),
+        linear-gradient(145deg, #0c1714 0%, #07100e 48%, #101a15 100%) !important;
+    box-shadow:
+        0 0 0 1px rgba(0,255,190,.15),
+        0 0 38px rgba(0,255,180,.12),
+        0 0 65px rgba(0,0,0,.65),
+        inset 0 1px 0 rgba(255,255,255,.1),
+        inset 0 0 65px rgba(0,0,0,.3) !important;
+}
+
+/* Fine gold/cyan art-deco frame and oversized branch/table watermark. */
+#historyPopup .history-popup-box::before {
+    content: attr(data-history-art);
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: auto 0 15% 0 !important;
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    color: rgba(221,190,125,.055) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(42px, 7.5vw, 112px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .12em !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    transform: rotate(-8deg) scale(1.02) !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    text-shadow: 0 0 35px rgba(220,184,112,.06) !important;
+}
+
+#historyPopup .history-popup-box::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: 12px !important;
+    border: 1px solid rgba(211,178,111,.13) !important;
+    border-radius: 17px !important;
+    background:
+        linear-gradient(90deg, transparent 0 8%, rgba(0,255,200,.035) 8.1%, transparent 8.3% 91.7%, rgba(211,178,111,.035) 91.9%, transparent 92%),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.012) 19px 20px, transparent 21px 38px) !important;
+    pointer-events: none !important;
+}
+
+/* Keep all actual controls above the decorative layer. */
+#historyPopup .history-popup-box > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Signature title plate. */
+#historyPopup .history-heading-nav {
+    position: relative !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+    margin: 0 auto 23px !important;
+    padding: 8px 15px !important;
+    border: 1px solid rgba(218,185,119,.28) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(110deg, rgba(218,185,119,.07), rgba(0,255,195,.055), rgba(218,185,119,.07)) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+
+#historyPopup .history-heading-nav #historyTableTitle {
+    color: #fff4d8 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(25px, 2.25vw, 35px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .055em !important;
+    text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 13px rgba(0,255,204,.22), 0 0 24px rgba(213,177,106,.16) !important;
+}
+
+#historyPopup .history-nav-arrow {
+    flex-basis: 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(226,195,130,.85) !important;
+    background: linear-gradient(145deg, #354238, #101915 60%, #342719) !important;
+    color: #f7d994 !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4), 0 0 13px rgba(0,255,190,.12), inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+
+/* Summary cards become individual premium glass tiles. */
+#historyPopup .history-summary-counters {
+    gap: 13px !important;
+    margin: 0 auto 19px !important;
+}
+
+#historyPopup .history-summary-box {
+    min-height: 138px !important;
+    padding: 16px 15px !important;
+    align-items: stretch !important;
+    border-radius: 18px !important;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(255,255,255,.08), transparent 42%),
+        linear-gradient(150deg, rgba(255,255,255,.065), rgba(255,255,255,.012) 60%),
+        #0b1512 !important;
+    box-shadow: 0 12px 25px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+
+#historyPopup .history-summary-box.green {
+    border: 1px solid rgba(47,236,166,.72) !important;
+    box-shadow: 0 0 18px rgba(0,255,160,.09), 0 12px 25px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+#historyPopup .history-summary-box.gold {
+    border: 1px solid rgba(230,190,91,.78) !important;
+    box-shadow: 0 0 18px rgba(230,190,91,.09), 0 12px 25px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+#historyPopup .history-summary-box.red {
+    border: 1px solid rgba(246,99,112,.78) !important;
+    box-shadow: 0 0 18px rgba(246,99,112,.09), 0 12px 25px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+
+#historyPopup .history-title {
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid rgba(220,190,125,.2) !important;
+    color: #f3dfb2 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 13px !important;
+    letter-spacing: 1.15px !important;
+    text-align: center !important;
+    text-shadow: 0 0 10px rgba(230,190,100,.13) !important;
+}
+
+#historyPopup .history-line {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 3px 0 !important;
+}
+#historyPopup .history-line span {
+    color: #aebfb7 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .25px !important;
+}
+#historyPopup .history-line strong {
+    color: #8bffe1 !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    font-variant-numeric: tabular-nums !important;
+    text-shadow: 0 0 12px rgba(0,255,205,.3) !important;
+}
+#historyPopup .history-money {
+    color: #ffe0a0 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    letter-spacing: .3px !important;
+    text-shadow: 0 0 12px rgba(230,190,100,.18) !important;
+}
+
+/* A new framed data panel, with clearer premium text hierarchy. */
+#historyPopup .table-mobile-wrapper {
+    border: 1px solid rgba(211,178,111,.42) !important;
+    border-radius: 20px !important;
+    padding: 5px !important;
+    background:
+        linear-gradient(135deg, rgba(211,178,111,.075), transparent 22%, transparent 78%, rgba(0,255,195,.06)),
+        linear-gradient(145deg, #0b1713, #07100e) !important;
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.025),
+        0 16px 38px rgba(0,0,0,.38),
+        0 0 28px rgba(0,255,190,.07),
+        inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+
+#historyPopup .history-table {
+    border-spacing: 0 3px !important;
+    background: transparent !important;
+}
+
+#historyPopup .history-table thead {
+    background: linear-gradient(180deg, #26372f 0%, #101d18 100%) !important;
+}
+#historyPopup .history-table thead th {
+    height: 58px !important;
+    color: #f0d79e !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: .9px !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid rgba(224,190,118,.6) !important;
+    text-shadow: 0 1px 7px rgba(224,190,118,.18) !important;
+}
+
+#historyPopup .history-table tbody tr {
+    background: linear-gradient(90deg, rgba(255,255,255,.035), rgba(0,255,190,.018), rgba(255,255,255,.025)) !important;
+}
+#historyPopup .history-table tbody tr:nth-child(even) {
+    background: linear-gradient(90deg, rgba(220,184,108,.055), rgba(255,255,255,.018), rgba(0,255,190,.035)) !important;
+}
+#historyPopup .history-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(0,255,190,.12), rgba(220,184,108,.08)) !important;
+}
+#historyPopup .history-table tbody td {
+    height: 55px !important;
+    color: #dce9e2 !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    letter-spacing: .2px !important;
+    border-top: 1px solid rgba(255,255,255,.025) !important;
+    border-bottom: 1px solid rgba(255,255,255,.065) !important;
+}
+#historyPopup .history-table tbody td:nth-child(5),
+#historyPopup .history-table tbody td:nth-child(6),
+#historyPopup .history-table tbody td:nth-child(7),
+#historyPopup .history-table tbody td:nth-child(8) {
+    color: #e9d9b7 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#historyPopup .history-table tbody td:nth-child(9) {
+    color: #8dffce !important;
+    font-size: 15px !important;
+    font-weight: 950 !important;
+    text-shadow: 0 0 12px rgba(0,255,165,.22) !important;
+}
+#historyPopup .history-table .paid-btn {
+    border: 1px solid rgba(127,255,202,.65) !important;
+    background: linear-gradient(135deg, #7affc9, #08a975 75%) !important;
+    color: #062016 !important;
+    box-shadow: 0 5px 13px rgba(0,0,0,.28), 0 0 12px rgba(0,255,160,.16), inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+#historyPopup .history-table .unpaid-btn {
+    border: 1px solid rgba(255,166,172,.7) !important;
+    background: linear-gradient(135deg, #ff9b9f, #c52c49 80%) !important;
+    color: #fff !important;
+    box-shadow: 0 5px 13px rgba(0,0,0,.28), 0 0 12px rgba(255,65,85,.16), inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+
+/* Branded footer controls. */
+#historyPopup .popup-buttons button {
+    min-height: 46px !important;
+    border-radius: 13px !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 14px !important;
+    letter-spacing: .5px !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 8px 19px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.15) !important;
+}
+
+@media screen and (max-width: 700px) {
+    #historyPopup .history-popup-box::before {
+        font-size: 38px !important;
+        letter-spacing: .06em !important;
+    }
+    #historyPopup .history-heading-nav {
+        gap: 7px !important;
+        padding: 6px 8px !important;
+    }
+    #historyPopup .history-heading-nav #historyTableTitle {
+        font-size: 20px !important;
+    }
+    #historyPopup .history-summary-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
