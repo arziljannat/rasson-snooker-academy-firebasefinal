@@ -11540,3 +11540,77 @@ and (max-width: 900px) {
 #shiftSummaryPopup .summary-row:nth-child(15) > span:first-child::before { content: "🏦"; }
 #shiftSummaryPopup .summary-row:nth-child(16) > span:first-child::before { content: "🕒"; }
 #shiftSummaryPopup .summary-row:nth-child(17) > span:first-child::before { content: "🛑"; }
+
+
+/* ============================================================
+   TABLE CARD — LARGER CHECK-IN / CHECK-OUT / PLAY TIME / AMOUNT
+   Premium readable labels and values with matching inline icons.
+   CSS-only: no timer, billing, or Firebase logic changed.
+============================================================ */
+.game-section .timer-line {
+    padding: 7px 2px !important;
+    min-height: 35px !important;
+}
+
+.game-section .timer-line span:first-child {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: .015em !important;
+}
+
+.game-section .timer-line span:first-child::before {
+    display: inline-block !important;
+    margin-right: 6px !important;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif !important;
+    font-size: 1.05em !important;
+    line-height: 1 !important;
+    vertical-align: -1px !important;
+    filter: drop-shadow(0 0 4px currentColor) !important;
+}
+
+.game-section .timer-line:has(span[id^="checkin-"]) span:first-child::before {
+    content: "↪" !important;
+}
+
+.game-section .timer-line:has(span[id^="checkout-"]) span:first-child::before {
+    content: "■" !important;
+}
+
+.game-section .timer-line:has(span[id^="playtime-"]) span:first-child::before {
+    content: "⏱" !important;
+}
+
+.game-section .timer-line:has(span[id^="amount-"]) span:first-child::before {
+    content: "💰" !important;
+}
+
+.game-section .timer-line span:last-child {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    letter-spacing: .015em !important;
+}
+
+.game-section .timer-line:has(span[id^="amount-"]) span:last-child {
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    text-shadow: 0 0 10px rgba(255, 210, 125, .3) !important;
+}
+
+@media (max-width: 600px) {
+    .game-section .timer-line {
+        min-height: 33px !important;
+        padding: 6px 1px !important;
+    }
+    .game-section .timer-line span:first-child {
+        font-size: 13px !important;
+    }
+    .game-section .timer-line span:first-child::before {
+        margin-right: 4px !important;
+    }
+    .game-section .timer-line span:last-child {
+        font-size: 15px !important;
+    }
+    .game-section .timer-line:has(span[id^="amount-"]) span:last-child {
+        font-size: 18px !important;
+    }
+}
