@@ -11720,3 +11720,122 @@ and (max-width: 900px) {
         box-shadow: 0 0 25px rgba(0,255,136,.35) !important;
     }
 }
+
+
+/* ============================================================
+   BILL POPUP — MATCH EDIT / DELETE / SHIFT TABLE CHAMPAGNE THEME
+   Decorative CSS only; receipt, buttons and billing handlers remain intact.
+============================================================ */
+@media screen {
+    #billPopup .popup-box {
+        position: relative !important;
+        box-sizing: border-box !important;
+        width: 410px !important;
+        max-width: min(94vw, 410px) !important;
+        padding: 25px !important;
+        gap: 15px !important;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(232,185,95,.12), transparent 58%),
+            linear-gradient(145deg, rgba(20,22,25,.98), rgba(5,8,11,.99) 62%, rgba(25,20,13,.98)) !important;
+        border: 1px solid rgba(232,185,95,.72) !important;
+        border-radius: 20px !important;
+        box-shadow:
+            0 18px 55px rgba(0,0,0,.62),
+            0 0 22px rgba(232,185,95,.17),
+            inset 0 1px 0 rgba(255,255,255,.09),
+            inset 0 0 22px rgba(232,185,95,.045) !important;
+        color: #f4ead5 !important;
+    }
+
+    /* Keep the actual receipt white and readable. */
+    #billPopup #billDetails > div {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid rgba(232,185,95,.72) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 0 14px rgba(232,185,95,.12) !important;
+    }
+
+    #billPopup #billDetails > div h3,
+    #billPopup #billDetails > div p,
+    #billPopup #billDetails > div small,
+    #billPopup #billDetails > div b,
+    #billPopup #billDetails > div span {
+        color: #000 !important;
+    }
+
+    /* Champagne treatment for the No Discount & No Credit note. */
+    #billPopup #discountSection [role="note"] {
+        border: 1px solid rgba(232,185,95,.65) !important;
+        background: linear-gradient(135deg, #292216 0%, #17191b 55%, #242018 100%) !important;
+        box-shadow: 0 0 16px rgba(232,185,95,.12), inset 0 1px 0 rgba(255,255,255,.08) !important;
+        color: #f4ead5 !important;
+    }
+
+    #billPopup #discountSection [role="note"] span {
+        color: #ffe5ad !important;
+    }
+
+    #billPopup .popup-buttons {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin: 5px 0 0 !important;
+    }
+
+    #billPopup .popup-buttons button {
+        min-width: 112px !important;
+        min-height: 42px !important;
+        margin: 0 !important;
+        padding: 10px 18px !important;
+        border: 1px solid rgba(232,185,95,.7) !important;
+        border-radius: 10px !important;
+        background: linear-gradient(145deg, rgba(232,185,95,.17), rgba(13,16,19,.96)) !important;
+        color: #ffe7b5 !important;
+        font-family: "Century Schoolbook", Georgia, serif !important;
+        font-size: 13px !important;
+        font-weight: 900 !important;
+        letter-spacing: .5px !important;
+        box-shadow: 0 0 11px rgba(232,185,95,.12), inset 0 1px 0 rgba(255,255,255,.07) !important;
+    }
+
+    /* Suitable icons are added without changing button text or click handlers. */
+    #billPopup #paidBtn::before {
+        content: "✓";
+        display: inline-block;
+        margin-right: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        color: #8dffbd;
+        text-shadow: 0 0 7px rgba(80,255,150,.45);
+    }
+
+    #billPopup #cancelBillBtn {
+        border-color: rgba(255,92,92,.72) !important;
+        color: #ffaaaa !important;
+        background: linear-gradient(145deg, rgba(255,68,68,.15), rgba(15,10,12,.96)) !important;
+        box-shadow: 0 0 10px rgba(255,68,68,.14) !important;
+    }
+
+    #billPopup #cancelBillBtn::before {
+        content: "✕";
+        display: inline-block;
+        margin-right: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 900;
+        color: #ffaaaa;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #billPopup .popup-box {
+        width: calc(100vw - 30px) !important;
+        max-width: none !important;
+        padding: 21px 17px !important;
+    }
+}
