@@ -9666,3 +9666,104 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* DAY HISTORY — FINAL TABLE CELL ALIGNMENT + REMOVE EXCESS HEADING GAP
+   Higher-specificity overrides neutralize older Day History-only rules.
+   Keep outer bill cards unchanged; tighten only heading/table relationship
+   and force every cell's content to its own column center. */
+
+/* Do not vertically auto-center the table away from its heading. */
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill {
+    justify-content: flex-start !important;
+    gap: 0 !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill h3,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill h3,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill h3 {
+    flex: 0 0 auto !important;
+    margin: 0 0 6px !important;
+    padding: 8px 10px !important;
+    line-height: 1.2 !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill > .table-mobile-wrapper,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill > .table-mobile-wrapper,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill > .table-mobile-wrapper {
+    flex: 0 0 auto !important;
+    margin: 0 auto !important;
+    align-self: center !important;
+}
+
+/* Shift 1 / Shift 2: equal-width columns and centered table. */
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table {
+    display: table !important;
+    width: min(100%, 560px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    table-layout: fixed !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table tr > th,
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table tr > td,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table tr > th,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table tr > td {
+    display: table-cell !important;
+    width: 50% !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 8px 6px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table tr > :first-child,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table tr > :first-child {
+    border-right: 2px solid rgba(0,255,204,.78) !important;
+}
+
+/* Combined: same alignment, preserving its three equal columns. */
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table {
+    display: table !important;
+    width: min(100%, 720px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    table-layout: fixed !important;
+}
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table tr > th,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table tr > td {
+    display: table-cell !important;
+    width: 33.333% !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 8px 5px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table tr > :first-child,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table tr > :nth-child(2) {
+    border-right: 2px solid rgba(0,255,204,.78) !important;
+}
+
+/* Center nested text too, including all footer labels and amounts. */
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table td *,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table td *,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table td * {
+    display: inline !important;
+    float: none !important;
+    text-align: center !important;
+}
+@media (max-width: 700px) {
+    #dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table,
+    #dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table,
+    #dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table {
+        width: 100% !important;
+    }
+}
