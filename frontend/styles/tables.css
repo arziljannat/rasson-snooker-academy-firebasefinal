@@ -9835,3 +9835,70 @@ and (max-width: 900px) {
     text-align: center !important;
     font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
 }
+
+
+/* DAY HISTORY — ALIGN VALUES DIRECTLY UNDER THEIR OWN HEADINGS
+   Final, Day-History-only table geometry and compact spacing. */
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill h3,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill h3,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill h3 {
+    margin-bottom: 4px !important;
+    padding: 6px 8px !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill > .table-mobile-wrapper,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill > .table-mobile-wrapper,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill > .table-mobile-wrapper {
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    margin: 0 auto !important;
+}
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    margin: 0 auto !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table th,
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table.day-history-bill-table td,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table th,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table.day-history-bill-table td {
+    width: 50% !important;
+    padding: 5px 3px !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+}
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table th,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table.day-history-combined-bill-table td {
+    width: 33.333% !important;
+    padding: 5px 3px !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table td *,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table td *,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table td * {
+    display: inline !important;
+    float: none !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+}
