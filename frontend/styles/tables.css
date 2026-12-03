@@ -11498,3 +11498,45 @@ and (max-width: 900px) {
         padding: 21px 17px !important;
     }
 }
+
+
+/* ============================================================
+   SHIFT SUMMARY — SUITABLE ICONS BESIDE EVERY SUMMARY LABEL
+   Icons are decorative only; summary text, values and calculations stay intact.
+============================================================ */
+#shiftSummaryPopup .summary-row > span:first-child {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#shiftSummaryPopup .summary-row > span:first-child::before {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 19px !important;
+    width: 19px !important;
+    min-width: 19px !important;
+    font-family: "Segoe UI Emoji", "Segoe UI Symbol", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    filter: drop-shadow(0 0 4px rgba(232,185,95,.35));
+}
+
+#shiftSummaryPopup .summary-row:nth-child(2) > span:first-child::before { content: "🎱"; }
+#shiftSummaryPopup .summary-row:nth-child(3) > span:first-child::before { content: "☕"; }
+#shiftSummaryPopup .summary-row:nth-child(4) > span:first-child::before { content: "💰"; }
+#shiftSummaryPopup .summary-row:nth-child(5) > span:first-child::before { content: "🎱"; }
+#shiftSummaryPopup .summary-row:nth-child(6) > span:first-child::before { content: "☕"; }
+#shiftSummaryPopup .summary-row:nth-child(7) > span:first-child::before { content: "📱"; }
+#shiftSummaryPopup .summary-row:nth-child(8) > span:first-child::before { content: "💳"; }
+#shiftSummaryPopup .summary-row:nth-child(9) > span:first-child::before { content: "🧾"; }
+#shiftSummaryPopup .summary-row:nth-child(10) > span:first-child::before { content: "⚖️"; }
+#shiftSummaryPopup .summary-row:nth-child(11) > span:first-child::before { content: "🧮"; }
+#shiftSummaryPopup .summary-row:nth-child(12) > span:first-child::before { content: "🏷️"; }
+#shiftSummaryPopup .summary-row:nth-child(13) > span:first-child::before { content: "💸"; }
+#shiftSummaryPopup .summary-row:nth-child(14) > span:first-child::before { content: "📲"; }
+#shiftSummaryPopup .summary-row:nth-child(15) > span:first-child::before { content: "🏦"; }
+#shiftSummaryPopup .summary-row:nth-child(16) > span:first-child::before { content: "🕒"; }
+#shiftSummaryPopup .summary-row:nth-child(17) > span:first-child::before { content: "🛑"; }
