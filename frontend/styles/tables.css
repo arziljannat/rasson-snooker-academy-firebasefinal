@@ -6455,3 +6455,263 @@ and (max-width: 900px) {
         padding: 7px 2px !important;
     }
 }
+
+
+/* =========================================================
+   RASSON HISTORY SCREENS — PREMIUM LARGE & READABLE TYPOGRAPHY
+   Visual-only overrides for Shift Summary, Day History,
+   and Table History. No data or accounting logic changed.
+========================================================= */
+
+/* ---------- SHIFT SUMMARY ---------- */
+#shiftSummaryPopup #shiftSummaryTitle,
+#shiftSummaryPopup h2 {
+    font-size: clamp(30px, 2.6vw, 40px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+    line-height: 1.2 !important;
+    color: #fff0c9 !important;
+    text-shadow: 0 2px 0 rgba(0,0,0,.65), 0 0 16px rgba(0,255,204,.22), 0 0 24px rgba(218,185,119,.2) !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection th {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    font-weight: 900 !important;
+    letter-spacing: .35px !important;
+    padding: 13px 8px !important;
+    color: #ffe3a6 !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection td {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    font-weight: 750 !important;
+    padding: 13px 8px !important;
+    color: #f2f7f2 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown h3 {
+    font-size: clamp(22px, 2vw, 29px) !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+    letter-spacing: .5px !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown thead th {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    padding: 14px 16px !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tbody td {
+    font-size: 17px !important;
+    font-weight: 750 !important;
+    padding: 13px 16px !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot th,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot td {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    padding: 14px 16px !important;
+}
+#shiftSummaryPopup .popup-buttons button {
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    padding: 12px 26px !important;
+}
+
+/* ---------- DAY HISTORY ---------- */
+#dayHistoryPopup > .popup-box > h2 {
+    font-size: clamp(31px, 2.7vw, 40px) !important;
+    line-height: 1.2 !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px !important;
+    color: #fff0c9 !important;
+    text-shadow: 0 0 16px rgba(0,255,204,.2), 0 0 22px rgba(218,185,119,.18) !important;
+}
+#dayHistoryPopup > .popup-box > label {
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    color: #ffe2a6 !important;
+}
+#dayHistoryPopup #dayHistoryDateSelect {
+    font-size: 16px !important;
+    font-weight: 750 !important;
+    min-height: 46px !important;
+}
+#dayHistoryPopup #dayHistoryBranch {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+}
+#dayHistoryPopup .day-history-main-heading {
+    font-size: clamp(23px, 2vw, 30px) !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+    letter-spacing: .8px !important;
+    padding: 13px 16px !important;
+    color: #ffe3a6 !important;
+    text-shadow: 0 0 13px rgba(218,185,119,.2), 0 0 12px rgba(0,255,204,.16) !important;
+}
+#dayHistoryPopup .summary-heading {
+    font-size: 23px !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+    letter-spacing: .5px !important;
+}
+#dayHistoryPopup .summary-section-title {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    font-weight: 900 !important;
+}
+#dayHistoryPopup .summary-row,
+#dayHistoryPopup .summary-row span:first-child {
+    font-size: 17px !important;
+    line-height: 1.45 !important;
+    font-weight: 750 !important;
+}
+#dayHistoryPopup .summary-row span:last-child {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    font-weight: 900 !important;
+}
+#dayHistoryPopup .summary-row.total,
+#dayHistoryPopup .summary-row.total span {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+}
+#dayHistoryPopup .day-history-game-breakdown h3 {
+    font-size: clamp(22px, 2vw, 29px) !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+}
+#dayHistoryPopup .day-history-game-breakdown thead th {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    padding: 14px 16px !important;
+}
+#dayHistoryPopup .day-history-game-breakdown tbody td {
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+    font-weight: 750 !important;
+    padding: 13px 16px !important;
+}
+#dayHistoryPopup .day-history-game-breakdown tfoot th,
+#dayHistoryPopup .day-history-game-breakdown tfoot td {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    padding: 14px 16px !important;
+}
+#dayHistoryPopup .popup-buttons button {
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    padding: 12px 26px !important;
+}
+
+/* ---------- TABLE HISTORY ---------- */
+#tableHistoryPopup > .popup-box > h2 {
+    font-size: clamp(31px, 2.7vw, 40px) !important;
+    line-height: 1.2 !important;
+    padding: 13px 18px !important;
+}
+#tableHistoryPopup > .popup-box > label {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+}
+#tableHistoryPopup #tableHistoryDateSelect,
+#tableHistoryPopup #tableHistoryTableSelect {
+    min-height: 46px !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+#tableHistoryPopup #tableHistoryBranch {
+    font-size: 17px !important;
+    padding: 11px 24px !important;
+}
+#tableHistoryPopup .history-summary-counters {
+    gap: 12px !important;
+}
+#tableHistoryPopup .history-summary-box {
+    padding: 14px 10px !important;
+    min-height: 154px !important;
+}
+#tableHistoryPopup .history-title {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+}
+#tableHistoryPopup .history-line span {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 800 !important;
+}
+#tableHistoryPopup .history-line strong {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+}
+#tableHistoryPopup .history-money {
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+    font-weight: 900 !important;
+}
+#tableHistoryPopup .history-table thead th {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    font-weight: 900 !important;
+    letter-spacing: .45px !important;
+    padding: 12px 4px !important;
+}
+#tableHistoryPopup .history-table tbody td {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 750 !important;
+    padding: 12px 4px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#tableHistoryPopup .popup-buttons button {
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    padding: 12px 26px !important;
+}
+
+/* Keep mobile text comfortably readable without affecting layout */
+@media screen and (max-width: 900px) {
+    #shiftSummaryPopup #shiftSnapshotSection th {
+        font-size: 13px !important;
+        padding: 10px 6px !important;
+    }
+    #shiftSummaryPopup #shiftSnapshotSection td {
+        font-size: 14px !important;
+        padding: 10px 6px !important;
+    }
+    #dayHistoryPopup .summary-row,
+    #dayHistoryPopup .summary-row span:first-child {
+        font-size: 15px !important;
+    }
+    #dayHistoryPopup .summary-row span:last-child {
+        font-size: 16px !important;
+    }
+    #dayHistoryPopup .day-history-game-breakdown thead th,
+    #dayHistoryPopup .day-history-game-breakdown tbody td,
+    #dayHistoryPopup .day-history-game-breakdown tfoot th,
+    #dayHistoryPopup .day-history-game-breakdown tfoot td {
+        font-size: 14px !important;
+        padding: 10px 9px !important;
+    }
+    #tableHistoryPopup .history-title {
+        font-size: 14px !important;
+    }
+    #tableHistoryPopup .history-line span {
+        font-size: 12px !important;
+    }
+    #tableHistoryPopup .history-line strong {
+        font-size: 18px !important;
+    }
+    #tableHistoryPopup .history-money {
+        font-size: 15px !important;
+    }
+    #tableHistoryPopup .history-table thead th,
+    #tableHistoryPopup .history-table tbody td {
+        font-size: 12px !important;
+        padding: 9px 3px !important;
+    }
+}
