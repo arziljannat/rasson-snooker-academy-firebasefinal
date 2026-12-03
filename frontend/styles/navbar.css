@@ -1447,22 +1447,47 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
 }
 
 
-/* SNOOKER TABLE + CROSSED CUES ICON BESIDE LOGOUT */
-.nav-wrapper .logout-btn .nav-icon {
-    width: 22px;
-    height: 22px;
-    flex-basis: 22px;
+/* PREMIUM SNOOKER DECORATION — sits just AFTER the Logout button */
+.logout-snooker-decoration {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 42px;
+    flex: 0 0 46px;
+    margin-left: -2px;
     color: #FFD36F;
-    filter: drop-shadow(0 0 5px rgba(255,211,111,.5));
-    transition: color .22s ease, filter .22s ease, transform .22s ease;
+    border: 1px solid rgba(232,185,95,.42);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(75,55,20,.42), rgba(16,15,12,.9));
+    box-shadow: 0 0 10px rgba(232,185,95,.22), inset 0 0 10px rgba(255,220,140,.06);
+    filter: drop-shadow(0 0 4px rgba(255,211,111,.35));
+    transition: color .22s ease, filter .22s ease, transform .22s ease, border-color .22s ease;
 }
-.nav-wrapper .logout-btn .nav-icon svg {
-    width: 22px;
-    height: 22px;
-    stroke-width: 1.65;
+.logout-snooker-decoration svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
-.nav-wrapper .logout-btn:hover .nav-icon {
+.logout-btn:hover + .logout-snooker-decoration {
     color: #8FFFF0;
-    filter: drop-shadow(0 0 7px rgba(32,201,232,.8));
-    transform: rotate(-5deg) scale(1.08);
+    border-color: rgba(32,201,232,.72);
+    filter: drop-shadow(0 0 7px rgba(32,201,232,.65));
+    transform: translateY(-2px);
+}
+@media screen and (max-width: 768px) {
+    .logout-snooker-decoration {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+    .logout-snooker-decoration svg {
+        width: 27px;
+        height: 27px;
+    }
 }
