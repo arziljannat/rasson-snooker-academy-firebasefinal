@@ -10341,3 +10341,103 @@ and (max-width: 900px) {
 .game-section .table-title {
     font-size: 22px !important;
 }
+
+ 
+/* ============================================================
+   PREMIUM UNDERLINES + CATEGORY ICONS
+   Navbar-inspired underline; existing heading sizes preserved.
+============================================================ */
+.tables-heading,
+.game-section-title {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-bottom: 10px !important;
+}
+
+.tables-heading::after,
+.game-section-title::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 99px;
+    transform: scaleX(.94);
+    transform-origin: center;
+    background: linear-gradient(90deg, transparent, #E8B95F, #fff0c2, #E8B95F, transparent);
+    box-shadow: 0 0 7px rgba(232,185,95,.75), 0 0 15px rgba(232,185,95,.38);
+}
+
+.tables-heading::before {
+    content: "✦";
+    display: inline-block;
+    margin-right: 11px;
+    color: #E8B95F;
+    font-family: Georgia, serif;
+    font-size: .82em;
+    text-shadow: 0 0 8px rgba(232,185,95,.8);
+    vertical-align: .06em;
+}
+
+.game-section-title {
+    display: table;
+    font-family: "Century Schoolbook", Georgia, serif !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+    line-height: 1.25;
+}
+
+.tables-section .game-section-title::before,
+.rooms-section .game-section-title::before,
+.pool-section .game-section-title::before {
+    display: inline-block;
+    margin-right: 12px;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+    font-size: .9em;
+    font-weight: 700;
+    vertical-align: .04em;
+}
+
+.tables-section .game-section-title::before {
+    content: "▦";
+    color: #00D68F;
+    text-shadow: 0 0 8px rgba(0,214,143,.8);
+}
+
+.rooms-section .game-section-title::before {
+    content: "⌂";
+    color: #E8B95F;
+    text-shadow: 0 0 8px rgba(232,185,95,.8);
+}
+
+.pool-section .game-section-title::before {
+    content: "🎱";
+    font-family: "Segoe UI Emoji", sans-serif;
+    text-shadow: 0 0 8px rgba(32,201,232,.65);
+}
+
+.tables-section .game-section-title::after {
+    background: linear-gradient(90deg, transparent, #00D68F, #c5ffeb, #00D68F, transparent);
+    box-shadow: 0 0 7px rgba(0,214,143,.75), 0 0 15px rgba(0,214,143,.38);
+}
+
+.rooms-section .game-section-title::after {
+    background: linear-gradient(90deg, transparent, #E8B95F, #fff0c2, #E8B95F, transparent);
+    box-shadow: 0 0 7px rgba(232,185,95,.75), 0 0 15px rgba(232,185,95,.38);
+}
+
+.pool-section .game-section-title::after {
+    background: linear-gradient(90deg, transparent, #20C9E8, #d4faff, #20C9E8, transparent);
+    box-shadow: 0 0 7px rgba(32,201,232,.75), 0 0 15px rgba(32,201,232,.38);
+}
+
+@media screen and (max-width: 600px) {
+    .tables-heading,
+    .game-section-title {
+        padding-bottom: 8px !important;
+    }
+}
