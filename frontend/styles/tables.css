@@ -10201,3 +10201,115 @@ and (max-width: 900px) {
     background: rgba(var(--card-accent-rgb), .17) !important;
     box-shadow: 0 0 15px rgba(var(--card-accent-rgb), .28) !important;
 }
+
+
+/* ============================================================
+   RASSON NAVBAR-MATCHED ACTION BUTTONS
+   Visual-only styling; button IDs and JavaScript actions unchanged
+============================================================ */
+.page-top-area .add-table-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    margin: 5px 6px;
+    padding: 10px 17px;
+    border: 1px solid rgba(232,185,95,.52);
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(38,34,27,.94), rgba(10,13,17,.96));
+    color: #f3dfb6;
+    font-family: "Century Schoolbook", Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .25px;
+    box-shadow: 0 0 0 1px rgba(232,185,95,.07),
+                0 6px 16px rgba(0,0,0,.28),
+                inset 0 1px 0 rgba(255,255,255,.06);
+    text-shadow: 0 0 8px rgba(232,185,95,.16);
+    transition: transform .22s ease, border-color .22s ease,
+                box-shadow .22s ease, background .22s ease, color .22s ease;
+}
+
+.page-top-area .add-table-btn::before {
+    content: "";
+    display: inline-block;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    background-color: currentColor;
+    -webkit-mask: var(--action-icon) center / contain no-repeat;
+    mask: var(--action-icon) center / contain no-repeat;
+    filter: drop-shadow(0 0 4px currentColor);
+}
+
+.page-top-area .add-table-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, rgba(55,48,35,.98), rgba(13,18,22,.98));
+    color: #fff4d8;
+    border-color: rgba(255,220,145,.95);
+    box-shadow: 0 0 15px rgba(232,185,95,.22),
+                0 9px 20px rgba(0,0,0,.32),
+                inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.page-top-area #addTableBtn {
+    --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 9h18M12 12v5m-2.5-2.5h5'/%3E%3C/svg%3E");
+    color: #00D68F;
+    border-color: rgba(0,214,143,.48);
+}
+.page-top-area #shiftCloseBtn {
+    --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2M4 4l3 1-1 3'/%3E%3C/svg%3E");
+    color: #E8B95F;
+    border-color: rgba(232,185,95,.52);
+}
+.page-top-area #dayHistoryBtn {
+    --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18m-13 4h4m-4 3h7'/%3E%3C/svg%3E");
+    color: #20C9E8;
+    border-color: rgba(32,201,232,.5);
+}
+.page-top-area #tableHistoryBtn {
+    --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h11l4 4v14H5z'/%3E%3Cpath d='M15 3v5h5M8 12h8m-8 4h8'/%3E%3C/svg%3E");
+    color: #E8B95F;
+    border-color: rgba(232,185,95,.52);
+}
+
+.page-top-area #addTableBtn:hover {
+    border-color: rgba(0,214,143,.95);
+    box-shadow: 0 0 16px rgba(0,214,143,.22), 0 8px 18px rgba(0,0,0,.3);
+}
+.page-top-area #shiftCloseBtn:hover {
+    border-color: rgba(255,220,145,.95);
+    box-shadow: 0 0 16px rgba(232,185,95,.24), 0 8px 18px rgba(0,0,0,.3);
+}
+.page-top-area #dayHistoryBtn:hover {
+    border-color: rgba(32,201,232,.95);
+    box-shadow: 0 0 16px rgba(32,201,232,.22), 0 8px 18px rgba(0,0,0,.3);
+}
+.page-top-area #tableHistoryBtn:hover {
+    border-color: rgba(255,220,145,.95);
+    box-shadow: 0 0 16px rgba(232,185,95,.24), 0 8px 18px rgba(0,0,0,.3);
+}
+
+.page-top-area .add-table-btn:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media screen and (max-width: 768px) {
+    .page-top-area .add-table-btn {
+        min-height: 44px;
+        padding: 9px 13px;
+        margin: 4px;
+        gap: 8px;
+        font-size: 13px;
+    }
+    .page-top-area .add-table-btn::before {
+        width: 17px;
+        height: 17px;
+        flex-basis: 17px;
+    }
+}
