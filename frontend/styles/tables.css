@@ -9016,3 +9016,152 @@ and (max-width: 900px) {
         width: 100% !important;
     }
 }
+
+
+
+/* SHIFT SUMMARY — ACTUAL GENERATED PAIR HOSTS: COMPACT + CENTERED
+   Targets the real #shift-1-bill-host / #shift-2-bill-host /
+   #combined-bill-host elements created inside #shiftSummaryRows.
+   Visual-only: no accounting, Firebase, or close-flow logic. */
+#shiftSummaryPopup #shiftSummaryRows {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+#shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair {
+    display: grid !important;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr) !important;
+    grid-template-rows: auto 1fr !important;
+    align-items: stretch !important;
+    column-gap: 12px !important;
+    row-gap: 7px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 12px !important;
+}
+#shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-main-heading {
+    grid-column: 1 / -1 !important;
+    margin: 0 0 2px !important;
+    padding: 7px 10px !important;
+    text-align: center !important;
+}
+#shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-summary-column,
+#shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-bill-column {
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 11px 12px !important;
+    margin: 0 !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-heading {
+    margin: 0 0 7px !important;
+    padding-bottom: 6px !important;
+    text-align: center !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 2px minmax(0, max-content) !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 6px 5px !important;
+    text-align: center !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-row::before {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    content: "" !important;
+    display: block !important;
+    width: 2px !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    background: linear-gradient(180deg, transparent, rgba(0,255,204,.9), transparent) !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-row span:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    text-align: right !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-row span:last-child {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 11px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown h3 {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 0 7px !important;
+    padding: 7px 8px !important;
+    text-align: center !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown > .table-mobile-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown table.day-history-bill-table {
+    display: table !important;
+    width: min(100%, 420px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown table.day-history-bill-table th,
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown table.day-history-bill-table td {
+    width: 50% !important;
+    box-sizing: border-box !important;
+    padding: 6px 5px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown table.day-history-bill-table tr > :first-child {
+    border-right: 2px solid rgba(0,255,204,.78) !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown table.day-history-bill-table tr > :last-child {
+    text-align: center !important;
+}
+@media (max-width: 760px) {
+    #shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto !important;
+        gap: 9px !important;
+        padding: 10px !important;
+    }
+    #shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-main-heading,
+    #shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-summary-column,
+    #shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-bill-column {
+        grid-column: 1 !important;
+    }
+}
