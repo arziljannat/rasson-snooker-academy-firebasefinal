@@ -1351,3 +1351,66 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         font-size: 12px !important;
     }
 }
+
+
+/* FINAL CLOCK FIX — apply the large size to the actual time digits */
+#digitalClock {
+    box-sizing: border-box;
+    width: 420px !important;
+    min-width: 420px !important;
+    height: 90px !important;
+    padding: 6px 12px !important;
+    overflow: visible;
+}
+
+#digitalClock .clock-content {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+#digitalClock .clock-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    font-size: 72px !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+}
+
+#digitalClock #clockTime {
+    display: inline-block;
+    font-family: "Courier New", monospace !important;
+    font-size: 72px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+#digitalClock #clockPeriod {
+    display: inline-block;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    align-self: flex-end;
+    margin-bottom: 7px;
+}
+
+@media screen and (max-width: 768px) {
+    #digitalClock {
+        width: min(100%, 380px) !important;
+        min-width: 0 !important;
+        height: 78px !important;
+        padding: 5px 8px !important;
+    }
+    #digitalClock .clock-main,
+    #digitalClock #clockTime {
+        font-size: clamp(42px, 10vw, 60px) !important;
+    }
+    #digitalClock #clockPeriod {
+        font-size: 12px !important;
+        margin-bottom: 5px;
+    }
+}
