@@ -7500,3 +7500,99 @@ and (max-width: 900px) {
     margin-left: auto !important;
     margin-right: auto !important;
 }
+
+
+/* DAY HISTORY FINAL LAYOUT FIX — REMOVE THE THREE NESTED SCROLL AREAS
+   The three summary tables each sit inside .table-mobile-wrapper.
+   The global wrapper rule was allowing each one to scroll independently. */
+#dayHistoryPopup .table-mobile-wrapper {
+    display: block !important;
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: auto !important;
+    overscroll-behavior: auto !important;
+    box-sizing: border-box !important;
+}
+
+#dayHistoryPopup .table-mobile-wrapper > table,
+#dayHistoryPopup .table-mobile-wrapper > table > tbody {
+    display: table !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    table-layout: auto !important;
+}
+
+#dayHistoryPopup #dayShift1Body,
+#dayHistoryPopup #dayShift2Body,
+#dayHistoryPopup #dayCombinedBody {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row,
+#dayHistoryPopup #dayShift2Body .summary-row,
+#dayHistoryPopup #dayCombinedBody .summary-row {
+    display: grid !important;
+    grid-template-columns: max-content 2px max-content !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 9px 12px !important;
+    column-gap: 9px !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row span:first-child,
+#dayHistoryPopup #dayShift2Body .summary-row span:first-child,
+#dayHistoryPopup #dayCombinedBody .summary-row span:first-child {
+    grid-column: 1 !important;
+    text-align: right !important;
+    justify-self: end !important;
+    white-space: normal !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row span:last-child,
+#dayHistoryPopup #dayShift2Body .summary-row span:last-child,
+#dayHistoryPopup #dayCombinedBody .summary-row span:last-child {
+    grid-column: 3 !important;
+    text-align: left !important;
+    justify-self: start !important;
+    white-space: nowrap !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row::before,
+#dayHistoryPopup #dayShift2Body .summary-row::before,
+#dayHistoryPopup #dayCombinedBody .summary-row::before {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 2px !important;
+    min-height: 24px !important;
+    content: "" !important;
+}
+
+#dayHistoryPopup .popup-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    max-height: 92vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
