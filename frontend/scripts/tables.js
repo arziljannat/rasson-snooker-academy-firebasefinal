@@ -7294,6 +7294,37 @@ async function loadDaySummaryFirebase() {
     }
 
 
+    // Combined table-wise game bill with separate totals for both shifts.
+    const combinedBillHost = document.getElementById("dayCombinedTableBreakdown");
+    if (combinedBillHost) {
+        const names = [...new Set([
+            ...dayShift1TableTotals.map(item => item.table_id),
+            ...dayShift2TableTotals.map(item => item.table_id)
+        ])];
+        const shift1ByName = new Map(dayShift1TableTotals.map(item => [item.table_id, Number(item.total || 0)]));
+        const shift2ByName = new Map(dayShift2TableTotals.map(item => [item.table_id, Number(item.total || 0)]));
+        const orderedNames = sortGameBillLocations(names.map(name => ({
+            table_id: name,
+            total: (shift1ByName.get(name) || 0) + (shift2ByName.get(name) || 0)
+        })));
+        const combinedRows = orderedNames.map(item =>
+            '<tr><td>' + item.table_id + '</td><td>' +
+            (shift1ByName.get(item.table_id) || 0).toLocaleString('en-PK') + '</td><td>' +
+            (shift2ByName.get(item.table_id) || 0).toLocaleString('en-PK') + '</td></tr>'
+        ).join('');
+        const shift1GrandTotal = dayShift1TableTotals.reduce((sum, item) => sum + Number(item.total || 0), 0);
+        const shift2GrandTotal = dayShift2TableTotals.reduce((sum, item) => sum + Number(item.total || 0), 0);
+        combinedBillHost.innerHTML =
+            '<section class="day-history-game-breakdown day-history-combined-bill">' +
+            '<h3>Shift 1 &amp; Shift 2 — Table Wise Game Bill</h3>' +
+            '<div class="table-mobile-wrapper"><table class="history-table neon-table">' +
+            '<thead><tr><th>Table</th><th>Shift 1 Bill</th><th>Shift 2 Bill</th></tr></thead>' +
+            '<tbody>' + combinedRows + '</tbody>' +
+            '<tfoot><tr><th>Total</th><th>' + shift1GrandTotal.toLocaleString('en-PK') +
+            '</th><th>' + shift2GrandTotal.toLocaleString('en-PK') + '</th></tr></tfoot>' +
+            '</table></div></section>';
+    }
+
     // =====================================================
     // 🔥 SHIFT 1
     // =====================================================
