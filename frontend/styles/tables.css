@@ -8819,3 +8819,85 @@ and (max-width: 900px) {
         padding: 13px 10px !important;
     }
 }
+
+
+/* GAME BILL TABLES — COMPACT COLUMNS, SUMMARY-STYLE DIVIDERS, TRUE CENTER ALIGNMENT
+   Applies to Shift 1 / Shift 2 table-wise bills and Day History Shift 1 / Shift 2 / Combined bills.
+   Presentation only; no accounting or close-flow changes. */
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown table,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown table,
+#dayHistoryPopup table.day-history-bill-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown th,
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown td,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown th,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown td,
+#dayHistoryPopup table.day-history-bill-table th,
+#dayHistoryPopup table.day-history-bill-table td {
+    padding: 8px 5px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown th:first-child,
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown td:first-child,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) th:first-child,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) td:first-child,
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) th:first-child,
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) td:first-child {
+    width: 50% !important;
+    border-right: 2px solid rgba(0,255,204,.75) !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown th:nth-child(2),
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown td:nth-child(2),
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) th:nth-child(2),
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) td:nth-child(2),
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) th:nth-child(2),
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) td:nth-child(2) {
+    width: 50% !important;
+}
+#dayHistoryPopup .day-history-combined-bill th,
+#dayHistoryPopup .day-history-combined-bill td,
+#dayHistoryPopup table.day-history-combined-bill-table th,
+#dayHistoryPopup table.day-history-combined-bill-table td {
+    width: 33.333% !important;
+    padding: 8px 4px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+#dayHistoryPopup .day-history-combined-bill th:first-child,
+#dayHistoryPopup .day-history-combined-bill td:first-child,
+#dayHistoryPopup .day-history-combined-bill th:nth-child(2),
+#dayHistoryPopup .day-history-combined-bill td:nth-child(2),
+#dayHistoryPopup table.day-history-combined-bill-table th:first-child,
+#dayHistoryPopup table.day-history-combined-bill-table td:first-child,
+#dayHistoryPopup table.day-history-combined-bill-table th:nth-child(2),
+#dayHistoryPopup table.day-history-combined-bill-table td:nth-child(2) {
+    border-right: 2px solid rgba(0,255,204,.75) !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown thead th,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown thead th,
+#dayHistoryPopup table.day-history-bill-table thead th {
+    text-align: center !important;
+    padding: 9px 5px !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown tbody td,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown tbody td,
+#dayHistoryPopup table.day-history-bill-table tbody td {
+    text-align: center !important;
+    padding: 8px 5px !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown tfoot th,
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown tfoot td,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown tfoot th,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown tfoot td,
+#dayHistoryPopup table.day-history-bill-table tfoot th,
+#dayHistoryPopup table.day-history-bill-table tfoot td {
+    text-align: center !important;
+    padding: 8px 5px !important;
+}
