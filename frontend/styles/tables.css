@@ -9378,3 +9378,115 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+ 
+/* DAY HISTORY — MATCH SHIFT-CLOSE GAME-BILL DATA TYPOGRAPHY AND COLORS
+   Mirror the actual Shift Close table data treatment from its premium
+   game-bill rules: wrapper, header, body rows, amounts and totals.
+   Keep the current Day History dimensions and 3-column Combined layout. */
+
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown > .table-mobile-wrapper {
+    border: 1px solid rgba(218,185,119,.24) !important;
+    border-radius: 14px !important;
+    background: rgba(0,0,0,.22) !important;
+}
+
+/* Same table typography and base color as Shift Close. */
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table {
+    color: #edf5ef !important;
+    font-size: 15px !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+/* Header: aqua text, uppercase, teal-tinted background. */
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown thead th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown thead th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown thead th {
+    padding: 13px 16px !important;
+    color: #8fffe0 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    letter-spacing: .07em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    background: rgba(0,255,195,.09) !important;
+    border-bottom: 1px solid rgba(0,255,204,.35) !important;
+}
+
+/* Body: readable pale text and alternating subtle rows. */
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody td {
+    padding: 11px 16px !important;
+    color: #e8eee8 !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    font-weight: 650 !important;
+    text-align: center !important;
+    border-bottom: 1px solid rgba(255,255,255,.055) !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody tr:nth-child(even) td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody tr:nth-child(even) td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody tr:nth-child(even) td {
+    background: rgba(255,255,255,.025) !important;
+}
+
+/* Amounts use the same neon aqua emphasis as Shift Close. */
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody td:last-child,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody td:last-child,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody td:last-child {
+    color: #8fffe0 !important;
+    font-weight: 850 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Totals and expense rows match Shift Close's pale-gold footer treatment. */
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot th,
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot td {
+    padding: 12px 16px !important;
+    color: #f0e6cf !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    border-top: 1px solid rgba(218,185,119,.20) !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot tr:last-child th,
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot tr:last-child td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot tr:last-child th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot tr:last-child td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot tr:last-child th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot tr:last-child td {
+    color: #8fffe0 !important;
+    font-size: 16px !important;
+    text-shadow: 0 0 10px rgba(0,255,204,.16) !important;
+}
+
+/* Keep the same readable sizing on small screens as Shift Close. */
+@media (max-width: 700px) {
+    #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown thead th,
+    #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody td,
+    #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot th,
+    #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot td,
+    #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown thead th,
+    #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody td,
+    #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot th,
+    #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot td,
+    #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown thead th,
+    #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody td,
+    #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot th,
+    #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot td {
+        padding: 9px 8px !important;
+        font-size: 12px !important;
+    }
+}
