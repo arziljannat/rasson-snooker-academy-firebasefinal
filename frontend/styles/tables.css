@@ -8762,3 +8762,60 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* SHIFT SUMMARY — SLIGHTLY COMPACT SUMMARY PANELS, MORE ROOM FOR GAME BILLS
+   Applies equally to Shift 1, Shift 2 and Combined. Presentation only. */
+#shiftSummaryPopup .shift-summary-pair {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) !important;
+    align-items: stretch !important;
+    column-gap: 16px !important;
+    row-gap: 8px !important;
+}
+#shiftSummaryPopup .shift-summary-pair > .day-history-main-heading {
+    grid-column: 1 / -1 !important;
+}
+#shiftSummaryPopup .shift-summary-pair > .day-history-summary-column {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 15px 14px !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-row {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    column-gap: 8px !important;
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+}
+#shiftSummaryPopup .shift-summary-pair > .day-history-bill-column {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown {
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 8px !important;
+}
+@media screen and (max-width: 760px) {
+    #shiftSummaryPopup .shift-summary-pair {
+        grid-template-columns: minmax(0, 1fr) !important;
+        column-gap: 0 !important;
+    }
+    #shiftSummaryPopup .shift-summary-pair > .day-history-main-heading,
+    #shiftSummaryPopup .shift-summary-pair > .day-history-summary-column,
+    #shiftSummaryPopup .shift-summary-pair > .day-history-bill-column {
+        grid-column: 1 !important;
+    }
+    #shiftSummaryPopup .shift-summary-pair .summary-box {
+        padding: 13px 10px !important;
+    }
+}
