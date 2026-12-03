@@ -462,31 +462,29 @@
         <select id="dayHistoryDateSelect"></select>
         <p id="dayHistoryBranch"></p>
 
-        <h3 class="day-history-main-heading">🌞 SHIFT 1 SUMMARY</h3>
-        
-        <div class="table-mobile-wrapper">
-            <table class="history-table neon-table">
-                <tbody id="dayShift1Body"></tbody>
-            </table>
-        </div>
-        <div id="dayShift1TableBreakdown"></div>
+        <section class="day-history-pair day-history-shift-pair">
+            <h3 class="day-history-main-heading">🌞 SHIFT 1 SUMMARY</h3>
+            <div class="day-history-summary-column">
+                <div class="table-mobile-wrapper"><table class="history-table neon-table"><tbody id="dayShift1Body"></tbody></table></div>
+            </div>
+            <div id="dayShift1TableBreakdown" class="day-history-bill-column"></div>
+        </section>
 
-        <h3 class="day-history-main-heading">🌙 SHIFT 2 SUMMARY</h3>
-        
-        <div class="table-mobile-wrapper">
-            <table class="history-table neon-table">
-                <tbody id="dayShift2Body"></tbody>
-            </table>
-        </div>
-        <div id="dayShift2TableBreakdown"></div>
+        <section class="day-history-pair day-history-shift-pair">
+            <h3 class="day-history-main-heading">🌙 SHIFT 2 SUMMARY</h3>
+            <div class="day-history-summary-column">
+                <div class="table-mobile-wrapper"><table class="history-table neon-table"><tbody id="dayShift2Body"></tbody></table></div>
+            </div>
+            <div id="dayShift2TableBreakdown" class="day-history-bill-column"></div>
+        </section>
 
-        <h3 class="day-history-main-heading">📊 COMBINED — SHIFT 1 + SHIFT 2</h3>
-        
-        <div class="table-mobile-wrapper">
-            <table class="history-table neon-table">
-                <tbody id="dayCombinedBody"></tbody>
-            </table>
-        </div>
+        <section class="day-history-pair day-history-combined-pair">
+            <h3 class="day-history-main-heading">📊 COMBINED — SHIFT 1 + SHIFT 2</h3>
+            <div class="day-history-summary-column">
+                <div class="table-mobile-wrapper"><table class="history-table neon-table"><tbody id="dayCombinedBody"></tbody></table></div>
+            </div>
+            <div id="dayCombinedTableBreakdown" class="day-history-bill-column"></div>
+        </section>
 
         <div class="popup-buttons">
             <button id="printDayHistoryBtn" class="neon-btn">Print</button>
