@@ -10441,3 +10441,50 @@ and (max-width: 900px) {
         padding-bottom: 8px !important;
     }
 }
+
+
+/* ============================================================
+   PREMIUM PLAY TIME — subtle digital neon pulse
+   Timer updates and all billing logic remain unchanged.
+============================================================ */
+#tablesContainer [id^="playtime-"] {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.4px !important;
+    font-variant-numeric: tabular-nums;
+    animation: rassonPlayTimePulse 1.8s ease-in-out infinite;
+    will-change: opacity, text-shadow;
+}
+
+.tables-section #tablesContainer [id^="playtime-"],
+.tables-section [id^="playtime-"] {
+    color: #00D68F !important;
+    text-shadow: 0 0 7px rgba(0,214,143,.55), 0 0 14px rgba(0,214,143,.25);
+}
+
+.rooms-section [id^="playtime-"] {
+    color: #E8B95F !important;
+    text-shadow: 0 0 7px rgba(232,185,95,.55), 0 0 14px rgba(232,185,95,.25);
+}
+
+.pool-section [id^="playtime-"] {
+    color: #20C9E8 !important;
+    text-shadow: 0 0 7px rgba(32,201,232,.55), 0 0 14px rgba(32,201,232,.25);
+}
+
+@keyframes rassonPlayTimePulse {
+    0%, 100% {
+        opacity: .78;
+        filter: brightness(.9);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tablesContainer [id^="playtime-"] {
+        animation: none !important;
+    }
+}
