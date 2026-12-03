@@ -6852,3 +6852,68 @@ and (max-width: 900px) {
         font-size: 14px !important;
     }
 }
+
+
+/* =========================================================
+   HISTORY ALIGNMENT — DAY SELECT + SHIFT SUMMARY / GAME BILLS
+   Visual-only CSS. No accounting or history logic changed.
+========================================================= */
+
+/* Day History: compact date-range/day selector, centered */
+#dayHistoryPopup #dayHistoryDateSelect {
+    display: block !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: min(100%, 430px) !important;
+    margin: 8px auto 18px !important;
+    padding-left: 14px !important;
+    padding-right: 34px !important;
+    text-align: center !important;
+    text-align-last: center !important;
+}
+
+/* Shift 1 / Shift 2 / Combined summary: center every label and value */
+#shiftSummaryPopup #shiftSnapshotSection table th,
+#shiftSummaryPopup #shiftSnapshotSection table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* Keep the shift name and each amount centered and on a single line */
+#shiftSummaryPopup #shiftSnapshotSection table tbody td {
+    white-space: nowrap !important;
+}
+
+/* Shift 1 and Shift 2 game-wise bill tables */
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown th,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* Table name and amount stay visually aligned on one line */
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tbody td,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot td,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot th {
+    white-space: nowrap !important;
+}
+
+/* Center the first-column game/table labels as well */
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown thead th:first-child,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tbody td:first-child,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot th:first-child {
+    text-align: center !important;
+}
+
+@media screen and (max-width: 900px) {
+    #dayHistoryPopup #dayHistoryDateSelect {
+        max-width: 94% !important;
+        font-size: 14px !important;
+    }
+
+    #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown th,
+    #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown td {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+}
