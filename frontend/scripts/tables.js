@@ -5756,7 +5756,7 @@ function calculateShiftTableGameTotals(startTime, endTime, shiftNumber, dayId) {
 }
 
 function buildShiftTableBreakdownHtml(shiftLabel, tableTotals, expenses, shiftOpenMs, shiftCloseMs, shiftCloseLabel) {
-    const rows = sortGameBillLocations(tableTotals).map(item => '<tr><td>' + item.table_id + '</td><td>' + Number(item.total || 0).toLocaleString('en-PK') + '</td></tr>').join('');
+    const rows = sortGameBillLocations(tableTotals).map(item => '<tr><td style="text-align:center !important">' + item.table_id + '</td><td style="text-align:center !important">' + Number(item.total || 0).toLocaleString('en-PK') + '</td></tr>').join('');
     const grandTotal = (tableTotals || []).reduce((sum, item) => sum + Number(item.total || 0), 0);
     const expenseTotal = Number(expenses || 0);
     const netCash = grandTotal - expenseTotal;
@@ -5774,11 +5774,11 @@ function buildShiftTableBreakdownHtml(shiftLabel, tableTotals, expenses, shiftOp
         '\nCLOSE ' + (closeIsRunning ? 'RUNNING' : formatShiftClock(shiftCloseMs));
     return '<section class="day-history-game-breakdown" data-shift-watermark="' + watermarkText + '" style="margin-top:18px;padding:14px;border:1px solid rgba(0,220,190,.35);border-radius:12px;background:rgba(0,0,0,.16)">' +
       '<h3 style="margin:0 0 10px;color:#20d9c0">' + shiftLabel + ' — Table-wise Game Bill</h3>' +
-      '<div class="table-mobile-wrapper"><table class="history-table neon-table"><thead><tr><th>Table</th><th>Game Bill</th></tr></thead>' +
+      '<div class="table-mobile-wrapper"><table class="history-table neon-table day-history-bill-table"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th style="text-align:center !important">Table</th><th style="text-align:center !important">Game Bill</th></tr></thead>' +
       '<tbody>' + rows + '</tbody><tfoot>' +
-      '<tr><th>Grand Total</th><th>' + grandTotal.toLocaleString('en-PK') + '</th></tr>' +
-      '<tr><td>Total Expenses</td><td>− ' + expenseTotal.toLocaleString('en-PK') + '</td></tr>' +
-      '<tr><th>Net Cash</th><th style="color:#20d9c0">' + netCash.toLocaleString('en-PK') + '</th></tr>' +
+      '<tr><th style="text-align:center !important">Grand Total</th><th style="text-align:center !important">' + grandTotal.toLocaleString('en-PK') + '</th></tr>' +
+      '<tr><td style="text-align:center !important">Total Expenses</td><td style="text-align:center !important">− ' + expenseTotal.toLocaleString('en-PK') + '</td></tr>' +
+      '<tr><th style="text-align:center !important">Net Cash</th><th style="text-align:center !important;color:#20d9c0">' + netCash.toLocaleString('en-PK') + '</th></tr>' +
       '</tfoot></table></div></section>';
 }
 
@@ -7308,8 +7308,8 @@ async function loadDaySummaryFirebase() {
             total: (shift1ByName.get(name) || 0) + (shift2ByName.get(name) || 0)
         })));
         const combinedRows = orderedNames.map(item =>
-            '<tr><td>' + item.table_id + '</td><td>' +
-            (shift1ByName.get(item.table_id) || 0).toLocaleString('en-PK') + '</td><td>' +
+            '<tr><td style="text-align:center !important">' + item.table_id + '</td><td style="text-align:center !important">' +
+            (shift1ByName.get(item.table_id) || 0).toLocaleString('en-PK') + '</td><td style="text-align:center !important">' +
             (shift2ByName.get(item.table_id) || 0).toLocaleString('en-PK') + '</td></tr>'
         ).join('');
         const shift1GrandTotal = dayShift1TableTotals.reduce((sum, item) => sum + Number(item.total || 0), 0);
@@ -7321,16 +7321,16 @@ async function loadDaySummaryFirebase() {
         combinedBillHost.innerHTML =
             '<section class="day-history-game-breakdown day-history-combined-bill">' +
             '<h3>Shift 1 &amp; Shift 2 — Table Wise Game Bill</h3>' +
-            '<div class="table-mobile-wrapper"><table class="history-table neon-table">' +
-            '<thead><tr><th>Table</th><th>Shift 1 Bill</th><th>Shift 2 Bill</th></tr></thead>' +
+            '<div class="table-mobile-wrapper"><table class="history-table neon-table day-history-bill-table day-history-combined-bill-table">' +
+            '<colgroup><col style="width:33.333%"><col style="width:33.333%"><col style="width:33.333%"></colgroup><thead><tr><th style="text-align:center !important">Table</th><th style="text-align:center !important">Shift 1 Bill</th><th style="text-align:center !important">Shift 2 Bill</th></tr></thead>' +
             '<tbody>' + combinedRows + '</tbody>' +
             '<tfoot>' +
-            '<tr class="game-bill-total-row"><th>Total Game Bill</th><th>' + shift1GrandTotal.toLocaleString('en-PK') +
-            '</th><th>' + shift2GrandTotal.toLocaleString('en-PK') + '</th></tr>' +
-            '<tr class="game-bill-expense-row"><td>Total Expenses</td><td>− ' + shift1Expenses.toLocaleString('en-PK') +
-            '</td><td>− ' + shift2Expenses.toLocaleString('en-PK') + '</td></tr>' +
-            '<tr class="game-bill-net-row"><th>Net Cash</th><th>' + shift1NetCash.toLocaleString('en-PK') +
-            '</th><th>' + shift2NetCash.toLocaleString('en-PK') + '</th></tr>' +
+            '<tr class="game-bill-total-row"><th style="text-align:center !important">Total Game Bill</th><th style="text-align:center !important">' + shift1GrandTotal.toLocaleString('en-PK') +
+            '</th><th style="text-align:center !important">' + shift2GrandTotal.toLocaleString('en-PK') + '</th></tr>' +
+            '<tr class="game-bill-expense-row"><td style="text-align:center !important">Total Expenses</td><td style="text-align:center !important">− ' + shift1Expenses.toLocaleString('en-PK') +
+            '</td><td style="text-align:center !important">− ' + shift2Expenses.toLocaleString('en-PK') + '</td></tr>' +
+            '<tr class="game-bill-net-row"><th style="text-align:center !important">Net Cash</th><th style="text-align:center !important">' + shift1NetCash.toLocaleString('en-PK') +
+            '</th><th style="text-align:center !important">' + shift2NetCash.toLocaleString('en-PK') + '</th></tr>' +
             '</tfoot>' +
             '</table></div></section>';
     }
