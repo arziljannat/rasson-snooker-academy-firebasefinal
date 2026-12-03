@@ -11254,3 +11254,40 @@ and (max-width: 900px) {
     filter: brightness(1.18) !important;
     transform: translateY(-1px) scale(1.04) !important;
 }
+
+
+/* ============================================================
+   ALL GAME SECTIONS — CENTER INCOMPLETE CARD ROWS
+   Tables, Rooms and Pool each wrap independently:
+   up to 5 cards per desktop row; incomplete rows stay centered.
+   A 6th card naturally sits centered on the next row.
+   CSS-only: no rendering, Firebase or accounting logic changes.
+============================================================ */
+@media screen and (min-width: 1201px) {
+    .tables-section .game-section-grid,
+    .rooms-section .game-section-grid,
+    .pool-section .game-section-grid {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        gap: 18px !important;
+        width: 100% !important;
+        max-width: 1700px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .tables-section .game-section-grid > .table-box,
+    .rooms-section .game-section-grid > .table-box,
+    .pool-section .game-section-grid > .table-box {
+        flex: 0 1 calc((100% - 72px) / 5) !important;
+        width: calc((100% - 72px) / 5) !important;
+        min-width: 0 !important;
+        max-width: calc((100% - 72px) / 5) !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
