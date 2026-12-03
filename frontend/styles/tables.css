@@ -10041,7 +10041,7 @@ and (max-width: 900px) {
 }
 
 /* Amount is the key figure: warm gold highlight, same as Shift Close headings. */
-.game-section .timer-line:has(#amount-__card__) span:last-child {
+.game-section .timer-line:has(span[id^="amount-"]) span:last-child {
     color: #ffe0a0 !important;
 }
 
