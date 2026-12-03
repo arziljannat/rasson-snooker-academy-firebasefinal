@@ -7348,3 +7348,108 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* DAY HISTORY — RESTORE ALL SUMMARY DATA VISIBILITY (SHIFT 1, SHIFT 2, COMBINED)
+   CSS-only: prevent long labels/values from being clipped at 100% zoom. */
+#dayHistoryPopup #dayShift1Body .summary-box,
+#dayHistoryPopup #dayShift2Body .summary-box,
+#dayHistoryPopup #dayCombinedBody .summary-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(100%, 980px) !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row,
+#dayHistoryPopup #dayShift2Body .summary-row,
+#dayHistoryPopup #dayCombinedBody .summary-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 2px minmax(0, max-content) !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    justify-items: stretch !important;
+    width: min(100%, 680px) !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 9px 10px !important;
+    column-gap: 10px !important;
+    color: #eaf2ec !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row::before,
+#dayHistoryPopup #dayShift2Body .summary-row::before,
+#dayHistoryPopup #dayCombinedBody .summary-row::before {
+    content: "" !important;
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: stretch !important;
+    width: 2px !important;
+    min-height: 24px !important;
+    background: linear-gradient(180deg, transparent, rgba(0,255,204,.95), transparent) !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row span:first-child,
+#dayHistoryPopup #dayShift2Body .summary-row span:first-child,
+#dayHistoryPopup #dayCombinedBody .summary-row span:first-child {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: right !important;
+    justify-self: stretch !important;
+    color: #eaf2ec !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row span:last-child,
+#dayHistoryPopup #dayShift2Body .summary-row span:last-child,
+#dayHistoryPopup #dayCombinedBody .summary-row span:last-child {
+    display: block !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+    justify-self: start !important;
+    color: #8fffe0 !important;
+    font-variant-numeric: tabular-nums !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-heading,
+#dayHistoryPopup #dayShift2Body .summary-heading,
+#dayHistoryPopup #dayCombinedBody .summary-heading,
+#dayHistoryPopup #dayShift1Body .summary-section-title,
+#dayHistoryPopup #dayShift2Body .summary-section-title,
+#dayHistoryPopup #dayCombinedBody .summary-section-title {
+    position: relative !important;
+    z-index: 2 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+@media screen and (max-width: 700px) {
+    #dayHistoryPopup #dayShift1Body .summary-row,
+    #dayHistoryPopup #dayShift2Body .summary-row,
+    #dayHistoryPopup #dayCombinedBody .summary-row {
+        grid-template-columns: minmax(0, 1fr) 2px minmax(0, max-content) !important;
+        column-gap: 7px !important;
+        padding: 8px 6px !important;
+    }
+}
