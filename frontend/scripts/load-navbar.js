@@ -106,12 +106,12 @@ function initializeNavbar() {
         logoutButton.insertBefore(icon, logoutButton.firstChild);
     }
 
-    // Decorative snooker table and crossed cues placed AFTER (not inside) Logout.
+    // Decorative triangular snooker-ball rack and cue placed AFTER (not inside) Logout.
     if (logoutButton && !document.querySelector(".logout-snooker-decoration")) {
         const decoration = document.createElement("span");
         decoration.className = "logout-snooker-decoration";
         decoration.setAttribute("aria-hidden", "true");
-        decoration.innerHTML = '<svg viewBox="0 0 32 32" focusable="false"><rect x="3.5" y="5.5" width="25" height="21" rx="3"/><circle cx="5.5" cy="7.5" r="1.2"/><circle cx="26.5" cy="7.5" r="1.2"/><circle cx="5.5" cy="24.5" r="1.2"/><circle cx="26.5" cy="24.5" r="1.2"/><path d="M9 22 23 9M11 9l12 13"/><path d="m21.5 8.5 2-2M22.5 22.5l2 2"/></svg>';
+        decoration.innerHTML = '<svg viewBox="0 0 52 48" focusable="false"><path d="M24 4 5 37h38L24 4Z" fill="rgba(232,185,95,.08)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="24" cy="11" r="3.1" fill="#F4F0E8" stroke="#B9B2A5"/><circle cx="19" cy="17.5" r="3.1" fill="#D92735" stroke="#FF8A8F"/><circle cx="29" cy="17.5" r="3.1" fill="#D92735" stroke="#FF8A8F"/><circle cx="14" cy="24" r="3.1" fill="#F2C94C" stroke="#FFE69A"/><circle cx="24" cy="24" r="3.1" fill="#2368D8" stroke="#8CB8FF"/><circle cx="34" cy="24" r="3.1" fill="#D92735" stroke="#FF8A8F"/><circle cx="9.5" cy="30.5" r="3.1" fill="#242424" stroke="#A8A8A8"/><circle cx="19" cy="30.5" r="3.1" fill="#D92735" stroke="#FF8A8F"/><circle cx="29" cy="30.5" r="3.1" fill="#D92735" stroke="#FF8A8F"/><circle cx="38.5" cy="30.5" r="3.1" fill="#D92735" stroke="#FF8A8F"/><path d="m43 43 6-30" stroke="#D9B477" stroke-width="2.5" stroke-linecap="round"/><path d="m48.4 12.8.7-3.2" stroke="#F4E4C4" stroke-width="1.4" stroke-linecap="round"/><circle cx="4.5" cy="42" r="3" fill="#F4F0E8" stroke="#B9B2A5"/></svg>';
         logoutButton.insertAdjacentElement("afterend", decoration);
     }
 
