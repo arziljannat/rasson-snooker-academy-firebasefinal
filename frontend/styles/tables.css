@@ -7453,3 +7453,50 @@ and (max-width: 900px) {
         padding: 8px 6px !important;
     }
 }
+
+
+/* DAY HISTORY — ONE MAIN POPUP SCROLL ONLY
+   Shift 1, Shift 2 and Combined panels must grow naturally; never scroll internally. */
+#dayHistoryPopup .popup-box {
+    max-height: 92vh !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+}
+
+#dayHistoryPopup #dayShift1Body,
+#dayHistoryPopup #dayShift2Body,
+#dayHistoryPopup #dayCombinedBody,
+#dayHistoryPopup #dayShift1Body .summary-box,
+#dayHistoryPopup #dayShift2Body .summary-box,
+#dayHistoryPopup #dayCombinedBody .summary-box,
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown,
+#dayHistoryPopup #dayCombinedBody .day-history-game-breakdown {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    overscroll-behavior: auto !important;
+}
+
+#dayHistoryPopup #dayShift1Body,
+#dayHistoryPopup #dayShift2Body,
+#dayHistoryPopup #dayCombinedBody {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-box,
+#dayHistoryPopup #dayShift2Body .summary-box,
+#dayHistoryPopup #dayCombinedBody .summary-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(100%, 980px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
