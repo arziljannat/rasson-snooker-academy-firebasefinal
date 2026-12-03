@@ -11060,3 +11060,31 @@ and (max-width: 900px) {
 .table-actions .dual-btn-row.hidden {
     display: none !important;
 }
+
+
+/* ============================================================
+   TABLE CARDS — RESTORE BALANCED WIDTH + EXACTLY 5 DESKTOP COLUMNS
+   CSS-only: preserve all rendering, button and accounting logic.
+============================================================ */
+@media screen and (min-width: 1201px) {
+    .tables-section .game-section-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        max-width: 1700px !important;
+        padding: 0 10px !important;
+        gap: 18px !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+        align-items: start !important;
+    }
+
+    .tables-section .table-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        justify-self: stretch !important;
+        box-sizing: border-box !important;
+    }
+}
