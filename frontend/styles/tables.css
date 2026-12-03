@@ -9165,3 +9165,22 @@ and (max-width: 900px) {
         grid-column: 1 !important;
     }
 }
+
+
+
+/* SHIFT SUMMARY — CENTER BOTH LABEL AND AMOUNT AROUND THE DIVIDER */
+#shiftSummaryPopup #shiftSummaryRows .summary-row {
+    grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr) !important;
+    justify-items: stretch !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-row span:first-child {
+    justify-self: center !important;
+    text-align: center !important;
+    min-width: 0 !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .summary-row span:last-child {
+    justify-self: center !important;
+    text-align: center !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+}
