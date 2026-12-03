@@ -1224,3 +1224,66 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         font-size: 23px;
     }
 }
+
+
+/* CLOCK CLEANUP — large time-only display with premium blink */
+#digitalClock {
+    width: 292px;
+    min-width: 292px;
+    height: 78px;
+    padding: 10px 20px;
+    justify-content: center;
+    gap: 0;
+    border-radius: 17px;
+}
+
+#digitalClock .clock-content {
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+#digitalClock .clock-main {
+    font-size: 32px;
+    letter-spacing: 2px;
+    gap: 9px;
+    line-height: 1.25;
+}
+
+#digitalClock #clockTime {
+    animation: premiumTimeBlink 1.6s ease-in-out infinite;
+    text-shadow: 0 0 8px rgba(255,217,138,.45);
+}
+
+#digitalClock #clockPeriod {
+    font-size: 13px;
+    animation: premiumPeriodGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes premiumTimeBlink {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 7px rgba(255,217,138,.35), 0 0 13px rgba(232,185,95,.16);
+    }
+    50% {
+        opacity: .48;
+        text-shadow: 0 0 15px rgba(255,217,138,.9), 0 0 27px rgba(232,185,95,.55);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #digitalClock {
+        width: 100%;
+        min-width: 0;
+        max-width: 292px;
+        height: 70px;
+        padding: 9px 14px;
+    }
+    #digitalClock .clock-main {
+        font-size: 29px;
+        letter-spacing: 1.5px;
+    }
+    #digitalClock #clockPeriod {
+        font-size: 12px;
+    }
+}
