@@ -1287,3 +1287,21 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         font-size: 12px;
     }
 }
+
+
+/* EXTRA-LARGE NAVBAR DIGITAL TIME */
+#digitalClock .clock-main {
+    font-size: 72px !important;
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+#digitalClock #clockPeriod {
+    font-size: 16px !important;
+}
+
+@media screen and (max-width: 768px) {
+    #digitalClock .clock-main {
+        font-size: 58px !important;
+    }
+}
