@@ -1097,3 +1097,56 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         gap: 7px;
     }
 }
+
+
+/* LARGE STANDALONE GOLD CROWN — immediately before the clock panel */
+.navbar-crown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    margin: 0 12px 0 0;
+    color: #FFD36F;
+    border: 1px solid rgba(232,185,95,.52);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(75,55,20,.52), rgba(16,15,12,.92));
+    box-shadow: 0 0 10px rgba(232,185,95,.35),
+                0 0 24px rgba(232,185,95,.22),
+                inset 0 0 12px rgba(255,220,140,.08);
+    filter: drop-shadow(0 0 5px rgba(255,211,111,.55));
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.navbar-crown svg {
+    display: block;
+    width: 43px;
+    height: 43px;
+    fill: rgba(255,211,111,.24);
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.navbar-crown:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 0 15px rgba(232,185,95,.58),
+                0 0 32px rgba(232,185,95,.35),
+                inset 0 0 14px rgba(255,220,140,.12);
+}
+
+@media screen and (max-width: 768px) {
+    .navbar-crown {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        margin-right: 8px;
+        border-radius: 13px;
+    }
+    .navbar-crown svg {
+        width: 36px;
+        height: 36px;
+    }
+}
