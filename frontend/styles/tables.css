@@ -10313,3 +10313,31 @@ and (max-width: 900px) {
         flex-basis: 17px;
     }
 }
+
+
+/* ============================================================
+   RASSON BRAND TYPOGRAPHY — keep each heading's original size
+   Matches the navbar Rasson title's premium gold shimmer.
+============================================================ */
+.tables-heading,
+.game-section .table-title {
+    font-family: "Century Schoolbook", Georgia, serif !important;
+    font-weight: 900 !important;
+    letter-spacing: 2.2px !important;
+    text-transform: uppercase !important;
+    background: linear-gradient(100deg, #fff4d8 5%, #E8B95F 45%, #fff0c9 70%, #c8953e 100%) !important;
+    background-size: 220% auto !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    animation: rassonBrandShimmer 8s ease-in-out infinite !important;
+}
+
+.tables-heading {
+    font-size: 30px !important;
+}
+
+.game-section .table-title {
+    font-size: 22px !important;
+}
