@@ -8170,3 +8170,44 @@ and (max-width: 900px) {
 #dayHistoryPopup .day-history-game-breakdown tfoot td {
     text-align: center !important;
 }
+
+
+/* HARD FIX: Day History game-bill cells must never inherit right alignment. */
+#dayHistoryPopup table.day-history-bill-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+#dayHistoryPopup table.day-history-bill-table th,
+#dayHistoryPopup table.day-history-bill-table td,
+#dayHistoryPopup table.day-history-bill-table th *,
+#dayHistoryPopup table.day-history-bill-table td * {
+    text-align: center !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) th:first-child,
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) td:first-child {
+    width: 50% !important;
+    border-right: 2px solid #00ffcc !important;
+}
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) th:nth-child(2),
+#dayHistoryPopup table.day-history-bill-table:not(.day-history-combined-bill-table) td:nth-child(2) {
+    width: 50% !important;
+}
+#dayHistoryPopup table.day-history-combined-bill-table th,
+#dayHistoryPopup table.day-history-combined-bill-table td {
+    width: 33.333% !important;
+}
+#dayHistoryPopup table.day-history-combined-bill-table th:first-child,
+#dayHistoryPopup table.day-history-combined-bill-table td:first-child,
+#dayHistoryPopup table.day-history-combined-bill-table th:nth-child(2),
+#dayHistoryPopup table.day-history-combined-bill-table td:nth-child(2) {
+    border-right: 2px solid #00ffcc !important;
+}
+#dayHistoryPopup table.day-history-bill-table tfoot th,
+#dayHistoryPopup table.day-history-bill-table tfoot td {
+    text-align: center !important;
+}
