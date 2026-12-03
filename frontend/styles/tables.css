@@ -11005,3 +11005,49 @@ and (max-width: 900px) {
         transition: none !important;
     }
 }
+
+
+/* ============================================================
+   TABLE CARD WIDTH + BUTTON FIT + TRASH BIN ICON
+============================================================ */
+.table-actions button[id^="deleteBtn-"]::before {
+    content: "🗑" !important;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif !important;
+    font-size: 1.12em !important;
+    filter: drop-shadow(0 0 5px rgba(255,105,105,.55));
+}
+
+.game-section .table-box {
+    width: 330px !important;
+    min-width: 320px !important;
+    max-width: 330px !important;
+    box-sizing: border-box !important;
+}
+
+.game-section .second-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.game-section .second-row .small-btn {
+    flex: 1 1 calc(33.333% - 7px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 7px 5px !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    .game-section .table-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+}
