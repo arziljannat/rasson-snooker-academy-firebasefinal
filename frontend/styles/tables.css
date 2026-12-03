@@ -11614,3 +11614,67 @@ and (max-width: 900px) {
         font-size: 18px !important;
     }
 }
+
+
+/* ============================================================
+   HISTORY UNPAID -> BILL POPUP: MATCH HISTORY PREMIUM THEME
+   Screen-only styling; thermal print receipt remains unchanged.
+============================================================ */
+@media screen {
+    #billPopup {
+        background: rgba(0, 0, 0, .82) !important;
+        backdrop-filter: blur(7px) !important;
+    }
+
+    #billPopup .popup-box {
+        background: #08110f !important;
+        border: 2px solid #00ff88 !important;
+        border-radius: 20px !important;
+        box-shadow: 0 0 25px rgba(0,255,136,.35), 0 0 55px rgba(0,255,136,.12) !important;
+        color: #fff !important;
+    }
+
+    #billPopup #billDetails > div {
+        background: rgba(255,255,255,.035) !important;
+        color: #fff !important;
+        border: 1px solid rgba(0,255,136,.28) !important;
+        border-radius: 14px !important;
+        box-shadow: inset 0 0 16px rgba(0,255,136,.045) !important;
+        padding: 16px !important;
+    }
+
+    #billPopup #billDetails h3,
+    #billPopup #billDetails p,
+    #billPopup #billDetails small,
+    #billPopup #billDetails b,
+    #billPopup #billDetails span {
+        color: #f3fff9 !important;
+    }
+
+    #billPopup #billDetails hr {
+        border: 0 !important;
+        border-top: 1px solid rgba(0,255,136,.42) !important;
+        margin: 12px 0 !important;
+    }
+
+    #billPopup #billDetails img {
+        filter: drop-shadow(0 0 5px rgba(0,255,136,.18));
+    }
+
+    #billPopup #discountSection label {
+        color: #00ffe1 !important;
+        font-weight: 800 !important;
+    }
+
+    #billPopup #paidBtn,
+    #billPopup #applyDiscountBtn {
+        border-radius: 12px !important;
+        font-weight: 900 !important;
+        box-shadow: 0 0 12px rgba(0,255,136,.22) !important;
+    }
+
+    #billPopup #cancelBillBtn {
+        border-radius: 12px !important;
+        font-weight: 900 !important;
+    }
+}
