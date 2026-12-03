@@ -9206,3 +9206,31 @@ and (max-width: 900px) {
     margin-top: auto !important;
     margin-bottom: auto !important;
 }
+
+
+/* DAY HISTORY — VERTICALLY CENTER ALL THREE TABLE-WISE GAME BILLS
+   Match the Shift Summary / Shift Close bill alignment for Shift 1,
+   Shift 2 and Combined. Keep headings above the centered bill tables. */
+#dayHistoryPopup #dayShift1TableBreakdown,
+#dayHistoryPopup #dayShift2TableBreakdown,
+#dayHistoryPopup #dayCombinedTableBreakdown {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    min-height: 100% !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown {
+    justify-content: center !important;
+    align-self: stretch !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown > .table-mobile-wrapper {
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+}
