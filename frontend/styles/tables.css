@@ -11291,3 +11291,210 @@ and (max-width: 900px) {
         box-sizing: border-box !important;
     }
 }
+
+
+/* ============================================================
+   RASSON POPUP ALIGNMENT POLISH — DELETE / EDIT / SHIFT / CANTEEN
+   Visual-only CSS. Existing IDs, inputs, handlers and data logic stay intact.
+============================================================ */
+
+/* Shared dark glass + champagne-gold premium shell. */
+#deletePopup .popup-box {
+    position: relative !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 15px !important;
+    width: 410px !important;
+    max-width: min(94vw, 410px) !important;
+    padding: 27px !important;
+    color: #f4ead5 !important;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(232,185,95,.12), transparent 58%),
+        linear-gradient(145deg, rgba(20,22,25,.98), rgba(5,8,11,.99) 62%, rgba(25,20,13,.98)) !important;
+    border: 1px solid rgba(232,185,95,.72) !important;
+    border-radius: 20px !important;
+    box-shadow:
+        0 18px 55px rgba(0,0,0,.62),
+        0 0 22px rgba(232,185,95,.17),
+        inset 0 1px 0 rgba(255,255,255,.09),
+        inset 0 0 22px rgba(232,185,95,.045) !important;
+}
+
+#deletePopup .popup-box h2,
+#editTablePopup .popup-box h2,
+#shiftTablePopup .popup-content h3,
+#canteenPopup .popup-box h2 {
+    text-align: center !important;
+}
+
+#deletePopup .popup-box h2 {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto 5px !important;
+    padding: 0 8px 10px !important;
+    color: #ffe5ad !important;
+    font-family: "Century Schoolbook", Georgia, serif !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    border-bottom: 2px solid rgba(232,185,95,.78) !important;
+    text-shadow: 0 0 12px rgba(232,185,95,.32) !important;
+}
+
+#deletePopup .popup-box p {
+    width: 100% !important;
+    margin: 0 !important;
+    color: #f0dfbf !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    text-align: center !important;
+}
+
+#deletePopup .popup-buttons {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 5px 0 0 !important;
+}
+
+#deletePopup .popup-buttons button {
+    min-width: 112px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 10px 18px !important;
+    border: 1px solid rgba(232,185,95,.7) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, rgba(232,185,95,.17), rgba(13,16,19,.96)) !important;
+    color: #ffe7b5 !important;
+    font-family: "Century Schoolbook", Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: .5px !important;
+    box-shadow: 0 0 11px rgba(232,185,95,.12), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+
+#deletePopup #confirmDeleteBtn {
+    border-color: rgba(255,92,92,.72) !important;
+    color: #ffaaaa !important;
+    background: linear-gradient(145deg, rgba(255,68,68,.17), rgba(15,10,12,.96)) !important;
+    box-shadow: 0 0 10px rgba(255,68,68,.14) !important;
+}
+
+/* EDIT: compact centered fields; no more oversized full-width boxes. */
+#editTablePopup .popup-box {
+    width: 410px !important;
+    max-width: min(94vw, 410px) !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+#editTablePopup .popup-box label {
+    width: 270px !important;
+    max-width: 100% !important;
+    margin: 0 auto -9px !important;
+    text-align: center !important;
+}
+
+#editTablePopup .popup-box input {
+    display: block !important;
+    width: 270px !important;
+    max-width: 100% !important;
+    margin: 0 auto 5px !important;
+    text-align: center !important;
+}
+
+/* SHIFT TABLE: popup width follows its content and everything is centered. */
+#shiftTablePopup .popup-content {
+    width: 370px !important;
+    max-width: min(94vw, 370px) !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 14px !important;
+}
+
+#shiftTablePopup .popup-content h3 {
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+#shiftTablePopup .popup-content label {
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+#shiftTablePopup #shiftTableSelect {
+    display: block !important;
+    width: 270px !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    text-align-last: center !important;
+}
+
+/* CANTEEN: centered heading, item information and quantity controls. */
+#canteenPopup .popup-box {
+    align-items: center !important;
+    text-align: center !important;
+}
+
+#canteenPopup #canteenList {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#canteenPopup .canteen-item-card {
+    align-items: center !important;
+}
+
+#canteenPopup .canteen-item-info {
+    text-align: center !important;
+}
+
+#canteenPopup .canteen-item-name,
+#canteenPopup .canteen-item-price,
+#canteenPopup .canteen-stock {
+    text-align: center !important;
+}
+
+#canteenPopup .canteen-qty-controls {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+#canteenPopup .popup-buttons {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+@media (max-width: 600px) {
+    #deletePopup .popup-box {
+        width: calc(100vw - 30px) !important;
+        max-width: none !important;
+        padding: 21px 17px !important;
+    }
+    #editTablePopup .popup-box {
+        width: calc(100vw - 30px) !important;
+        max-width: none !important;
+        padding: 21px 17px !important;
+    }
+    #editTablePopup .popup-box label,
+    #editTablePopup .popup-box input,
+    #shiftTablePopup #shiftTableSelect {
+        width: 100% !important;
+    }
+    #shiftTablePopup .popup-content {
+        width: calc(100vw - 30px) !important;
+        max-width: none !important;
+        padding: 21px 17px !important;
+    }
+}
