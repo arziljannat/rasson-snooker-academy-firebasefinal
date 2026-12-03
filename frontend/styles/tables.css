@@ -7726,3 +7726,122 @@ and (max-width: 900px) {
         padding: 12px !important;
     }
 }
+
+
+/* DAY HISTORY — MATCH PANEL HEIGHTS + KEEP BILL TABLE DIRECTLY UNDER ITS HEADING */
+#dayHistoryPopup .day-history-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    column-gap: 20px !important;
+}
+#dayHistoryPopup .day-history-summary-column,
+#dayHistoryPopup .day-history-bill-column {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    align-self: stretch !important;
+}
+#dayHistoryPopup .day-history-summary-column .table-mobile-wrapper {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+}
+#dayHistoryPopup .day-history-summary-column .table-mobile-wrapper > table,
+#dayHistoryPopup .day-history-summary-column .table-mobile-wrapper > table > tbody,
+#dayHistoryPopup .day-history-summary-column .table-mobile-wrapper > table > tbody > tr,
+#dayHistoryPopup .day-history-summary-column .table-mobile-wrapper > table > tbody > tr > td {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-summary-column .summary-box {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown h3 {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin: 0 0 14px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown > .table-mobile-wrapper {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: separate !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown th,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown th:first-child,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown td:first-child {
+    text-align: left !important;
+}
+#dayHistoryPopup .day-history-combined-bill table {
+    table-layout: fixed !important;
+}
+#dayHistoryPopup .day-history-combined-bill th:first-child,
+#dayHistoryPopup .day-history-combined-bill td:first-child {
+    width: 36% !important;
+}
+#dayHistoryPopup .day-history-combined-bill th:nth-child(2),
+#dayHistoryPopup .day-history-combined-bill td:nth-child(2),
+#dayHistoryPopup .day-history-combined-bill th:nth-child(3),
+#dayHistoryPopup .day-history-combined-bill td:nth-child(3) {
+    width: 32% !important;
+    text-align: center !important;
+}
+@media (max-width: 850px) {
+    #dayHistoryPopup .day-history-pair {
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: stretch !important;
+    }
+    #dayHistoryPopup .day-history-summary-column .summary-box,
+    #dayHistoryPopup .day-history-bill-column .day-history-game-breakdown {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+}
