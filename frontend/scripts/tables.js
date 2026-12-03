@@ -5756,7 +5756,7 @@ function calculateShiftTableGameTotals(startTime, endTime, shiftNumber, dayId) {
 }
 
 function buildShiftTableBreakdownHtml(shiftLabel, tableTotals, expenses, shiftOpenMs, shiftCloseMs, shiftCloseLabel) {
-    const rows = sortGameBillLocations(tableTotals).map(item => '<tr><td>' + item.table_id + '</td><td style="text-align:right">' + Number(item.total || 0).toLocaleString('en-PK') + '</td></tr>').join('');
+    const rows = sortGameBillLocations(tableTotals).map(item => '<tr><td>' + item.table_id + '</td><td>' + Number(item.total || 0).toLocaleString('en-PK') + '</td></tr>').join('');
     const grandTotal = (tableTotals || []).reduce((sum, item) => sum + Number(item.total || 0), 0);
     const expenseTotal = Number(expenses || 0);
     const netCash = grandTotal - expenseTotal;
@@ -5774,11 +5774,11 @@ function buildShiftTableBreakdownHtml(shiftLabel, tableTotals, expenses, shiftOp
         '\nCLOSE ' + (closeIsRunning ? 'RUNNING' : formatShiftClock(shiftCloseMs));
     return '<section class="day-history-game-breakdown" data-shift-watermark="' + watermarkText + '" style="margin-top:18px;padding:14px;border:1px solid rgba(0,220,190,.35);border-radius:12px;background:rgba(0,0,0,.16)">' +
       '<h3 style="margin:0 0 10px;color:#20d9c0">' + shiftLabel + ' — Table-wise Game Bill</h3>' +
-      '<div class="table-mobile-wrapper"><table class="history-table neon-table"><thead><tr><th>Table</th><th style="text-align:right">Game Bill</th></tr></thead>' +
+      '<div class="table-mobile-wrapper"><table class="history-table neon-table"><thead><tr><th>Table</th><th>Game Bill</th></tr></thead>' +
       '<tbody>' + rows + '</tbody><tfoot>' +
-      '<tr><th>Grand Total</th><th style="text-align:right">' + grandTotal.toLocaleString('en-PK') + '</th></tr>' +
-      '<tr><td>Total Expenses</td><td style="text-align:right">− ' + expenseTotal.toLocaleString('en-PK') + '</td></tr>' +
-      '<tr><th>Net Cash</th><th style="text-align:right;color:#20d9c0">' + netCash.toLocaleString('en-PK') + '</th></tr>' +
+      '<tr><th>Grand Total</th><th>' + grandTotal.toLocaleString('en-PK') + '</th></tr>' +
+      '<tr><td>Total Expenses</td><td>− ' + expenseTotal.toLocaleString('en-PK') + '</td></tr>' +
+      '<tr><th>Net Cash</th><th style="color:#20d9c0">' + netCash.toLocaleString('en-PK') + '</th></tr>' +
       '</tfoot></table></div></section>';
 }
 
