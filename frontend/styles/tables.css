@@ -8035,3 +8035,92 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* SHIFT 1 + SHIFT 2 SUMMARY — CENTER THE COMPLETE LABEL / DIVIDER / AMOUNT GROUP */
+#dayHistoryPopup #dayShift1Body .summary-box,
+#dayHistoryPopup #dayShift2Body .summary-box {
+    align-items: center !important;
+    text-align: center !important;
+}
+#dayHistoryPopup #dayShift1Body .summary-box .summary-heading,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-heading,
+#dayHistoryPopup #dayShift1Body .summary-box .summary-section-title,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-section-title {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#dayHistoryPopup #dayShift1Body .summary-box .summary-row,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-row {
+    display: grid !important;
+    grid-template-columns: max-content 2px max-content !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    align-items: center !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 9px 10px !important;
+    column-gap: 10px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup #dayShift1Body .summary-box .summary-row::before,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-row::before {
+    content: "" !important;
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: stretch !important;
+    justify-self: center !important;
+    width: 2px !important;
+    min-height: 24px !important;
+    background: linear-gradient(180deg, transparent, rgba(0,255,204,.95), transparent) !important;
+}
+#dayHistoryPopup #dayShift1Body .summary-box .summary-row > span:first-child,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-row > span:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    justify-self: end !important;
+    text-align: right !important;
+    white-space: normal !important;
+}
+#dayHistoryPopup #dayShift1Body .summary-box .summary-row > span:last-child,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-row > span:last-child {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    justify-self: start !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+}
+@media (max-width: 700px) {
+    #dayHistoryPopup #dayShift1Body .summary-box .summary-row,
+    #dayHistoryPopup #dayShift2Body .summary-box .summary-row {
+        grid-template-columns: minmax(0, 1fr) 2px minmax(0, max-content) !important;
+        width: min(100%, 100%) !important;
+        column-gap: 7px !important;
+        padding: 8px 6px !important;
+    }
+    #dayHistoryPopup #dayShift1Body .summary-box .summary-row > span:first-child,
+    #dayHistoryPopup #dayShift2Body .summary-box .summary-row > span:first-child {
+        justify-self: stretch !important;
+        text-align: right !important;
+    }
+    #dayHistoryPopup #dayShift1Body .summary-box .summary-row > span:last-child,
+    #dayHistoryPopup #dayShift2Body .summary-box .summary-row > span:last-child {
+        justify-self: start !important;
+        text-align: left !important;
+    }
+}
