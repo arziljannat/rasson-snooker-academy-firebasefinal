@@ -7596,3 +7596,51 @@ and (max-width: 900px) {
     overflow-x: hidden !important;
     overflow-y: auto !important;
 }
+
+
+/* DAY HISTORY — CENTER EVERY DATA PANEL */
+#dayHistoryPopup .table-mobile-wrapper > table {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+#dayHistoryPopup .table-mobile-wrapper > table > tbody > tr > td {
+    text-align: center !important;
+    vertical-align: top !important;
+}
+
+#dayHistoryPopup .summary-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(100%, 980px) !important;
+    max-width: 100% !important;
+    margin: 8px auto 18px !important;
+    align-self: center !important;
+    float: none !important;
+    box-sizing: border-box !important;
+}
+
+#dayHistoryPopup #dayShift1TableBreakdown,
+#dayHistoryPopup #dayShift2TableBreakdown,
+#dayHistoryPopup .day-history-game-breakdown {
+    display: block !important;
+    width: min(100%, 1100px) !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    float: none !important;
+    align-self: center !important;
+    box-sizing: border-box !important;
+}
+
+#dayHistoryPopup .day-history-game-breakdown table {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+#dayHistoryPopup .summary-heading,
+#dayHistoryPopup .summary-section-title {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+}
