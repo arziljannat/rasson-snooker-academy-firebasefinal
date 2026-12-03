@@ -1468,9 +1468,23 @@ function checkOut(id) {
         "playerCheckoutTableName"
     ).innerText = t.name;
 
-    document.getElementById(
-        "playerCheckoutVs"
-    ).innerText = `${player1} VS ${player2}`;
+    const matchup = document.getElementById("playerCheckoutVs");
+    const player1Name = document.createElement("span");
+    const versusIcon = document.createElement("span");
+    const player2Name = document.createElement("span");
+
+    player1Name.className = "checkout-player-name";
+    player1Name.textContent = player1;
+
+    versusIcon.className = "checkout-versus-icon";
+    versusIcon.textContent = "⚔";
+    versusIcon.setAttribute("aria-label", "versus");
+    versusIcon.setAttribute("title", "Versus");
+
+    player2Name.className = "checkout-player-name";
+    player2Name.textContent = player2;
+
+    matchup.replaceChildren(player1Name, versusIcon, player2Name);
 
     document.getElementById(
         "checkoutPlayer1Btn"
