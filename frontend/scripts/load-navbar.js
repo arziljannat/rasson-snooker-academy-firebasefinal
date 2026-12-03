@@ -102,8 +102,17 @@ function initializeNavbar() {
         const icon = document.createElement("span");
         icon.className = "nav-icon";
         icon.setAttribute("aria-hidden", "true");
-        icon.innerHTML = '<svg viewBox="0 0 32 32" focusable="false"><rect x="3.5" y="5.5" width="25" height="21" rx="3"/><circle cx="5.5" cy="7.5" r="1.2"/><circle cx="26.5" cy="7.5" r="1.2"/><circle cx="5.5" cy="24.5" r="1.2"/><circle cx="26.5" cy="24.5" r="1.2"/><path d="M9 22 23 9M11 9l12 13"/><path d="m21.5 8.5 2-2M22.5 22.5l2 2"/></svg>';
+        icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>';
         logoutButton.insertBefore(icon, logoutButton.firstChild);
+    }
+
+    // Decorative snooker table and crossed cues placed AFTER (not inside) Logout.
+    if (logoutButton && !document.querySelector(".logout-snooker-decoration")) {
+        const decoration = document.createElement("span");
+        decoration.className = "logout-snooker-decoration";
+        decoration.setAttribute("aria-hidden", "true");
+        decoration.innerHTML = '<svg viewBox="0 0 32 32" focusable="false"><rect x="3.5" y="5.5" width="25" height="21" rx="3"/><circle cx="5.5" cy="7.5" r="1.2"/><circle cx="26.5" cy="7.5" r="1.2"/><circle cx="5.5" cy="24.5" r="1.2"/><circle cx="26.5" cy="24.5" r="1.2"/><path d="M9 22 23 9M11 9l12 13"/><path d="m21.5 8.5 2-2M22.5 22.5l2 2"/></svg>';
+        logoutButton.insertAdjacentElement("afterend", decoration);
     }
 
     // ✅ ACTIVE PAGE
