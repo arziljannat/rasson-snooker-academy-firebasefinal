@@ -1445,3 +1445,24 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         font-size: clamp(40px, 9.5vw, 55px) !important;
     }
 }
+
+
+/* SNOOKER TABLE + CROSSED CUES ICON BESIDE LOGOUT */
+.nav-wrapper .logout-btn .nav-icon {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+    color: #FFD36F;
+    filter: drop-shadow(0 0 5px rgba(255,211,111,.5));
+    transition: color .22s ease, filter .22s ease, transform .22s ease;
+}
+.nav-wrapper .logout-btn .nav-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.65;
+}
+.nav-wrapper .logout-btn:hover .nav-icon {
+    color: #8FFFF0;
+    filter: drop-shadow(0 0 7px rgba(32,201,232,.8));
+    transform: rotate(-5deg) scale(1.08);
+}
