@@ -5795,19 +5795,23 @@ function getTotalCollection() {
 function sortGameBillLocations(items) {
     const getGroup = name => {
         const label = String(name || "").trim().toLowerCase();
-        if (/^(room|rooms)\\b/.test(label)) return 1;
-        if (/^(pool|pools)\\b/.test(label)) return 2;
-        return 0;
+        if (/^rooms?\b/.test(label)) return 1;
+        if (/^pools?\b/.test(label)) return 2;
+        return 0; // Tables first
     };
 
     return [...(items || [])].sort((a, b) => {
-        const groupDifference = getGroup(a.table_id) - getGroup(b.table_id);
+        const nameA = String(a.table_id || "").trim();
+        const nameB = String(b.table_id || "").trim();
+
+        const groupDifference = getGroup(nameA) - getGroup(nameB);
         if (groupDifference !== 0) return groupDifference;
 
-        const numberA = Number(String(a.table_id || "").match(/\\d+/)?.[0] || 0);
-        const numberB = Number(String(b.table_id || "").match(/\\d+/)?.[0] || 0);
-        if (numberA && numberB && numberA !== numberB) return numberA - numberB;
-        return String(a.table_id || "").localeCompare(String(b.table_id || ""), undefined, { numeric: true });
+        const numberA = Number(nameA.match(/\d+/)?.[0] || 0);
+        const numberB = Number(nameB.match(/\d+/)?.[0] || 0);
+        if (numberA !== numberB) return numberA - numberB;
+
+        return nameA.localeCompare(nameB, undefined, { numeric: true });
     });
 }
 
