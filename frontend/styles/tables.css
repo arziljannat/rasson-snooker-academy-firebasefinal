@@ -9184,3 +9184,25 @@ and (max-width: 900px) {
     min-width: 0 !important;
     white-space: normal !important;
 }
+
+
+/* SHIFT SUMMARY — VERTICALLY CENTER TABLE-WISE GAME BILL CONTENT
+   Centers the heading and bill data from top-to-bottom in all three panels:
+   Shift 1, Shift 2 and Combined. Presentation only. */
+#shiftSummaryPopup #shiftSummaryRows > .shift-summary-pair > .day-history-bill-column {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    min-height: 100% !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown {
+    justify-content: center !important;
+    align-self: stretch !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+#shiftSummaryPopup #shiftSummaryRows .day-history-game-breakdown > .table-mobile-wrapper {
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+}
