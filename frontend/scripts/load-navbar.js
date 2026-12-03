@@ -70,6 +70,42 @@ function initializeNavbar() {
         }, 300);
     }
 
+    // ✅ NAV BUTTON ICONS — run after navbar.html is inserted into the page
+    const navIconPaths = {
+        overview: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+        dashboard: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+        tables: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5M8 20v-4m8 4v-4"/>',
+        bookings: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m4 4 2 2 4-4"/>',
+        expenses: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
+        easypaisa: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4m-4 12h4"/>',
+        customers: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m-3-3h6"/>',
+        inventory: '<path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/>',
+        reports: '<path d="M4 19V5M4 19h17"/><path d="M8 15v-4M13 15V7M18 15v-7"/>',
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        if (button.querySelector(".nav-icon")) return;
+        const key = (button.dataset.page || "").toLowerCase();
+        const path = navIconPaths[key];
+        if (!path) return;
+
+        const icon = document.createElement("span");
+        icon.className = "nav-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false">' + path + '</svg>';
+        button.insertBefore(icon, button.firstChild);
+    });
+
+    const logoutButton = document.getElementById("logoutBtn");
+    if (logoutButton && !logoutButton.querySelector(".nav-icon")) {
+        const icon = document.createElement("span");
+        icon.className = "nav-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>';
+        logoutButton.insertBefore(icon, logoutButton.firstChild);
+    }
+
     // ✅ ACTIVE PAGE
     let current = window.location.pathname.split("/").pop().replace(".html", "");
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -91,51 +127,27 @@ function initializeNavbar() {
     };
 
 
-    // ✅ DIGITAL CLOCK
+    // ✅ PREMIUM DIGITAL CLOCK
     function updateClock() {
-
-        const clock = document.getElementById("digitalClock");
-
-        if (!clock) return;
+        const clockTime = document.getElementById("clockTime");
+        const clockPeriod = document.getElementById("clockPeriod");
+        if (!clockTime || !clockPeriod) return;
 
         const now = new Date();
-
         let hours = now.getHours();
+        const period = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12 || 12;
 
-        const minutes = String(
-            now.getMinutes()
-        ).padStart(2, "0");
+        const formattedHours = String(hours).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
 
-        const seconds = String(
-            now.getSeconds()
-        ).padStart(2, "0");
-
-        const period =
-            hours >= 12 ? "PM" : "AM";
-
-        hours = hours % 12;
-
-        if (hours === 0) {
-            hours = 12;
-        }
-
-        const formattedHours =
-            String(hours).padStart(2, "0");
-
-        clock.textContent =
-            `${formattedHours}:${minutes}:${seconds} ${period}`;
+        clockTime.textContent = `${formattedHours}:${minutes}:${seconds}`;
+        clockPeriod.textContent = period;
     }
 
-
-    // Clock immediately show karo
     updateClock();
-
-
-    // Har second update karo
-    setInterval(
-        updateClock,
-        1000
-    );
+    setInterval(updateClock, 1000);
 
     startBookingNotificationListener();
 
