@@ -9208,202 +9208,18 @@ and (max-width: 900px) {
 }
 
 
-/* DAY HISTORY — VERTICALLY CENTER ALL THREE TABLE-WISE GAME BILLS
-   Match the Shift Summary / Shift Close bill alignment for Shift 1,
-   Shift 2 and Combined. Keep headings above the centered bill tables. */
-#dayHistoryPopup #dayShift1TableBreakdown,
-#dayHistoryPopup #dayShift2TableBreakdown,
-#dayHistoryPopup #dayCombinedTableBreakdown {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: stretch !important;
-    min-height: 100% !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown {
-    justify-content: center !important;
-    align-self: stretch !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown > .table-mobile-wrapper {
-    margin-top: auto !important;
-    margin-bottom: auto !important;
-}
 
 
-/* DAY HISTORY — KEEP GAME-BILL HEADING CLOSE TO ITS BILL BOX */
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown h3,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown h3,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown h3 {
-    margin-top: 0 !important;
-    margin-bottom: 6px !important;
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown {
-    justify-content: center !important;
-    gap: 0 !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown > .table-mobile-wrapper {
-    margin-top: 0 !important;
-    margin-bottom: auto !important;
-}
-
-
-/* DAY HISTORY — MATCH ALL THREE GAME-BILL PANELS TO THE SHIFT-CLOSE DESIGN.
-   Presentation only: keep the existing Day History values and calculations. */
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown {
-    position: relative !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    margin: 0 !important;
-    padding: 11px 12px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    gap: 0 !important;
-    border: 1px solid rgba(0, 255, 204, .38) !important;
-    border-radius: 12px !important;
-    background: linear-gradient(145deg, rgba(7, 25, 35, .96), rgba(5, 13, 24, .98)) !important;
-    box-shadow: inset 0 0 18px rgba(0, 255, 204, .07), 0 0 12px rgba(0, 255, 204, .08) !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown h3,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown h3,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown h3 {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    margin: 0 0 7px !important;
-    padding: 7px 8px !important;
-    text-align: center !important;
-    border-bottom: 1px solid rgba(0, 255, 204, .55) !important;
-    color: #00ffcc !important;
-    letter-spacing: .4px !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown > .table-mobile-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    overflow-x: auto !important;
-    box-sizing: border-box !important;
-    border: 0 !important;
-    background: transparent !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table {
-    display: table !important;
-    width: min(100%, 420px) !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    table-layout: fixed !important;
-    border-collapse: collapse !important;
-    border-spacing: 0 !important;
-}
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table {
-    display: table !important;
-    width: min(100%, 520px) !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    table-layout: fixed !important;
-    border-collapse: collapse !important;
-    border-spacing: 0 !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table th,
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table td,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table th,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table td {
-    width: 50% !important;
-    box-sizing: border-box !important;
-    padding: 6px 5px !important;
-    text-align: center !important;
-    vertical-align: middle !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    border-bottom: 1px solid rgba(0, 255, 204, .20) !important;
-}
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table th,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table td {
-    width: 33.333% !important;
-    box-sizing: border-box !important;
-    padding: 6px 5px !important;
-    text-align: center !important;
-    vertical-align: middle !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    border-bottom: 1px solid rgba(0, 255, 204, .20) !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table tr > :first-child,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table tr > :first-child {
-    border-right: 2px solid rgba(0, 255, 204, .78) !important;
-}
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tr > :first-child,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tr > :nth-child(2) {
-    border-right: 2px solid rgba(0, 255, 204, .78) !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table thead th,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table thead th,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table thead th {
-    background: rgba(0, 255, 204, .12) !important;
-    color: #00ffcc !important;
-    font-weight: 800 !important;
-    border-top: 1px solid rgba(0, 255, 204, .42) !important;
-    border-bottom: 1px solid rgba(0, 255, 204, .55) !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table tbody td,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table tbody td,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tbody td {
-    color: #f2fbff !important;
-    font-weight: 650 !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table tfoot th,
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table tfoot td,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table tfoot th,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table tfoot td,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tfoot th,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tfoot td {
-    padding: 7px 5px !important;
-    text-align: center !important;
-    font-weight: 800 !important;
-    border-top: 1px solid rgba(0, 255, 204, .48) !important;
-}
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table tfoot tr:last-child th,
-#dayHistoryPopup #dayShift1TableBreakdown table.day-history-bill-table tfoot tr:last-child td,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table tfoot tr:last-child th,
-#dayHistoryPopup #dayShift2TableBreakdown table.day-history-bill-table tfoot tr:last-child td,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tfoot tr:last-child th,
-#dayHistoryPopup #dayCombinedTableBreakdown table.day-history-combined-bill-table tfoot tr:last-child td {
-    color: #00ffcc !important;
-    border-top: 2px solid rgba(0, 255, 204, .78) !important;
-    border-bottom: 1px solid rgba(0, 255, 204, .45) !important;
-}
-
-
-/* DAY HISTORY — EXACT SHIFT-CLOSE GAME-BILL PANEL SKIN
-   Mirror the Shift Close card's gold frame, title treatment, table wrapper,
-   row separators, typography and totals. Keep Day History's existing data. */
+/* DAY HISTORY — MATCH SHIFT-CLOSE GAME BILL STYLING
+   Remove the later narrow cyan-table overrides. Keep all Day History data,
+   calculations and its existing two-/three-column table structures intact. */
 #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown,
 #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown,
 #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown {
     position: relative !important;
     isolation: isolate !important;
     width: 100% !important;
+    min-width: 0 !important;
     box-sizing: border-box !important;
     margin: 18px 0 12px !important;
     padding: 18px 20px !important;
@@ -9418,6 +9234,7 @@ and (max-width: 900px) {
 #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown h3,
 #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown h3,
 #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown h3 {
+    width: auto !important;
     margin: 0 0 14px !important;
     padding: 12px 15px !important;
     border: 1px solid rgba(218,185,119,.35) !important;
@@ -9433,27 +9250,49 @@ and (max-width: 900px) {
 #dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown .table-mobile-wrapper,
 #dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown .table-mobile-wrapper,
 #dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown .table-mobile-wrapper {
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
     overflow-x: auto !important;
+    box-sizing: border-box !important;
     border: 1px solid rgba(218,185,119,.24) !important;
     border-radius: 14px !important;
     background: rgba(0,0,0,.22) !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table {
+    display: table !important;
     width: 100% !important;
     min-width: 0 !important;
+    max-width: 100% !important;
     margin: 0 !important;
+    table-layout: auto !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
     color: #edf5ef !important;
     font-size: 15px !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown thead th,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown thead th,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown thead th {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table th,
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table td {
+    width: auto !important;
+    padding: 11px 16px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.055) !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table thead th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table thead th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table thead th {
     padding: 13px 16px !important;
     color: #8fffe0 !important;
     font-size: 14px !important;
@@ -9464,9 +9303,9 @@ and (max-width: 900px) {
     background: rgba(0,255,195,.09) !important;
     border-bottom: 1px solid rgba(0,255,204,.35) !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody td,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody td,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody td {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tbody td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tbody td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tbody td {
     padding: 11px 16px !important;
     color: #e8eee8 !important;
     font-size: 15px !important;
@@ -9474,24 +9313,24 @@ and (max-width: 900px) {
     text-align: center !important;
     border-bottom: 1px solid rgba(255,255,255,.055) !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody tr:nth-child(even) td,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody tr:nth-child(even) td,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody tr:nth-child(even) td {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tbody tr:nth-child(even) td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tbody tr:nth-child(even) td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tbody tr:nth-child(even) td {
     background: rgba(255,255,255,.025) !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tbody td:last-child,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tbody td:last-child,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tbody td:last-child {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tbody td:last-child,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tbody td:last-child,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tbody td:last-child {
     color: #8fffe0 !important;
     font-weight: 850 !important;
     font-variant-numeric: tabular-nums !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot th,
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot td,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot th,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot td,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot th,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot td {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot th,
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tfoot th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tfoot td {
     padding: 12px 16px !important;
     color: #f0e6cf !important;
     font-size: 14px !important;
@@ -9499,12 +9338,12 @@ and (max-width: 900px) {
     font-variant-numeric: tabular-nums !important;
     border-top: 1px solid rgba(218,185,119,.20) !important;
 }
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot tr:last-child th,
-#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown tfoot tr:last-child td,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot tr:last-child th,
-#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown tfoot tr:last-child td,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot tr:last-child th,
-#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown tfoot tr:last-child td {
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot tr:last-child th,
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot tr:last-child td,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot tr:last-child th,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown table.day-history-bill-table tfoot tr:last-child td,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tfoot tr:last-child th,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown table.day-history-combined-bill-table tfoot tr:last-child td {
     color: #8fffe0 !important;
     font-size: 16px !important;
     text-shadow: 0 0 10px rgba(0,255,204,.16) !important;
