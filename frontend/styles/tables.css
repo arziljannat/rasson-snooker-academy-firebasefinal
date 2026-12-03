@@ -9767,3 +9767,71 @@ and (max-width: 900px) {
         width: 100% !important;
     }
 }
+
+
+/* DAY HISTORY — FINAL CELL ALIGNMENT + CENTURY SCHOOLBOOK
+   Fix only the three Day History game-bill tables.
+   Shift Close styling and all accounting logic remain untouched. */
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table {
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+    table-layout: fixed !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table tr > th,
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table tr > td,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table tr > th,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table tr > td {
+    display: table-cell !important;
+    width: 50% !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    padding: 8px 6px !important;
+    box-sizing: border-box !important;
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+}
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table tr > th,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table tr > td {
+    display: table-cell !important;
+    width: 33.333% !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    padding: 8px 5px !important;
+    box-sizing: border-box !important;
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table td:first-child,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table td:first-child,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table td:first-child {
+    text-align: center !important;
+    text-align-last: center !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table td:last-child,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table td:last-child,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table td:nth-child(n+2) {
+    text-align: center !important;
+    text-align-last: center !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayShift1TableBreakdown .shared-game-bill table td *,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayShift2TableBreakdown .shared-game-bill table td *,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table th *,
+#dayHistoryPopup #dayCombinedTableBreakdown .shared-game-bill table td * {
+    display: inline !important;
+    float: none !important;
+    width: auto !important;
+    text-align: center !important;
+    font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
+}
