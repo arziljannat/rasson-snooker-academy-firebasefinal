@@ -3846,7 +3846,7 @@ function hidePopup(id) {
 async function openShiftSummary() {
 
     let btn = document.getElementById("shiftCloseBtn");
-    let summaryBody = document.getElementById("shiftSummaryBody");
+    let summaryHost = document.getElementById("shiftSummaryRows");
     let title = document.getElementById("shiftSummaryTitle");
 
     // Visual-only branch watermark for the Shift Snapshot popup.
@@ -4190,150 +4190,167 @@ combined.closingCash =
 // ==========================================
 // POPUP HTML
 // ==========================================
-summaryBody.innerHTML = `
+// Render each shift as its own compact summary panel.
+// Values below are the same values already shown in the original snapshot table.
+const formatSummaryValue = value => {
+    if (typeof value === "number") return value.toLocaleString("en-PK");
+    return value === undefined || value === null || value === "" ? "-" : String(value);
+};
 
-<tr>
+const buildSummaryPanel = (label, data, values) => {
+    const rows = [
+        ["Game Total", values.gameTotal],
+        ["Canteen Total", values.canteenTotal],
+        ["Game Collection", values.gameCollection],
+        ["Manual Game", values.manualGameTotal],
+        ["Manual Canteen", values.manualCanteenTotal],
+        ["Manual Easypaisa", values.manualEasyPaisa],
+        ["Advance Collection", values.advanceCollection],
+        ["Canteen Collection", values.canteenCollection],
+        ["Game Balance", values.gameBalance],
+        ["Canteen Balance", values.canteenBalance],
+        ["Discount", values.discount],
+        ["Expenses", values.expenses],
+        ["EasyPaisa", values.easypaisa],
+        ["Closing Cash", values.closingCash],
+        ["Open Time", values.openTime],
+        ["Close Time", values.closeTime]
+    ];
 
-    <td>Shift 1</td>
+    return `
+        <section class="day-history-pair shift-summary-pair">
+            <h3 class="day-history-main-heading">${label}</h3>
+            <div class="day-history-summary-column">
+                <div class="summary-box" data-shift-summary-art="${String(BRANCH || "RASSON").toUpperCase()}\n${label.toUpperCase()}">
+                    <h4 class="summary-heading">${label} Summary</h4>
+                    ${rows.map(([name, value]) => `
+                        <div class="summary-row ${name === "Closing Cash" ? "total" : ""}">
+                            <span>${name}</span>
+                            <span>${formatSummaryValue(value)}</span>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+            <div class="day-history-bill-column" id="${label.toLowerCase().replace(/\s+/g, "-")}-bill-host"></div>
+        </section>
+    `;
+};
 
-    <td>${s1?.gameTotal || 0}</td>
-    
-    <td>${s1?.canteenTotal || 0}</td>
-    
-    <td>${s1?.gameCollection || 0}</td>
-    
-    <td>${s1?.manualGameTotal || 0}</td>
-    
-    <td>${s1?.manualCanteenTotal || 0}</td>
-    
-    <td>${s1?.manualEasyPaisa || 0}</td>
-    
-    <td>${s1?.advanceCollection || 0}</td>
+const shift1Values = {
+    gameTotal: Number(s1?.gameTotal || 0),
+    canteenTotal: Number(s1?.canteenTotal || 0),
+    gameCollection: Number(s1?.gameCollection || 0),
+    manualGameTotal: Number(s1?.manualGameTotal || 0),
+    manualCanteenTotal: Number(s1?.manualCanteenTotal || 0),
+    manualEasyPaisa: Number(s1?.manualEasyPaisa || 0),
+    advanceCollection: Number(s1?.advanceCollection || 0),
+    canteenCollection: Number(s1?.canteenCollection || 0),
+    gameBalance: Number(s1?.gameBalance || 0),
+    canteenBalance: Number(s1?.canteenBalance || 0),
+    discount: Number(s1?.discount || 0),
+    expenses: Number(s1?.expenses || 0),
+    easypaisa: Number(s1?.easypaisa || 0),
+    closingCash: Number(s1?.closingCash || 0),
+    openTime: s1?.openTime || "-",
+    closeTime: s1?.closeTime || "-"
+};
 
-    <td>${s1?.canteenCollection || 0}</td>
+const shift2Values = {
+    gameTotal: Number(s2?.gameTotal || 0),
+    canteenTotal: Number(s2?.canteenTotal || 0),
+    gameCollection: Number(s2?.gameCollection || 0),
+    manualGameTotal: Number(s2?.manualGameTotal || 0),
+    manualCanteenTotal: Number(s2?.manualCanteenTotal || 0),
+    manualEasyPaisa: Number(s2?.manualEasyPaisa || 0),
+    advanceCollection: Number(s2?.advanceCollection || 0),
+    canteenCollection: Number(s2?.canteenCollection || 0),
+    gameBalance: Number(s2?.gameBalance || 0),
+    canteenBalance: Number(s2?.canteenBalance || 0),
+    discount: Number(s2?.discount || 0),
+    expenses: Number(s2?.expenses || 0),
+    easypaisa: Number(s2?.easypaisa || 0),
+    closingCash: Number(s2?.closingCash || 0),
+    openTime: s2?.openTime || "-",
+    closeTime: s2?.closeTime || "-"
+};
 
-    <td>${s1?.gameBalance || 0}</td>
+const combinedValues = combined ? {
+    gameTotal: shift1Values.gameTotal + shift2Values.gameTotal,
+    canteenTotal: shift1Values.canteenTotal + shift2Values.canteenTotal,
+    gameCollection: shift1Values.gameCollection + shift2Values.gameCollection,
+    manualGameTotal: shift1Values.manualGameTotal + shift2Values.manualGameTotal,
+    manualCanteenTotal: shift1Values.manualCanteenTotal + shift2Values.manualCanteenTotal,
+    manualEasyPaisa: shift1Values.manualEasyPaisa + shift2Values.manualEasyPaisa,
+    advanceCollection: shift1Values.advanceCollection + shift2Values.advanceCollection,
+    canteenCollection: shift1Values.canteenCollection + shift2Values.canteenCollection,
+    gameBalance: shift1Values.gameBalance + shift2Values.gameBalance,
+    canteenBalance: shift1Values.canteenBalance + shift2Values.canteenBalance,
+    discount: shift1Values.discount + shift2Values.discount,
+    expenses: shift1Values.expenses + shift2Values.expenses,
+    easypaisa: shift1Values.easypaisa + shift2Values.easypaisa,
+    closingCash: shift1Values.closingCash + shift2Values.closingCash,
+    openTime: "-",
+    closeTime: "-"
+} : null;
 
-    <td>${s1?.canteenBalance || 0}</td>
-
-    <td>${s1?.discount || 0}</td>
-
-    <td>${s1?.expenses || 0}</td>
-
-    <td>${s1?.easypaisa || 0}</td>
-
-    <td>${s1?.closingCash || 0}</td>
-
-    <td>${s1?.openTime || "-"}</td>
-
-    <td>${s1?.closeTime || "-"}</td>
-
-</tr>
-
-
-<tr>
-
-    <td>Shift 2</td>
-
-    <td>${s2?.gameTotal || 0}</td>
-    
-    <td>${s2?.canteenTotal || 0}</td>
-    
-    <td>${s2?.gameCollection || 0}</td>
-    
-    <td>${s2?.manualGameTotal || 0}</td>
-    
-    <td>${s2?.manualCanteenTotal || 0}</td>
-    
-    <td>${s2?.manualEasyPaisa || 0}</td>
-    
-    <td>${s2?.advanceCollection || 0}</td>
-
-    <td>${s2?.canteenCollection || 0}</td>
-
-    <td>${s2?.gameBalance || 0}</td>
-
-    <td>${s2?.canteenBalance || 0}</td>
-
-    <td>${s2?.discount || 0}</td>
-
-    <td>${s2?.expenses || 0}</td>
-
-    <td>${s2?.easypaisa || 0}</td>
-
-    <td>${s2?.closingCash || 0}</td>
-
-    <td>${s2?.openTime || "-"}</td>
-
-    <td>${s2?.closeTime || "-"}</td>
-
-</tr>
-
-
-${combined ? `
-
-<tr class="combined-row">
-
-    <td>Combined</td>
-
-    <td>${Number(s1?.gameTotal || 0) + Number(s2?.gameTotal || 0)}</td>
-
-    <td>${Number(s1?.canteenTotal || 0) + Number(s2?.canteenTotal || 0)}</td>
-
-    <td>${Number(s1?.gameCollection || 0) + Number(s2?.gameCollection || 0)}</td>
-
-    <td>${Number(s1?.manualGameTotal || 0) + Number(s2?.manualGameTotal || 0)}</td>
-
-    <td>${Number(s1?.manualCanteenTotal || 0) + Number(s2?.manualCanteenTotal || 0)}</td>
-
-    <td>${Number(s1?.manualEasyPaisa || 0) + Number(s2?.manualEasyPaisa || 0)}</td>
-
-    <td>${Number(s1?.advanceCollection || 0) + Number(s2?.advanceCollection || 0)}</td>
-
-    <td>${Number(s1?.canteenCollection || 0) + Number(s2?.canteenCollection || 0)}</td>
-
-    <td>${Number(s1?.gameBalance || 0) + Number(s2?.gameBalance || 0)}</td>
-
-    <td>${Number(s1?.canteenBalance || 0) + Number(s2?.canteenBalance || 0)}</td>
-
-    <td>${Number(s1?.discount || 0) + Number(s2?.discount || 0)}</td>
-
-    <td>${Number(s1?.expenses || 0) + Number(s2?.expenses || 0)}</td>
-
-    <td>${Number(s1?.easypaisa || 0) + Number(s2?.easypaisa || 0)}</td>
-
-    <td>${Number(s1?.closingCash || 0) + Number(s2?.closingCash || 0)}</td>
-
-    <td>-</td>
-
-    <td>-</td>
-
-</tr>
-
-` : ""}
-
-`;
-
+if (summaryHost) {
+    summaryHost.innerHTML =
+        buildSummaryPanel("Shift 1", s1, shift1Values) +
+        buildSummaryPanel("Shift 2", s2, shift2Values) +
+        (combinedValues ? buildSummaryPanel("Combined", combined, combinedValues) : "");
+}
 
 const breakdownHost = document.getElementById("shiftTableBreakdown");
 if (breakdownHost) {
+    const shift1Totals = s1
+        ? calculateShiftTableGameTotals(s1.startMs, s1.endMs, 1, window.currentDayId)
+        : [];
+    const shift2Totals = s2
+        ? calculateShiftTableGameTotals(s2.startMs, s2.endMs, 2, window.currentDayId)
+        : [];
+
+    const combinedTotals = combinedValues
+        ? sortGameBillLocations(tables.map(table => {
+            const shift1Item = shift1Totals.find(item => String(item.table_id) === String(table.name));
+            const shift2Item = shift2Totals.find(item => String(item.table_id) === String(table.name));
+            return {
+                table_id: table.name,
+                total: Number(shift1Item?.total || 0) + Number(shift2Item?.total || 0)
+            };
+        }))
+        : [];
+
     const details = [];
     if (s1) {
-        const totals = calculateShiftTableGameTotals(s1.startMs, s1.endMs, 1, window.currentDayId);
-        details.push(buildShiftTableBreakdownHtml("Shift 1", totals, s1.expenses, s1.startMs, s1.endMs, s1.closeTime));
+        details.push({
+            host: "shift-1-bill-host",
+            html: buildShiftTableBreakdownHtml("Shift 1", shift1Totals, s1.expenses, s1.startMs, s1.endMs, s1.closeTime)
+        });
     }
     if (s2) {
-        const totals = calculateShiftTableGameTotals(s2.startMs, s2.endMs, 2, window.currentDayId);
-        details.push(buildShiftTableBreakdownHtml("Shift 2", totals, s2.expenses, s2.startMs, s2.endMs, s2.closeTime));
+        details.push({
+            host: "shift-2-bill-host",
+            html: buildShiftTableBreakdownHtml("Shift 2", shift2Totals, s2.expenses, s2.startMs, s2.endMs, s2.closeTime)
+        });
     }
-    breakdownHost.innerHTML = details.join("");
+    if (combinedValues) {
+        details.push({
+            host: "combined-bill-host",
+            html: buildShiftTableBreakdownHtml("Combined", combinedTotals, combinedValues.expenses, s1.startMs, s2.endMs, s2.closeTime)
+        });
+    }
+
+    breakdownHost.innerHTML = "";
+    details.forEach(item => {
+        const host = document.getElementById(item.host);
+        if (host) host.innerHTML = item.html;
+    });
 }
 
 // Always open the Shift Summary at the top; the complete old summary stays above the breakdown.
 showPopup("shiftSummaryPopup");
 
-// Keep the original full Shift 1 / Shift 2 / Combined snapshot at the top.
-// The table-wise breakdown remains separately below it.
+// Keep the Shift 1, Shift 2 and Combined paired panels visible from the top.
 const shiftPopupBox = document.querySelector("#shiftSummaryPopup .popup-box");
 if (shiftPopupBox) {
     shiftPopupBox.scrollTop = 0;
