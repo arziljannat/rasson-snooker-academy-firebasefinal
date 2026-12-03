@@ -10084,3 +10084,120 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* ============================================================
+   TABLE / ROOM / POOL — DISTINCT PREMIUM NEON ACCENTS
+   Tables: Emerald | Rooms: Champagne Gold | Pool: Electric Cyan
+   Visual-only CSS. Preserve card layout, dimensions and behavior.
+============================================================ */
+
+.game-section.tables-section {
+    --card-accent: #00D68F;
+    --card-accent-rgb: 0, 214, 143;
+    --card-text: #9CFFD9;
+}
+.game-section.rooms-section {
+    --card-accent: #E8B95F;
+    --card-accent-rgb: 232, 185, 95;
+    --card-text: #FFE4B0;
+}
+.game-section.pool-section {
+    --card-accent: #20C9E8;
+    --card-accent-rgb: 32, 201, 232;
+    --card-text: #A7F2FF;
+}
+
+/* Card outline and glow */
+.game-section.tables-section .table-box:not(.booking-checkin-card),
+.game-section.rooms-section .table-box:not(.booking-checkin-card),
+.game-section.pool-section .table-box:not(.booking-checkin-card) {
+    border-color: rgba(var(--card-accent-rgb), .78) !important;
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.34),
+        0 0 17px rgba(var(--card-accent-rgb), .13),
+        inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+.game-section.tables-section .table-box::before,
+.game-section.rooms-section .table-box::before,
+.game-section.pool-section .table-box::before {
+    background: linear-gradient(90deg, transparent, var(--card-accent), transparent) !important;
+}
+.game-section.tables-section .table-box:hover,
+.game-section.rooms-section .table-box:hover,
+.game-section.pool-section .table-box:hover {
+    border-color: var(--card-accent) !important;
+    box-shadow:
+        0 16px 34px rgba(0,0,0,.42),
+        0 0 25px rgba(var(--card-accent-rgb), .24),
+        inset 0 1px 0 rgba(255,255,255,.13) !important;
+}
+
+/* Category heading */
+.game-section.tables-section .table-title,
+.game-section.rooms-section .table-title,
+.game-section.pool-section .table-title {
+    color: var(--card-text) !important;
+    border-bottom-color: rgba(var(--card-accent-rgb), .35) !important;
+    text-shadow: 0 0 12px rgba(var(--card-accent-rgb), .24) !important;
+}
+
+/* Inputs and rate selector */
+.game-section.tables-section .player-name-input,
+.game-section.tables-section .rate-selector select,
+.game-section.rooms-section .player-name-input,
+.game-section.rooms-section .rate-selector select,
+.game-section.pool-section .player-name-input,
+.game-section.pool-section .rate-selector select {
+    border-color: rgba(var(--card-accent-rgb), .55) !important;
+}
+.game-section.tables-section .player-name-input:focus,
+.game-section.tables-section .rate-selector select:focus,
+.game-section.rooms-section .player-name-input:focus,
+.game-section.rooms-section .rate-selector select:focus,
+.game-section.pool-section .player-name-input:focus,
+.game-section.pool-section .rate-selector select:focus {
+    border-color: var(--card-accent) !important;
+    box-shadow: 0 0 0 2px rgba(var(--card-accent-rgb), .13), 0 0 13px rgba(var(--card-accent-rgb), .22) !important;
+}
+
+/* Timer panel and compact vertical neon separator */
+.game-section.tables-section .timer-box,
+.game-section.rooms-section .timer-box,
+.game-section.pool-section .timer-box {
+    border-color: rgba(var(--card-accent-rgb), .48) !important;
+    background: linear-gradient(135deg, rgba(var(--card-accent-rgb), .055), rgba(0,0,0,.34) 55%, rgba(var(--card-accent-rgb), .035)) !important;
+}
+.game-section.tables-section .timer-line::before,
+.game-section.rooms-section .timer-line::before,
+.game-section.pool-section .timer-line::before {
+    background: linear-gradient(180deg, transparent, var(--card-accent), transparent) !important;
+    box-shadow: 0 0 8px rgba(var(--card-accent-rgb), .42) !important;
+}
+.game-section.tables-section .timer-line span:last-child,
+.game-section.rooms-section .timer-line span:last-child,
+.game-section.pool-section .timer-line span:last-child {
+    color: var(--card-text) !important;
+    text-shadow: 0 0 9px rgba(var(--card-accent-rgb), .22) !important;
+}
+/* Keep the amount visually gold across all three categories. */
+.game-section.tables-section .timer-line:has(span[id^="amount-"]) span:last-child,
+.game-section.rooms-section .timer-line:has(span[id^="amount-"]) span:last-child,
+.game-section.pool-section .timer-line:has(span[id^="amount-"]) span:last-child {
+    color: #FFE0A0 !important;
+}
+
+/* Non-red action buttons follow their card category; red actions stay red. */
+.game-section.tables-section .table-actions .neon-btn:not(.red),
+.game-section.rooms-section .table-actions .neon-btn:not(.red),
+.game-section.pool-section .table-actions .neon-btn:not(.red) {
+    border-color: rgba(var(--card-accent-rgb), .82) !important;
+    color: var(--card-text) !important;
+    box-shadow: 0 0 9px rgba(var(--card-accent-rgb), .14), inset 0 0 8px rgba(var(--card-accent-rgb), .06) !important;
+}
+.game-section.tables-section .table-actions .neon-btn:not(.red):hover,
+.game-section.rooms-section .table-actions .neon-btn:not(.red):hover,
+.game-section.pool-section .table-actions .neon-btn:not(.red):hover {
+    background: rgba(var(--card-accent-rgb), .17) !important;
+    box-shadow: 0 0 15px rgba(var(--card-accent-rgb), .28) !important;
+}
