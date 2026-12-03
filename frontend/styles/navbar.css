@@ -941,3 +941,159 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         margin: 4px auto 8px;
     }
 }
+
+
+/* =========================================
+   PREMIUM BRAND WORDMARK + NEON TAGLINE
+========================================= */
+.top-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(9px, 1.5vw, 19px);
+}
+
+.top-title .brand-word {
+    position: relative;
+    display: inline-block;
+    padding: 0 1px 9px;
+    line-height: 1.15;
+    text-decoration: none;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.top-title .brand-word::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 99px;
+    transform: scaleX(.94);
+    transform-origin: center;
+}
+
+.top-title .brand-rasson {
+    background-image: linear-gradient(180deg, #fff5d9 5%, #E8B95F 65%, #b77c27 100%);
+    filter: drop-shadow(0 0 8px rgba(232,185,95,.22));
+}
+.top-title .brand-rasson::after {
+    background: linear-gradient(90deg, transparent, #E8B95F, #fff0c2, #E8B95F, transparent);
+    box-shadow: 0 0 7px rgba(232,185,95,.75), 0 0 15px rgba(232,185,95,.38);
+}
+
+.top-title .brand-snooker {
+    background-image: linear-gradient(180deg, #eafff7 5%, #00D68F 65%, #008c68 100%);
+    filter: drop-shadow(0 0 8px rgba(0,214,143,.2));
+}
+.top-title .brand-snooker::after {
+    background: linear-gradient(90deg, transparent, #00D68F, #c5ffeb, #00D68F, transparent);
+    box-shadow: 0 0 7px rgba(0,214,143,.75), 0 0 15px rgba(0,214,143,.38);
+}
+
+.top-title .brand-academy {
+    background-image: linear-gradient(180deg, #e8fbff 5%, #20C9E8 65%, #147b9a 100%);
+    filter: drop-shadow(0 0 8px rgba(32,201,232,.2));
+}
+.top-title .brand-academy::after {
+    background: linear-gradient(90deg, transparent, #20C9E8, #d4faff, #20C9E8, transparent);
+    box-shadow: 0 0 7px rgba(32,201,232,.75), 0 0 15px rgba(32,201,232,.38);
+}
+
+/* One continuous neon underline for the complete tagline */
+.top-tagline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 5px 9px;
+    color: #dffcff;
+    text-shadow: 0 0 7px rgba(32,201,232,.5), 0 0 14px rgba(0,214,143,.25);
+}
+
+.top-tagline .tagline-words {
+    position: relative;
+    display: inline-block;
+    padding: 0 2px 7px;
+    color: #dffcff;
+    background: linear-gradient(90deg, #b8fff0, #20C9E8, #00D68F, #b8fff0);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: taglineNeonFlow 6s linear infinite;
+}
+
+.top-tagline .tagline-words::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #20C9E8, #a8fff0, #00D68F, #20C9E8);
+    box-shadow: 0 0 7px rgba(32,201,232,.9), 0 0 15px rgba(0,214,143,.55);
+}
+
+.top-tagline .tagline-star {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    fill: #8ffff0;
+    stroke: #20C9E8;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 5px rgba(32,201,232,.85));
+}
+
+@keyframes taglineNeonFlow {
+    from { background-position: 0% center; }
+    to { background-position: 220% center; }
+}
+
+/* Crown sits before the clock face inside the existing clock panel */
+#digitalClock .crown-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 34px;
+    flex: 0 0 29px;
+    color: #FFD98A;
+    filter: drop-shadow(0 0 6px rgba(232,185,95,.7));
+}
+
+#digitalClock .crown-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: rgba(232,185,95,.18);
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media screen and (max-width: 768px) {
+    .top-title {
+        gap: 8px;
+    }
+    .top-title .brand-word {
+        padding-bottom: 7px;
+    }
+    .top-tagline {
+        gap: 7px;
+        letter-spacing: 1.8px;
+    }
+    .top-tagline .tagline-star {
+        width: 12px;
+        height: 12px;
+        flex-basis: 12px;
+    }
+    #digitalClock {
+        gap: 7px;
+    }
+}
