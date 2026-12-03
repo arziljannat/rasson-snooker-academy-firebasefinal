@@ -11051,3 +11051,12 @@ and (max-width: 900px) {
         max-width: 100% !important;
     }
 }
+
+
+/* Keep JavaScript-controlled visibility stronger than button layout styles.
+   Hidden action buttons must remain hidden until their existing logic reveals them. */
+.table-actions .hidden,
+.table-actions button.hidden,
+.table-actions .dual-btn-row.hidden {
+    display: none !important;
+}
