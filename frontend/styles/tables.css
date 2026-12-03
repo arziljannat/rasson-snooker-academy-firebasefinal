@@ -6420,3 +6420,38 @@ and (max-width: 900px) {
         padding: 6px 2px !important;
     }
 }
+
+
+/* TABLE HISTORY — IMPROVE READABILITY WHILE KEEPING NO HORIZONTAL SCROLL */
+#tableHistoryPopup > .popup-box > label {
+    font-size: 15px !important;
+}
+#tableHistoryPopup #tableHistoryDateSelect,
+#tableHistoryPopup #tableHistoryTableSelect {
+    font-size: 14px !important;
+}
+#tableHistoryPopup .history-title {
+    font-size: 14px !important;
+}
+#tableHistoryPopup .history-line span {
+    font-size: 12px !important;
+}
+#tableHistoryPopup .history-line strong {
+    font-size: 18px !important;
+}
+#tableHistoryPopup .history-money {
+    font-size: 15px !important;
+}
+#tableHistoryPopup .history-table th,
+#tableHistoryPopup .history-table td {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    padding: 9px 3px !important;
+}
+@media screen and (max-width: 900px) {
+    #tableHistoryPopup .history-table th,
+    #tableHistoryPopup .history-table td {
+        font-size: 10px !important;
+        padding: 7px 2px !important;
+    }
+}
