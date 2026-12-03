@@ -5818,7 +5818,7 @@ function sortGameBillLocations(items) {
 // Premium category icons used in Day History table-wise game bills.
 function getGameBillLocationIcon(name) {
     const label = String(name || "").trim().toLowerCase();
-    if (/^rooms?\b/.test(label)) return "🛋️";
+    if (/^rooms?\b/.test(label)) return "🚪";
     if (/^pools?\b/.test(label)) return "🎱";
     return "🔴";
 }
