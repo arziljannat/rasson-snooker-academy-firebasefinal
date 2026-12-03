@@ -8454,3 +8454,182 @@ and (max-width: 900px) {
         font-size: 12px !important;
     }
 }
+
+
+/* SHIFT SUMMARY — SAME PAIRED ROW LAYOUT AS DAY HISTORY
+   Summary left, matching table-wise bill right. Presentation only. */
+#shiftSummaryPopup .shift-summary-rows {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 18px !important;
+}
+#shiftSummaryPopup .shift-summary-pair {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    column-gap: 20px !important;
+    row-gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(0,255,204,.28) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, rgba(0,25,24,.72), rgba(8,14,24,.82)) !important;
+    box-shadow: 0 0 18px rgba(0,255,204,.08), inset 0 0 18px rgba(0,255,204,.035) !important;
+}
+#shiftSummaryPopup .shift-summary-pair > .day-history-main-heading {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin: 0 0 4px !important;
+    text-align: center !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-summary-column,
+#shiftSummaryPopup .shift-summary-pair .day-history-bill-column {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-box {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 18px 20px !important;
+    border: 1px solid rgba(218,185,119,.62) !important;
+    border-radius: 20px !important;
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(0,255,204,.085), transparent 44%),
+        linear-gradient(135deg, rgba(13,29,24,.96), rgba(7,15,13,.94) 58%, rgba(28,23,14,.88)) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.30), 0 0 20px rgba(0,255,190,.07), inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-box::before {
+    content: attr(data-shift-summary-art) !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 50% 8px auto !important;
+    transform: translateY(-50%) rotate(-6deg) !important;
+    width: calc(100% - 16px) !important;
+    color: rgba(226,193,126,.12) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(26px, 3.5vw, 48px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .08em !important;
+    line-height: 1.12 !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    pointer-events: none !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-box > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-heading {
+    width: 100% !important;
+    margin: 0 0 12px !important;
+    padding: 12px 10px 15px !important;
+    text-align: center !important;
+    color: #fff0c9 !important;
+    border-bottom: 1px solid rgba(218,185,119,.34) !important;
+    font-size: clamp(20px, 1.8vw, 26px) !important;
+    font-weight: 950 !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    column-gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 9px 8px !important;
+    border-bottom: 1px solid rgba(0,255,204,.13) !important;
+    border-radius: 7px !important;
+    color: #f3f8f3 !important;
+    text-align: center !important;
+    font-size: 16px !important;
+    font-weight: 850 !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-row::before {
+    content: "" !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: stretch !important;
+    width: 2px !important;
+    min-height: 24px !important;
+    background: linear-gradient(180deg, transparent, rgba(0,255,204,.85), transparent) !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-row span:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    text-align: right !important;
+    justify-self: end !important;
+    color: #d9e5dd !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-row span:last-child {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    text-align: left !important;
+    justify-self: start !important;
+    color: #8fffe0 !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#shiftSummaryPopup .shift-summary-pair .summary-row.total {
+    margin-top: 8px !important;
+    border: 1px solid rgba(0,255,204,.42) !important;
+    background: linear-gradient(90deg, rgba(0,255,204,.11), rgba(218,185,119,.10)) !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown {
+    height: 100% !important;
+    margin: 0 !important;
+}
+#shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown h3 {
+    margin-top: 0 !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown {
+    display: none !important;
+}
+@media (max-width: 850px) {
+    #shiftSummaryPopup .shift-summary-pair {
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        padding: 12px !important;
+    }
+}
+@media (max-width: 600px) {
+    #shiftSummaryPopup .shift-summary-pair .summary-box {
+        padding: 13px 10px !important;
+    }
+    #shiftSummaryPopup .shift-summary-pair .summary-row {
+        grid-template-columns: minmax(0, 1fr) 2px minmax(0, max-content) !important;
+        column-gap: 7px !important;
+        padding: 8px 6px !important;
+        font-size: 14px !important;
+    }
+    #shiftSummaryPopup .shift-summary-pair .summary-row span:first-child {
+        justify-self: stretch !important;
+        text-align: right !important;
+        overflow-wrap: anywhere !important;
+    }
+    #shiftSummaryPopup .shift-summary-pair .summary-row span:last-child {
+        justify-self: start !important;
+        font-size: 15px !important;
+    }
+    #shiftSummaryPopup .shift-summary-pair .day-history-game-breakdown {
+        padding: 13px 10px !important;
+    }
+}
