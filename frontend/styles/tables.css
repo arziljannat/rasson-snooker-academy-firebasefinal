@@ -10859,24 +10859,68 @@ and (max-width: 900px) {
 
 
 /* ============================================================
-   PREMIUM VS ICON — PLAYER CHECKOUT
-   Decorative versus emblem; player names and checkout logic untouched.
+   PREMIUM PLAYER CHECKOUT — VERSUS EMBLEM + ACTION ICONS
 ============================================================ */
+#playerCheckoutPopup #playerCheckoutVs {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 13px !important;
+    flex-wrap: wrap !important;
+}
+
 #playerCheckoutPopup #playerCheckoutVs::before {
-    content: "⚔";
-    display: inline-block;
-    margin-right: 11px;
-    color: #E8B95F;
+    content: none !important;
+}
+
+#playerCheckoutPopup .checkout-versus-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(232,185,95,.78);
+    border-radius: 50%;
+    color: #ffe3a3;
+    background: radial-gradient(circle, rgba(232,185,95,.25), rgba(232,185,95,.06) 70%);
     font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
-    font-size: 1.22em;
+    font-size: 23px;
     font-weight: 900;
     line-height: 1;
-    vertical-align: -2px;
-    text-shadow:
-        0 0 5px rgba(232,185,95,.95),
-        0 0 12px rgba(232,185,95,.58),
-        0 0 20px rgba(232,185,95,.28);
+    text-shadow: 0 0 7px rgba(232,185,95,.9), 0 0 16px rgba(232,185,95,.5);
+    box-shadow: 0 0 12px rgba(232,185,95,.2), inset 0 0 8px rgba(232,185,95,.12);
     animation: rassonVersusGlow 2.2s ease-in-out infinite;
+}
+
+#playerCheckoutPopup .popup-box > p:not(#playerCheckoutTableName)::before {
+    content: "⚑";
+    display: inline-block;
+    margin-right: 9px;
+    color: #E8B95F;
+    font-size: 1.2em;
+    text-shadow: 0 0 9px rgba(232,185,95,.55);
+}
+
+#playerCheckoutPopup #checkoutPlayer1Btn::before,
+#playerCheckoutPopup #checkoutPlayer2Btn::before {
+    display: inline-block;
+    margin-right: 9px;
+    font-size: 17px;
+    vertical-align: -1px;
+    text-shadow: 0 0 8px rgba(232,185,95,.55);
+}
+
+#playerCheckoutPopup #checkoutPlayer1Btn::before { content: "♙"; }
+#playerCheckoutPopup #checkoutPlayer2Btn::before { content: "♟"; }
+
+#playerCheckoutPopup #cancelPlayerCheckoutBtn::before {
+    content: "✕";
+    display: inline-block;
+    margin-right: 8px;
+    color: #ff9b9b;
+    font-size: 13px;
+    font-weight: 900;
 }
 
 @keyframes rassonVersusGlow {
@@ -10885,7 +10929,7 @@ and (max-width: 900px) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #playerCheckoutPopup #playerCheckoutVs::before {
+    #playerCheckoutPopup .checkout-versus-icon {
         animation: none !important;
     }
 }
