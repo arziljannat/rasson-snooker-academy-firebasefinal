@@ -9902,3 +9902,185 @@ and (max-width: 900px) {
     text-align-last: center !important;
     font-family: "Century Schoolbook", "Century Schoolbook Std", "URW Bookman", Georgia, serif !important;
 }
+
+
+/* ============================================================
+   TABLE / ROOM / POOL CARDS — SHIFT CLOSE PREMIUM THEME
+   Visual-only overrides. Keep card dimensions, grid, and all JS behavior.
+============================================================ */
+
+/* Premium dark glass card with the same gold + teal palette as Shift Close. */
+.game-section .table-box {
+    position: relative !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(0,255,204,.085), transparent 46%),
+        linear-gradient(135deg, rgba(13,29,24,.97), rgba(7,15,13,.96) 58%, rgba(28,23,14,.92)) !important;
+    border: 1px solid rgba(218,185,119,.72) !important;
+    border-radius: 18px !important;
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.34),
+        0 0 18px rgba(0,255,190,.09),
+        inset 0 1px 0 rgba(255,255,255,.10) !important;
+    transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease !important;
+}
+
+.game-section .table-box::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 14% auto !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent, rgba(0,255,204,.8), rgba(218,185,119,.75), transparent) !important;
+    pointer-events: none !important;
+}
+
+.game-section .table-box:hover {
+    border-color: rgba(0,255,204,.78) !important;
+    box-shadow:
+        0 16px 34px rgba(0,0,0,.42),
+        0 0 24px rgba(0,255,204,.17),
+        inset 0 1px 0 rgba(255,255,255,.13) !important;
+    transform: translateY(-3px) !important;
+}
+
+.game-section .table-title {
+    color: #fff0c9 !important;
+    font-weight: 950 !important;
+    letter-spacing: .055em !important;
+    text-shadow: 0 0 12px rgba(218,185,119,.22) !important;
+    padding-bottom: 9px !important;
+    border-bottom: 1px solid rgba(218,185,119,.28) !important;
+}
+
+/* Player fields and rate selector use the same refined dark surface. */
+.game-section .player-name-input,
+.game-section .rate-selector select {
+    box-sizing: border-box !important;
+    background: rgba(0,0,0,.42) !important;
+    border: 1px solid rgba(218,185,119,.48) !important;
+    border-radius: 9px !important;
+    color: #eaf7ef !important;
+    box-shadow: inset 0 1px 7px rgba(0,0,0,.32), 0 0 9px rgba(0,255,204,.055) !important;
+}
+
+.game-section .player-name-input:focus,
+.game-section .rate-selector select:focus {
+    outline: none !important;
+    border-color: rgba(0,255,204,.9) !important;
+    box-shadow: 0 0 0 2px rgba(0,255,204,.10), 0 0 13px rgba(0,255,204,.18) !important;
+}
+
+.game-section .player-name-input::placeholder {
+    color: rgba(232,238,232,.58) !important;
+}
+
+/* Compact info panel; each label/value pair is centered around a neon divider. */
+.game-section .timer-box {
+    box-sizing: border-box !important;
+    padding: 7px 10px !important;
+    margin: 9px 0 10px !important;
+    background:
+        linear-gradient(135deg, rgba(0,255,204,.045), rgba(0,0,0,.34) 55%, rgba(218,185,119,.045)) !important;
+    border: 1px solid rgba(218,185,119,.42) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 8px rgba(0,0,0,.28), 0 0 12px rgba(0,255,204,.06) !important;
+}
+
+.game-section .timer-line {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) 2px minmax(0,1fr) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    column-gap: 7px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 5px 2px !important;
+    border-bottom: 1px solid rgba(0,255,204,.11) !important;
+    color: #d9e5dd !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+}
+
+.game-section .timer-line:last-child {
+    border-bottom: 0 !important;
+}
+
+.game-section .timer-line::before {
+    content: "" !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: stretch !important;
+    width: 2px !important;
+    min-height: 17px !important;
+    background: linear-gradient(180deg, transparent, rgba(0,255,204,.9), rgba(218,185,119,.7), transparent) !important;
+    box-shadow: 0 0 7px rgba(0,255,204,.25) !important;
+}
+
+.game-section .timer-line span:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    text-align: center !important;
+    color: #d9e5dd !important;
+    white-space: nowrap !important;
+}
+
+.game-section .timer-line span:last-child {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    text-align: center !important;
+    color: #8fffe0 !important;
+    font-weight: 900 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    text-shadow: 0 0 9px rgba(0,255,204,.15) !important;
+}
+
+/* Amount is the key figure: warm gold highlight, same as Shift Close headings. */
+.game-section .timer-line:has(#amount-__card__) span:last-child {
+    color: #ffe0a0 !important;
+}
+
+/* Buttons retain their existing labels, visibility, and click actions. */
+.game-section .table-actions .neon-btn {
+    border-radius: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: .045em !important;
+    background: rgba(0,0,0,.38) !important;
+    box-shadow: 0 0 9px rgba(0,255,204,.12), inset 0 0 8px rgba(0,255,204,.055) !important;
+    transition: background .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+
+.game-section .table-actions .neon-btn:not(.red):hover {
+    background: rgba(0,255,204,.16) !important;
+    box-shadow: 0 0 15px rgba(0,255,204,.28), inset 0 0 8px rgba(0,255,204,.12) !important;
+    transform: translateY(-1px) !important;
+}
+
+.game-section .table-actions .neon-btn.red {
+    background: rgba(255,68,68,.08) !important;
+    border-color: rgba(255,105,105,.85) !important;
+    color: #ff9999 !important;
+    box-shadow: 0 0 9px rgba(255,68,68,.18), inset 0 0 8px rgba(255,68,68,.08) !important;
+}
+
+.game-section .table-actions .neon-btn.red:hover {
+    background: #ff4444 !important;
+    color: #fff !important;
+    box-shadow: 0 0 15px rgba(255,68,68,.34) !important;
+}
+
+@media (max-width: 600px) {
+    .game-section .timer-box {
+        padding: 6px 8px !important;
+    }
+    .game-section .timer-line {
+        column-gap: 6px !important;
+        padding: 5px 1px !important;
+        font-size: 12px !important;
+    }
+}
