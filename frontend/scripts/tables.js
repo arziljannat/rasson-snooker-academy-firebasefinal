@@ -7314,14 +7314,24 @@ async function loadDaySummaryFirebase() {
         ).join('');
         const shift1GrandTotal = dayShift1TableTotals.reduce((sum, item) => sum + Number(item.total || 0), 0);
         const shift2GrandTotal = dayShift2TableTotals.reduce((sum, item) => sum + Number(item.total || 0), 0);
+        const shift1Expenses = Number(s1.expenses || 0);
+        const shift2Expenses = Number(s2.expenses || 0);
+        const shift1NetCash = shift1GrandTotal - shift1Expenses;
+        const shift2NetCash = shift2GrandTotal - shift2Expenses;
         combinedBillHost.innerHTML =
             '<section class="day-history-game-breakdown day-history-combined-bill">' +
             '<h3>Shift 1 &amp; Shift 2 — Table Wise Game Bill</h3>' +
             '<div class="table-mobile-wrapper"><table class="history-table neon-table">' +
             '<thead><tr><th>Table</th><th>Shift 1 Bill</th><th>Shift 2 Bill</th></tr></thead>' +
             '<tbody>' + combinedRows + '</tbody>' +
-            '<tfoot><tr><th>Total</th><th>' + shift1GrandTotal.toLocaleString('en-PK') +
-            '</th><th>' + shift2GrandTotal.toLocaleString('en-PK') + '</th></tr></tfoot>' +
+            '<tfoot>' +
+            '<tr class="game-bill-total-row"><th>Total Game Bill</th><th>' + shift1GrandTotal.toLocaleString('en-PK') +
+            '</th><th>' + shift2GrandTotal.toLocaleString('en-PK') + '</th></tr>' +
+            '<tr class="game-bill-expense-row"><td>Total Expenses</td><td>− ' + shift1Expenses.toLocaleString('en-PK') +
+            '</td><td>− ' + shift2Expenses.toLocaleString('en-PK') + '</td></tr>' +
+            '<tr class="game-bill-net-row"><th>Net Cash</th><th>' + shift1NetCash.toLocaleString('en-PK') +
+            '</th><th>' + shift2NetCash.toLocaleString('en-PK') + '</th></tr>' +
+            '</tfoot>' +
             '</table></div></section>';
     }
 
