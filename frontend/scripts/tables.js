@@ -4334,9 +4334,48 @@ if (breakdownHost) {
         });
     }
     if (combinedValues) {
+        const combinedNames = sortGameBillLocations(tables.map(table => ({
+            table_id: table.name,
+            total: Number(
+                shift1Totals.find(item => String(item.table_id) === String(table.name))?.total || 0
+            ) + Number(
+                shift2Totals.find(item => String(item.table_id) === String(table.name))?.total || 0
+            )
+        })));
+
+        const combinedRows = combinedNames.map(item => {
+            const shift1Amount = Number(
+                shift1Totals.find(row => String(row.table_id) === String(item.table_id))?.total || 0
+            );
+            const shift2Amount = Number(
+                shift2Totals.find(row => String(row.table_id) === String(item.table_id))?.total || 0
+            );
+            return '<tr><td style="text-align:center !important">' + item.table_id +
+                '</td><td style="text-align:center !important">' + shift1Amount.toLocaleString('en-PK') +
+                '</td><td style="text-align:center !important">' + shift2Amount.toLocaleString('en-PK') +
+                '</td></tr>';
+        }).join('');
+
+        const shift1GameBillTotal = shift1Totals.reduce((sum, item) => sum + Number(item.total || 0), 0);
+        const shift2GameBillTotal = shift2Totals.reduce((sum, item) => sum + Number(item.total || 0), 0);
+        const shift1ExpenseTotal = Number(s1.expenses || 0);
+        const shift2ExpenseTotal = Number(s2.expenses || 0);
+        const shift1NetCash = shift1GameBillTotal - shift1ExpenseTotal;
+        const shift2NetCash = shift2GameBillTotal - shift2ExpenseTotal;
+
         details.push({
             host: "combined-bill-host",
-            html: buildShiftTableBreakdownHtml("Combined", combinedTotals, combinedValues.expenses, s1.startMs, s2.endMs, s2.closeTime)
+            html:
+                '<section class="day-history-game-breakdown shared-game-bill shift-combined-game-bill" data-shift-watermark="SHIFT 1 &amp; SHIFT 2&#10;TABLE-WISE GAME BILL" style="margin-top:18px;padding:14px;border:1px solid rgba(0,220,190,.35);border-radius:12px;background:rgba(0,0,0,.16)">' +
+                '<h3 style="margin:0 0 10px;color:#20d9c0">Combined — Shift 1 &amp; Shift 2 Table-wise Game Bill</h3>' +
+                '<div class="table-mobile-wrapper"><table class="history-table neon-table day-history-bill-table shift-combined-game-bill-table">' +
+                '<colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>' +
+                '<thead><tr><th style="text-align:center !important">Table</th><th style="text-align:center !important">Shift 1 Bill</th><th style="text-align:center !important">Shift 2 Bill</th></tr></thead>' +
+                '<tbody>' + combinedRows + '</tbody><tfoot>' +
+                '<tr class="game-bill-total-row"><th style="text-align:center !important">Total Game Bill</th><th style="text-align:center !important">' + shift1GameBillTotal.toLocaleString('en-PK') + '</th><th style="text-align:center !important">' + shift2GameBillTotal.toLocaleString('en-PK') + '</th></tr>' +
+                '<tr class="game-bill-expense-row"><td style="text-align:center !important">Total Expenses</td><td style="text-align:center !important">− ' + shift1ExpenseTotal.toLocaleString('en-PK') + '</td><td style="text-align:center !important">− ' + shift2ExpenseTotal.toLocaleString('en-PK') + '</td></tr>' +
+                '<tr class="game-bill-net-row"><th style="text-align:center !important">Net Cash</th><th style="text-align:center !important">' + shift1NetCash.toLocaleString('en-PK') + '</th><th style="text-align:center !important">' + shift2NetCash.toLocaleString('en-PK') + '</th></tr>' +
+                '</tfoot></table></div></section>'
         });
     }
 
