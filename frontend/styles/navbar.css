@@ -1414,3 +1414,34 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         margin-bottom: 5px;
     }
 }
+
+
+/* SLIGHTLY COMPACT CLOCK — keep the digits prominent */
+#digitalClock {
+    width: 390px !important;
+    min-width: 390px !important;
+    height: 84px !important;
+    padding: 5px 10px !important;
+}
+
+#digitalClock .clock-main,
+#digitalClock #clockTime {
+    font-size: 66px !important;
+}
+
+#digitalClock #clockPeriod {
+    font-size: 14px !important;
+    margin-bottom: 6px;
+}
+
+@media screen and (max-width: 768px) {
+    #digitalClock {
+        width: min(100%, 350px) !important;
+        min-width: 0 !important;
+        height: 72px !important;
+    }
+    #digitalClock .clock-main,
+    #digitalClock #clockTime {
+        font-size: clamp(40px, 9.5vw, 55px) !important;
+    }
+}
