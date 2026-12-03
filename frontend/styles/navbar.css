@@ -1305,3 +1305,49 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         font-size: 58px !important;
     }
 }
+
+
+/* CLOCK PROPORTIONS — large digits fitted comfortably inside the panel */
+#digitalClock {
+    box-sizing: border-box;
+    width: 440px !important;
+    min-width: 440px !important;
+    height: 104px !important;
+    padding: 8px 18px !important;
+    overflow: hidden;
+}
+
+#digitalClock .clock-content {
+    width: 100%;
+    min-width: 0;
+}
+
+#digitalClock .clock-main {
+    width: 100%;
+    justify-content: center;
+    font-size: 72px !important;
+    line-height: 1 !important;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+#digitalClock #clockPeriod {
+    font-size: 15px !important;
+    flex: 0 0 auto;
+}
+
+@media screen and (max-width: 768px) {
+    #digitalClock {
+        width: min(100%, 440px) !important;
+        min-width: 0 !important;
+        height: 88px !important;
+        padding: 7px 10px !important;
+    }
+    #digitalClock .clock-main {
+        font-size: clamp(42px, 10vw, 60px) !important;
+        letter-spacing: 0;
+    }
+    #digitalClock #clockPeriod {
+        font-size: 12px !important;
+    }
+}
