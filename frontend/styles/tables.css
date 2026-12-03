@@ -11088,3 +11088,31 @@ and (max-width: 900px) {
         box-sizing: border-box !important;
     }
 }
+
+
+/* ============================================================
+   CANTEEN + SHIFT TABLE — KEEP ICON AND LABEL INSIDE BUTTON
+   Narrow action buttons only; no text, visibility or JS logic changes.
+============================================================ */
+.game-section .second-row button[id^="canteenBtn-"],
+.game-section .second-row button[id^="shiftBtn-"] {
+    flex: 1 1 calc(33.333% - 7px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 6px 2px !important;
+    gap: 3px !important;
+    font-size: 10px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.game-section .second-row button[id^="canteenBtn-"]::before,
+.game-section .second-row button[id^="shiftBtn-"]::before {
+    flex: 0 0 auto !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+}
