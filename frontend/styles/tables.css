@@ -6715,3 +6715,140 @@ and (max-width: 900px) {
         padding: 9px 3px !important;
     }
 }
+
+
+/* FINAL OVERRIDE — MAKE ACTUAL HISTORY DATA LARGE AND EASY TO READ */
+#shiftSummaryPopup #shiftSnapshotSection .history-table tbody td,
+#shiftSummaryPopup #shiftSnapshotSection .history-table tbody td *,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tbody td,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot td,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot th {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    font-weight: 850 !important;
+    color: #fff7e5 !important;
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+}
+#shiftSummaryPopup #shiftSnapshotSection .history-table thead th,
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown thead th {
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+    font-weight: 950 !important;
+    color: #ffe3a6 !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+#shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown h3 {
+    font-size: 29px !important;
+    font-weight: 950 !important;
+}
+
+/* Day History: actual generated summary rows and their values */
+#dayHistoryPopup .summary-box .summary-row,
+#dayHistoryPopup .summary-box .summary-row span,
+#dayHistoryPopup .summary-box .summary-row span:first-child {
+    font-size: 21px !important;
+    line-height: 1.55 !important;
+    font-weight: 850 !important;
+    color: #f3f8f3 !important;
+}
+#dayHistoryPopup .summary-box .summary-row span:last-child {
+    font-size: 23px !important;
+    line-height: 1.45 !important;
+    font-weight: 950 !important;
+    color: #8fffe0 !important;
+}
+#dayHistoryPopup .summary-box .summary-heading {
+    font-size: 29px !important;
+    line-height: 1.35 !important;
+    font-weight: 950 !important;
+}
+#dayHistoryPopup .summary-box .summary-section-title {
+    font-size: 21px !important;
+    line-height: 1.4 !important;
+    font-weight: 950 !important;
+}
+#dayHistoryPopup .day-history-game-breakdown tbody td,
+#dayHistoryPopup .day-history-game-breakdown tfoot td,
+#dayHistoryPopup .day-history-game-breakdown tfoot th {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    font-weight: 850 !important;
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+}
+#dayHistoryPopup .day-history-game-breakdown thead th {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    font-weight: 950 !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+#dayHistoryPopup .day-history-main-heading {
+    font-size: 30px !important;
+    line-height: 1.35 !important;
+    font-weight: 950 !important;
+}
+
+/* Table History: summary values and session data */
+#tableHistoryPopup .history-summary-box .history-title {
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+    font-weight: 950 !important;
+}
+#tableHistoryPopup .history-summary-box .history-line span {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+    font-weight: 850 !important;
+}
+#tableHistoryPopup .history-summary-box .history-line strong {
+    font-size: 25px !important;
+    line-height: 1.4 !important;
+    font-weight: 950 !important;
+}
+#tableHistoryPopup .history-summary-box .history-money {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    font-weight: 950 !important;
+}
+#tableHistoryPopup .history-table thead th {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    font-weight: 950 !important;
+    padding: 13px 4px !important;
+}
+#tableHistoryPopup .history-table tbody td {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+    font-weight: 850 !important;
+    padding: 13px 4px !important;
+    color: #fff7e5 !important;
+}
+
+/* Preserve legibility on smaller displays; allow labels to wrap naturally */
+@media screen and (max-width: 900px) {
+    #shiftSummaryPopup #shiftSnapshotSection .history-table tbody td,
+    #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tbody td,
+    #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot td,
+    #shiftSummaryPopup #shiftTableBreakdown .day-history-game-breakdown tfoot th,
+    #dayHistoryPopup .day-history-game-breakdown tbody td,
+    #dayHistoryPopup .day-history-game-breakdown tfoot td,
+    #dayHistoryPopup .day-history-game-breakdown tfoot th {
+        font-size: 17px !important;
+    }
+    #dayHistoryPopup .summary-box .summary-row,
+    #dayHistoryPopup .summary-box .summary-row span,
+    #dayHistoryPopup .summary-box .summary-row span:first-child {
+        font-size: 18px !important;
+    }
+    #dayHistoryPopup .summary-box .summary-row span:last-child {
+        font-size: 20px !important;
+    }
+    #tableHistoryPopup .history-table thead th {
+        font-size: 13px !important;
+    }
+    #tableHistoryPopup .history-table tbody td {
+        font-size: 14px !important;
+    }
+}
