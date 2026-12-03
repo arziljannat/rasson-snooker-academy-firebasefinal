@@ -10933,3 +10933,75 @@ and (max-width: 900px) {
         animation: none !important;
     }
 }
+
+
+/* ============================================================
+   PREMIUM TABLE CARD ACTION ICONS
+   Icons are decorative CSS only; button text and handlers stay intact.
+============================================================ */
+.table-actions .big-btn,
+.table-actions .small-btn,
+.table-actions .dual-btn-row button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+}
+
+.table-actions .big-btn::before,
+.table-actions .small-btn::before,
+.table-actions .dual-btn-row button::before {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+    font-size: 1.18em;
+    font-weight: 900;
+    line-height: 1;
+    vertical-align: middle;
+    text-shadow: 0 0 8px currentColor;
+}
+
+.table-actions button[id^="checkinBtn-"]::before,
+.table-actions .dual-btn-row button[onclick^="checkIn("]::before {
+    content: "⇥";
+}
+
+.table-actions button[id^="checkoutBtn-"]::before {
+    content: "⇤";
+}
+
+.table-actions button[id^="historyBtn-"]::before {
+    content: "◷";
+}
+
+.table-actions button[id^="editBtn-"]::before {
+    content: "✎";
+}
+
+.table-actions button[id^="deleteBtn-"]::before {
+    content: "⌫";
+}
+
+.table-actions button[id^="canteenBtn-"]::before {
+    content: "☕";
+}
+
+.table-actions button[id^="shiftBtn-"]::before {
+    content: "⇄";
+}
+
+.table-actions .dual-btn-row button[onclick^="showBill("]::before {
+    content: "▤";
+}
+
+.table-actions .small-btn::before {
+    font-size: 1.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table-actions .big-btn,
+    .table-actions .small-btn,
+    .table-actions .dual-btn-row button {
+        transition: none !important;
+    }
+}
