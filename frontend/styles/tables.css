@@ -11897,3 +11897,6 @@ and (max-width: 900px) {
 @media screen and (max-width:600px) {
   body #billPopup.popup:not(.hidden) > .popup-box { width:calc(100vw - 30px) !important; max-width:none !important; padding:21px 17px !important; }
 }
+
+
+/* VERCEL DEPLOY TRIGGER CHECK — 2026-12-03: CSS file saved to verify GitHub-to-Vercel deployment. No styles or application logic changed. */
