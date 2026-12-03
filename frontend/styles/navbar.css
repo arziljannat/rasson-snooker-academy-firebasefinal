@@ -563,3 +563,11 @@
     }
 
 }
+
+
+/* GLOBAL FONT ONLY — preserve all existing sizes and styling */
+html,
+body,
+body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icons):not(.material-symbols-outlined) {
+    font-family: "Century Schoolbook", "Century Schoolbook L", serif !important;
+}
