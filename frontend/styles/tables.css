@@ -11116,3 +11116,42 @@ and (max-width: 900px) {
     font-size: 11px !important;
     line-height: 1 !important;
 }
+
+
+/* ============================================================
+   TABLE CARD — CHECK IN / CHECK OUT / SHIFT TABLE ICON REFRESH
+   Compact icon-label alignment inside the existing button boxes.
+============================================================ */
+.table-actions button[id^="checkinBtn-"]::before,
+.table-actions .dual-btn-row button[onclick^="checkIn("]::before {
+    content: "↪" !important;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif !important;
+    font-size: 1.15em !important;
+    line-height: 1 !important;
+}
+
+.table-actions button[id^="checkoutBtn-"]::before {
+    content: "■" !important;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif !important;
+    font-size: .9em !important;
+    line-height: 1 !important;
+}
+
+.game-section .second-row button[id^="shiftBtn-"]::before {
+    content: "▤⇄▤" !important;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif !important;
+    font-size: 9px !important;
+    letter-spacing: -2px !important;
+    line-height: 1 !important;
+}
+
+.game-section .second-row button[id^="shiftBtn-"] {
+    gap: 2px !important;
+    font-size: 9px !important;
+    padding-left: 1px !important;
+    padding-right: 1px !important;
+    letter-spacing: 0 !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+}
