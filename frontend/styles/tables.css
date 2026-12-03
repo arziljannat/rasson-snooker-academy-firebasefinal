@@ -11839,3 +11839,61 @@ and (max-width: 900px) {
         padding: 21px 17px !important;
     }
 }
+
+/* FINAL OVERRIDE: HISTORY BILL POPUP + TABLE CARD VIEW BILL */
+@media screen {
+  body #billPopup.popup:not(.hidden) > .popup-box {
+    width:410px !important; max-width:min(94vw,410px) !important;
+    box-sizing:border-box !important; padding:27px !important; gap:15px !important;
+    background:radial-gradient(ellipse at 50% 0%,rgba(232,185,95,.14),transparent 58%),linear-gradient(145deg,rgba(20,22,25,.98),rgba(5,8,11,.99) 62%,rgba(25,20,13,.98)) !important;
+    border:1px solid rgba(232,185,95,.78) !important; border-radius:20px !important;
+    box-shadow:0 18px 55px rgba(0,0,0,.62),0 0 22px rgba(232,185,95,.20),inset 0 1px 0 rgba(255,255,255,.09) !important;
+    color:#f4ead5 !important;
+  }
+  body #billPopup #billDetails > div {
+    background:#fff !important; color:#000 !important;
+    border:1px solid rgba(232,185,95,.78) !important; border-radius:10px !important;
+    box-shadow:0 0 14px rgba(232,185,95,.15) !important;
+  }
+  body #billPopup #billDetails > div h3,
+  body #billPopup #billDetails > div p,
+  body #billPopup #billDetails > div small,
+  body #billPopup #billDetails > div b,
+  body #billPopup #billDetails > div span { color:#000 !important; }
+
+  body #billPopup #discountSection [role="note"] {
+    background:linear-gradient(135deg,#292216 0%,#17191b 55%,#242018 100%) !important;
+    border:1px solid rgba(232,185,95,.72) !important; color:#f4ead5 !important;
+    box-shadow:0 0 16px rgba(232,185,95,.14),inset 0 1px 0 rgba(255,255,255,.08) !important;
+  }
+  body #billPopup #discountSection [role="note"] span { color:#ffe5ad !important; }
+
+  body #billPopup .popup-buttons { display:flex !important; justify-content:center !important; gap:12px !important; width:100% !important; }
+  body #billPopup .popup-buttons > button {
+    min-width:118px !important; min-height:44px !important; margin:0 !important; padding:10px 18px !important;
+    border:1px solid rgba(232,185,95,.78) !important; border-radius:10px !important;
+    background:linear-gradient(145deg,rgba(232,185,95,.18),rgba(13,16,19,.97)) !important;
+    color:#ffe7b5 !important; font-family:"Century Schoolbook",Georgia,serif !important;
+    font-size:13px !important; font-weight:900 !important; letter-spacing:.5px !important;
+    box-shadow:0 0 12px rgba(232,185,95,.15) !important;
+  }
+  body #billPopup #paidBtn::before { content:"✓" !important; margin-right:8px; color:#8dffbd; font:bold 16px Arial,sans-serif; }
+  body #billPopup #cancelBillBtn {
+    border-color:rgba(255,92,92,.78) !important; color:#ffaaaa !important;
+    background:linear-gradient(145deg,rgba(255,68,68,.16),rgba(15,10,12,.97)) !important;
+  }
+  body #billPopup #cancelBillBtn::before { content:"✕" !important; margin-right:8px; color:#ffaaaa; font:bold 13px Arial,sans-serif; }
+
+  body #tablesContainer .table-actions .dual-btn-row > button[onclick^="showBill"] {
+    border:1px solid rgba(232,185,95,.82) !important; border-radius:10px !important;
+    background:linear-gradient(145deg,rgba(232,185,95,.20),rgba(13,16,19,.96)) !important;
+    color:#ffe7b5 !important; font-weight:900 !important; letter-spacing:.7px !important;
+    box-shadow:0 0 12px rgba(232,185,95,.18) !important;
+  }
+  body #tablesContainer .table-actions .dual-btn-row > button[onclick^="showBill"]::before {
+    content:"🧾" !important; display:inline-block; margin-right:8px; font-size:1.05em;
+  }
+}
+@media screen and (max-width:600px) {
+  body #billPopup.popup:not(.hidden) > .popup-box { width:calc(100vw - 30px) !important; max-width:none !important; padding:21px 17px !important; }
+}
