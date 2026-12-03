@@ -637,3 +637,54 @@
     }
 
 }
+
+
+/* FINAL MOBILE HISTORY SCROLL FIX — single vertical scroll, horizontal table scroll */
+@media screen and (max-width: 768px) {
+    /* Keep the popup as the only vertical scrolling surface. */
+    html body #historyPopup .history-popup-box {
+        max-height: 92vh !important;
+        max-height: 92dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+    }
+
+    /* The records area scrolls sideways only, so rows are not trapped
+       inside a short nested vertical viewport. */
+    html body #historyPopup .table-mobile-wrapper {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 190px !important;
+        max-height: none !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch !important;
+        flex: 0 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    html body #historyPopup .history-table {
+        display: table !important;
+        width: max-content !important;
+        min-width: 1180px !important;
+        table-layout: auto !important;
+    }
+
+    html body #historyPopup .history-table thead,
+    html body #historyPopup .history-table tbody {
+        display: table-row-group !important;
+    }
+
+    html body #historyPopup .history-table tr {
+        display: table-row !important;
+    }
+
+    html body #historyPopup .history-table th,
+    html body #historyPopup .history-table td {
+        display: table-cell !important;
+        white-space: nowrap !important;
+    }
+}
