@@ -8124,3 +8124,49 @@ and (max-width: 900px) {
         text-align: left !important;
     }
 }
+
+
+/* DAY HISTORY GAME BILL — ALIGN EACH VALUE UNDER ITS OWN COLUMN + MATCH SUMMARY DIVIDERS */
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown table,
+#dayHistoryPopup .day-history-combined-bill table {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown th,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 9px 8px !important;
+    box-sizing: border-box !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) th:first-child,
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) td:first-child {
+    width: 50% !important;
+    text-align: center !important;
+    border-right: 2px solid rgba(0,255,204,.75) !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) th:nth-child(2),
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown:not(.day-history-combined-bill) td:nth-child(2) {
+    width: 50% !important;
+    text-align: center !important;
+}
+#dayHistoryPopup .day-history-combined-bill th,
+#dayHistoryPopup .day-history-combined-bill td {
+    width: 33.333% !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 9px 6px !important;
+    box-sizing: border-box !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#dayHistoryPopup .day-history-combined-bill th:first-child,
+#dayHistoryPopup .day-history-combined-bill td:first-child,
+#dayHistoryPopup .day-history-combined-bill th:nth-child(2),
+#dayHistoryPopup .day-history-combined-bill td:nth-child(2) {
+    border-right: 2px solid rgba(0,255,204,.75) !important;
+}
+#dayHistoryPopup .day-history-game-breakdown tfoot th,
+#dayHistoryPopup .day-history-game-breakdown tfoot td {
+    text-align: center !important;
+}
