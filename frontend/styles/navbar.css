@@ -1150,3 +1150,77 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         height: 36px;
     }
 }
+
+
+/* PREMIUM CLOCK SIZE + SUBTLE DIGITAL BLINK */
+#digitalClock {
+    width: 258px;
+    min-width: 258px;
+    height: 68px;
+    padding: 9px 16px;
+    gap: 13px;
+    border-width: 1.5px;
+}
+
+#digitalClock .clock-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+}
+
+#digitalClock .clock-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+#digitalClock .clock-main {
+    font-size: 25px;
+    letter-spacing: 1.3px;
+    gap: 7px;
+}
+
+#digitalClock #clockPeriod {
+    font-size: 11px;
+}
+
+/* The time gently pulses; only the colon blinks for a refined digital-clock look. */
+#digitalClock #clockTime {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 7px rgba(255,217,138,.32);
+    animation: premiumClockGlow 2.4s ease-in-out infinite;
+}
+
+#digitalClock #clockPeriod {
+    animation: premiumPeriodGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes premiumClockGlow {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 5px rgba(255,217,138,.28);
+    }
+    50% {
+        opacity: .88;
+        text-shadow: 0 0 11px rgba(255,217,138,.72), 0 0 19px rgba(232,185,95,.34);
+    }
+}
+
+@keyframes premiumPeriodGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .72; }
+}
+
+@media screen and (max-width: 768px) {
+    #digitalClock {
+        width: 100%;
+        min-width: 0;
+        max-width: 258px;
+        height: 62px;
+        padding: 8px 13px;
+        gap: 10px;
+    }
+    #digitalClock .clock-main {
+        font-size: 23px;
+    }
+}
