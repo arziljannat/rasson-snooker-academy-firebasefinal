@@ -9234,3 +9234,26 @@ and (max-width: 900px) {
     margin-top: auto !important;
     margin-bottom: auto !important;
 }
+
+
+/* DAY HISTORY — KEEP GAME-BILL HEADING CLOSE TO ITS BILL BOX */
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown h3,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown h3,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown h3 {
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown {
+    justify-content: center !important;
+    gap: 0 !important;
+}
+#dayHistoryPopup #dayShift1TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
+#dayHistoryPopup #dayShift2TableBreakdown .day-history-game-breakdown > .table-mobile-wrapper,
+#dayHistoryPopup #dayCombinedTableBreakdown .day-history-game-breakdown > .table-mobile-wrapper {
+    margin-top: 0 !important;
+    margin-bottom: auto !important;
+}
