@@ -7118,3 +7118,116 @@ and (max-width: 900px) {
         padding: 10px 8px !important;
     }
 }
+
+/* DAY HISTORY — SHIFT 1 / SHIFT 2 SUMMARY + TABLE-WISE GAME BILL ALIGNMENT */
+#dayHistoryPopup #dayShift1Body .summary-box .summary-row,
+#dayHistoryPopup #dayShift2Body .summary-box .summary-row {
+    display: grid !important;
+    grid-template-columns: max-content 2px max-content !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    column-gap: 8px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 9px 12px !important;
+    text-align: center !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row::before,
+#dayHistoryPopup #dayShift2Body .summary-row::before {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    align-self: stretch !important;
+    width: 2px !important;
+    min-height: 25px !important;
+    content: "" !important;
+    background: linear-gradient(180deg, transparent, rgba(0,255,204,.95), transparent) !important;
+    box-shadow: 0 0 8px rgba(0,255,204,.35) !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row span:first-child,
+#dayHistoryPopup #dayShift2Body .summary-row span:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    text-align: right !important;
+    justify-self: end !important;
+    white-space: nowrap !important;
+}
+
+#dayHistoryPopup #dayShift1Body .summary-row span:last-child,
+#dayHistoryPopup #dayShift2Body .summary-row span:last-child {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    text-align: left !important;
+    justify-self: start !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown {
+    text-align: center !important;
+}
+
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown .table-mobile-wrapper,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown .table-mobile-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown table,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown table {
+    width: max-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown th,
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown td,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown th,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    padding: 10px 13px !important;
+}
+
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown tr > :first-child,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown tr > :first-child {
+    text-align: right !important;
+    padding-right: 10px !important;
+}
+
+#dayHistoryPopup #dayShift1Body .day-history-game-breakdown tr > :last-child,
+#dayHistoryPopup #dayShift2Body .day-history-game-breakdown tr > :last-child {
+    text-align: left !important;
+    padding-left: 10px !important;
+    border-left: 2px solid rgba(0,255,204,.72) !important;
+    box-shadow: inset 1px 0 0 rgba(0,255,204,.10) !important;
+}
+
+@media screen and (max-width: 600px) {
+    #dayHistoryPopup #dayShift1Body .summary-row,
+    #dayHistoryPopup #dayShift2Body .summary-row {
+        column-gap: 6px !important;
+        padding: 8px 6px !important;
+    }
+
+    #dayHistoryPopup #dayShift1Body .day-history-game-breakdown th,
+    #dayHistoryPopup #dayShift1Body .day-history-game-breakdown td,
+    #dayHistoryPopup #dayShift2Body .day-history-game-breakdown th,
+    #dayHistoryPopup #dayShift2Body .day-history-game-breakdown td {
+        padding: 9px 8px !important;
+    }
+}
+
