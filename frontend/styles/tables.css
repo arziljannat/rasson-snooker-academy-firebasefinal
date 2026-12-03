@@ -11155,3 +11155,64 @@ and (max-width: 900px) {
     overflow: hidden !important;
     text-overflow: clip !important;
 }
+
+
+/* ============================================================
+   HISTORY POPUP — ICON-ONLY DELETE + SELECT-ALL CONTROLS
+   Native checkbox behavior is preserved; only the visual is replaced.
+============================================================ */
+#historyPopup .history-table .historyDeleteCheck,
+#historyPopup #selectAllHistoryPay {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    display: inline-block !important;
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+    border: 1px solid rgba(255,255,255,.22) !important;
+    border-radius: 7px !important;
+    cursor: pointer !important;
+    background-color: #a92335 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 16px 16px !important;
+    box-shadow: 0 0 9px rgba(255,45,75,.22), inset 0 1px 2px rgba(255,255,255,.12) !important;
+    transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+
+/* Trash can icon — red when not selected. */
+#historyPopup .history-table .historyDeleteCheck {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4h8v2'/%3E%3Cpath d='m19 6-1 14H6L5 6'/%3E%3Cpath d='M10 11v5M14 11v5'/%3E%3C/svg%3E") !important;
+}
+
+/* Selected delete row glows green, like the payment selection state. */
+#historyPopup .history-table .historyDeleteCheck:checked {
+    background-color: #00a96d !important;
+    border-color: #63ffd0 !important;
+    box-shadow: 0 0 12px rgba(0,255,170,.55), inset 0 1px 2px rgba(255,255,255,.2) !important;
+    transform: scale(1.06) !important;
+}
+
+/* Select-all uses a list-check icon instead of a visible checkbox. */
+#historyPopup #selectAllHistoryPay {
+    width: 27px !important;
+    height: 27px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 1.5 1.5L7 5'/%3E%3Cpath d='M10 6h11'/%3E%3Cpath d='m3 12 1.5 1.5L7 11'/%3E%3Cpath d='M10 12h11'/%3E%3Cpath d='m3 18 1.5 1.5L7 17'/%3E%3Cpath d='M10 18h11'/%3E%3C/svg%3E") !important;
+    background-size: 18px 18px !important;
+}
+
+#historyPopup #selectAllHistoryPay:checked,
+#historyPopup #selectAllHistoryPay:indeterminate {
+    background-color: #00a96d !important;
+    border-color: #63ffd0 !important;
+    box-shadow: 0 0 12px rgba(0,255,170,.5), inset 0 1px 2px rgba(255,255,255,.2) !important;
+}
+
+#historyPopup .history-table .historyDeleteCheck:hover,
+#historyPopup #selectAllHistoryPay:hover {
+    filter: brightness(1.18) !important;
+    transform: translateY(-1px) scale(1.04) !important;
+}
