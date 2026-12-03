@@ -5789,7 +5789,7 @@ function buildShiftTableBreakdownHtml(shiftLabel, tableTotals, expenses, shiftOp
     const watermarkText = String(shiftLabel || 'SHIFT').toUpperCase() +
         '\nOPEN ' + formatShiftClock(shiftOpenMs) +
         '\nCLOSE ' + (closeIsRunning ? 'RUNNING' : formatShiftClock(shiftCloseMs));
-    return '<section class="day-history-game-breakdown" data-shift-watermark="' + watermarkText + '" style="margin-top:18px;padding:14px;border:1px solid rgba(0,220,190,.35);border-radius:12px;background:rgba(0,0,0,.16)">' +
+    return '<section class="day-history-game-breakdown shared-game-bill" data-shift-watermark="' + watermarkText + '" style="margin-top:18px;padding:14px;border:1px solid rgba(0,220,190,.35);border-radius:12px;background:rgba(0,0,0,.16)">' +
       '<h3 style="margin:0 0 10px;color:#20d9c0">' + shiftLabel + ' — Table-wise Game Bill</h3>' +
       '<div class="table-mobile-wrapper"><table class="history-table neon-table day-history-bill-table"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th style="text-align:center !important">Table</th><th style="text-align:center !important">Game Bill</th></tr></thead>' +
       '<tbody>' + rows + '</tbody><tfoot>' +
@@ -7336,7 +7336,7 @@ async function loadDaySummaryFirebase() {
         const shift1NetCash = shift1GrandTotal - shift1Expenses;
         const shift2NetCash = shift2GrandTotal - shift2Expenses;
         combinedBillHost.innerHTML =
-            '<section class="day-history-game-breakdown day-history-combined-bill">' +
+            '<section class="day-history-game-breakdown shared-game-bill day-history-combined-bill" data-shift-watermark="SHIFT 1 &amp; SHIFT 2&#10;TABLE WISE GAME BILL">' +
             '<h3>Shift 1 &amp; Shift 2 — Table Wise Game Bill</h3>' +
             '<div class="table-mobile-wrapper"><table class="history-table neon-table day-history-bill-table day-history-combined-bill-table">' +
             '<colgroup><col style="width:33.333%"><col style="width:33.333%"><col style="width:33.333%"></colgroup><thead><tr><th style="text-align:center !important">Table</th><th style="text-align:center !important">Shift 1 Bill</th><th style="text-align:center !important">Shift 2 Bill</th></tr></thead>' +
