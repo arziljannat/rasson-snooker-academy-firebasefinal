@@ -10496,7 +10496,8 @@ and (max-width: 900px) {
 ============================================================ */
 #playerCheckoutPopup .popup-box,
 #canteenPopup .popup-box,
-#editTablePopup .popup-box {
+#editTablePopup .popup-box,
+#bookedTimePopup .popup-box {
     position: relative !important;
     box-sizing: border-box !important;
     background:
@@ -10516,7 +10517,8 @@ and (max-width: 900px) {
 
 #playerCheckoutPopup .popup-box h2,
 #canteenPopup .popup-box h2,
-#editTablePopup .popup-box h2 {
+#editTablePopup .popup-box h2,
+#bookedTimePopup .popup-box h2 {
     width: fit-content !important;
     max-width: 100% !important;
     margin: 0 auto 8px !important;
@@ -10532,7 +10534,8 @@ and (max-width: 900px) {
     text-shadow: 0 0 12px rgba(232,185,95,.32) !important;
 }
 
-#editTablePopup .popup-box label {
+#editTablePopup .popup-box label,
+#bookedTimePopup .popup-box label {
     width: 100% !important;
     margin: 0 0 -9px !important;
     color: #e8c987 !important;
@@ -10542,7 +10545,8 @@ and (max-width: 900px) {
     text-align: left !important;
 }
 
-#editTablePopup .popup-box input {
+#editTablePopup .popup-box input,
+#bookedTimePopup .popup-box input {
     width: 100% !important;
     min-height: 43px !important;
     box-sizing: border-box !important;
@@ -10556,7 +10560,8 @@ and (max-width: 900px) {
     outline: none !important;
 }
 
-#editTablePopup .popup-box input:focus {
+#editTablePopup .popup-box input:focus,
+#bookedTimePopup .popup-box input:focus {
     border-color: #f2cb7c !important;
     box-shadow: 0 0 0 2px rgba(232,185,95,.13), 0 0 13px rgba(232,185,95,.2) !important;
 }
@@ -10589,6 +10594,7 @@ and (max-width: 900px) {
 
 #playerCheckoutPopup .popup-buttons,
 #editTablePopup .popup-buttons,
+#bookedTimePopup .popup-buttons,
 #canteenPopup .popup-buttons {
     display: flex !important;
     justify-content: center !important;
@@ -10601,6 +10607,7 @@ and (max-width: 900px) {
 
 #playerCheckoutPopup .popup-buttons button,
 #editTablePopup .popup-buttons button,
+#bookedTimePopup .popup-buttons button,
 #canteenPopup .popup-buttons button {
     min-height: 42px !important;
     min-width: 112px !important;
@@ -10620,6 +10627,7 @@ and (max-width: 900px) {
 
 #playerCheckoutPopup .popup-buttons button:hover,
 #editTablePopup .popup-buttons button:not(.red):hover,
+#bookedTimePopup .popup-buttons button:not(.red):hover,
 #canteenPopup .popup-buttons button:not(.red):hover {
     transform: translateY(-2px) !important;
     box-shadow: 0 0 17px rgba(232,185,95,.28) !important;
@@ -10627,6 +10635,7 @@ and (max-width: 900px) {
 }
 
 #editTablePopup .popup-buttons button.red,
+#bookedTimePopup .popup-buttons button.red,
 #canteenPopup .popup-buttons button.red {
     border-color: rgba(255,92,92,.72) !important;
     color: #ffaaaa !important;
@@ -11992,118 +12001,4 @@ and (max-width: 900px) {
     html body #tableHistoryPopup .popup-buttons {
         flex: 0 0 auto !important;
     }
-}
-
-
-
-/* BOOKED TIME POPUP — same visual design and compact sizing as Edit Table */
-#bookedTimePopup .popup-box {
-    position: relative !important;
-    box-sizing: border-box !important;
-    width: 420px !important;
-    max-width: min(94vw, 420px) !important;
-    align-items: stretch !important;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(232,185,95,.12), transparent 58%),
-        linear-gradient(145deg, rgba(20,22,25,.98), rgba(5,8,11,.99) 62%, rgba(25,20,13,.98)) !important;
-    border: 1px solid rgba(232,185,95,.72) !important;
-    border-radius: 20px !important;
-    box-shadow:
-        0 18px 55px rgba(0,0,0,.62),
-        0 0 22px rgba(232,185,95,.17),
-        inset 0 1px 0 rgba(255,255,255,.09),
-        inset 0 0 22px rgba(232,185,95,.045) !important;
-    color: #f4ead5 !important;
-    padding: 27px !important;
-    gap: 15px !important;
-}
-
-#bookedTimePopup .popup-box h2 {
-    width: fit-content !important;
-    max-width: 100% !important;
-    margin: 0 auto 8px !important;
-    padding: 0 8px 10px !important;
-    color: #ffe5ad !important;
-    font-family: "Century Schoolbook", Georgia, serif !important;
-    font-size: 23px !important;
-    font-weight: 900 !important;
-    letter-spacing: 1.5px !important;
-    text-transform: uppercase !important;
-    text-align: center !important;
-    border-bottom: 2px solid rgba(232,185,95,.78) !important;
-    text-shadow: 0 0 12px rgba(232,185,95,.32) !important;
-}
-
-#bookedTimePopup .popup-box label {
-    width: 100% !important;
-    margin: 0 0 -9px !important;
-    color: #e8c987 !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    letter-spacing: .6px !important;
-    text-align: left !important;
-}
-
-#bookedTimePopup .popup-box input {
-    width: 100% !important;
-    min-height: 43px !important;
-    box-sizing: border-box !important;
-    margin: 0 0 5px !important;
-    padding: 10px 13px !important;
-    color: #fff1d2 !important;
-    background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(0,0,0,.35)) !important;
-    border: 1px solid rgba(232,185,95,.52) !important;
-    border-radius: 10px !important;
-    box-shadow: inset 0 1px 5px rgba(0,0,0,.35) !important;
-    outline: none !important;
-}
-
-#bookedTimePopup .popup-box input:focus {
-    border-color: #f2cb7c !important;
-    box-shadow: 0 0 0 2px rgba(232,185,95,.13), 0 0 13px rgba(232,185,95,.2) !important;
-}
-
-#bookedTimePopup .booked-time-info {
-    margin: 0 !important;
-    padding: 10px 12px !important;
-    border: 1px solid rgba(232,185,95,.32) !important;
-    border-radius: 10px !important;
-    background: rgba(232,185,95,.07) !important;
-    color: #ffe5ad !important;
-    text-align: center !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-}
-
-#bookedTimePopup .popup-buttons {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 10px !important;
-    width: 100% !important;
-    margin: 7px 0 0 !important;
-}
-
-#bookedTimePopup .popup-buttons button {
-    min-height: 42px !important;
-    min-width: 112px !important;
-    margin: 0 !important;
-    padding: 10px 18px !important;
-    border: 1px solid rgba(232,185,95,.7) !important;
-    border-radius: 10px !important;
-    background: linear-gradient(145deg, rgba(232,185,95,.17), rgba(13,16,19,.96)) !important;
-    color: #ffe7b5 !important;
-    font-family: "Century Schoolbook", Georgia, serif !important;
-    font-size: 13px !important;
-    font-weight: 900 !important;
-    letter-spacing: .5px !important;
-    box-shadow: 0 0 11px rgba(232,185,95,.12), inset 0 1px 0 rgba(255,255,255,.07) !important;
-}
-
-#bookedTimePopup #cancelBookedTimeBtn {
-    border-color: rgba(255,92,92,.72) !important;
-    color: #ffaaaa !important;
-    background: linear-gradient(145deg, rgba(255,68,68,.14), rgba(15,10,12,.96)) !important;
-    box-shadow: 0 0 10px rgba(255,68,68,.12) !important;
 }
