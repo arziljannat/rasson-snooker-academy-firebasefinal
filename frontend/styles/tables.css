@@ -12002,3 +12002,70 @@ and (max-width: 900px) {
         flex: 0 0 auto !important;
     }
 }
+
+
+/* BOOKED TIME POPUP — COMPACT TEXT-WIDTH FIELD + MATCHING ICONS
+   Visual-only override; booked timer and accounting logic untouched. */
+#bookedTimePopup .popup-box {
+    width: 410px !important;
+    max-width: min(94vw, 410px) !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+#bookedTimePopup .popup-box label,
+#bookedTimePopup .popup-box input {
+    display: block !important;
+    width: 270px !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+
+#bookedTimePopup .popup-box h2::before {
+    content: "⏱️";
+    display: inline-block;
+    margin-right: 9px;
+    font-family: "Segoe UI Emoji", sans-serif;
+    font-size: .9em;
+    vertical-align: 1px;
+}
+
+#bookedTimePopup .popup-box label::before {
+    content: "🕒";
+    display: inline-block;
+    margin-right: 7px;
+    font-family: "Segoe UI Emoji", sans-serif;
+}
+
+#bookedTimePopup #saveBookedTimeBtn::before {
+    content: "✓";
+    display: inline-block;
+    margin-right: 8px;
+    color: #9dffc2;
+    font: 900 16px Arial, sans-serif;
+}
+
+#bookedTimePopup #cancelBookedTimeBtn::before {
+    content: "✕";
+    display: inline-block;
+    margin-right: 8px;
+    color: #ffaaaa;
+    font: 900 13px Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+    #bookedTimePopup .popup-box {
+        width: calc(100vw - 30px) !important;
+        max-width: none !important;
+        padding: 21px 17px !important;
+    }
+
+    #bookedTimePopup .popup-box label,
+    #bookedTimePopup .popup-box input {
+        width: 100% !important;
+        max-width: 270px !important;
+    }
+}
