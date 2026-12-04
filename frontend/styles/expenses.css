@@ -660,3 +660,99 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
         min-width: 190px !important;
     }
 }
+
+
+/* ADMIN SUMMARY CARDS — SMALLER, CENTERED CONTENT */
+.expense-admin-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    justify-items: center !important;
+}
+.expense-admin-summary > .expense-summary-card {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 8px 10px !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 4px !important;
+}
+.expense-admin-summary .expense-summary-heading {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin: 0 0 3px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+}
+.expense-admin-summary .expense-summary-card strong {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: clamp(17px, 1.25vw, 21px) !important;
+    line-height: 1.15 !important;
+}
+.expense-admin-summary .expense-summary-card small {
+    width: 100% !important;
+    text-align: center !important;
+    margin-top: 2px !important;
+    font-size: 9px !important;
+}
+.expense-admin-summary .expense-date-summary input {
+    width: min(100%, 190px) !important;
+    min-height: 30px !important;
+    padding: 4px 7px !important;
+    margin: 1px auto 4px !important;
+}
+.expense-admin-summary .expense-type-breakdown,
+.expense-admin-summary .expense-title-breakdown {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+}
+.expense-type-row,
+.expense-title-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    padding: 6px 9px !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    background: rgba(255,255,255,.045) !important;
+    border: 1px solid rgba(232,185,95,.13) !important;
+    border-radius: 7px !important;
+}
+.expense-type-row span,
+.expense-title-row span {
+    text-align: center !important;
+}
+.expense-type-row b,
+.expense-title-row b {
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    text-align: center !important;
+}
+.expense-breakdown-card {
+    grid-column: 1 / -1 !important;
+}
+.expense-title-breakdown-card {
+    grid-column: 1 / -1 !important;
+}
+@media (max-width: 800px) {
+    .expense-admin-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 520px) {
+    .expense-admin-summary {
+        grid-template-columns: 1fr !important;
+    }
+    .expense-admin-summary > .expense-summary-card {
+        width: min(100%, 360px) !important;
+    }
+}
