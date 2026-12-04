@@ -53,27 +53,30 @@
         <div class="popup-content">
             <h2>👤 Add User</h2>
 
-            <label>Username</label>
-            <input id="newUsername" class="popup-input" />
+            <label>👤 Username</label>
+            <input id="newUsername" class="popup-input" placeholder="Enter username" />
 
-            <label>Password</label>
-            <input id="newPassword" type="password" class="popup-input" />
+            <label>🔒 Password</label>
+            <div class="password-field">
+                <input id="newPassword" type="password" class="popup-input" placeholder="Enter password" />
+                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('newPassword', this)" aria-label="Show password">👁️</button>
+            </div>
 
-<label>Role</label>
+<label>🛡️ Role</label>
 <select id="newRole" class="popup-input">
-    <option value="admin">Admin</option>
-    <option value="staff">Staff</option>
+    <option value="admin">👑 Admin</option>
+    <option value="staff">👤 Staff</option>
 </select>
 
-            <label>Status</label>
+            <label>📌 Status</label>
             <select id="newStatus" class="popup-input">
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
+                <option value="active">🟢 Active</option>
+                <option value="inactive">🔴 Inactive</option>
             </select>
 
             <div class="popup-actions">
-                <button class="green-btn" onclick="saveNewUser()">Save</button>
-                <button class="red-btn" onclick="closeAddUser()">Cancel</button>
+                <button class="green-btn" onclick="saveNewUser()">💾 Save User</button>
+                <button class="red-btn" onclick="closeAddUser()">✖ Cancel</button>
             </div>
         </div>
     </div>
@@ -84,27 +87,30 @@
         <div class="popup-content">
             <h2>✏️ Edit User</h2>
 
-            <label>Username</label>
-            <input id="editUsername" class="popup-input" />
+            <label>👤 Username</label>
+            <input id="editUsername" class="popup-input" placeholder="Enter username" />
 
-            <label>Password (optional)</label>
-            <input id="editPassword" type="password" class="popup-input" />
+            <label>🔒 Password</label>
+            <div class="password-field">
+                <input id="editPassword" type="password" class="popup-input" placeholder="Current password" />
+                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('editPassword', this)" aria-label="Show password">👁️</button>
+            </div>
 
-           <label>Role</label>
+           <label>🛡️ Role</label>
 <select id="editRole" class="popup-input">
-    <option value="admin">Admin</option>
-    <option value="staff">Staff</option>
+    <option value="admin">👑 Admin</option>
+    <option value="staff">👤 Staff</option>
 </select>
 
-            <label>Status</label>
+            <label>📌 Status</label>
             <select id="editStatus" class="popup-input">
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
             </select>
 
             <div class="popup-actions">
-                <button class="green-btn" onclick="updateUser()">Update</button>
-                <button class="red-btn" onclick="closeEditUser()">Cancel</button>
+                <button class="green-btn" onclick="updateUser()">💾 Update User</button>
+                <button class="red-btn" onclick="closeEditUser()">✖ Cancel</button>
             </div>
         </div>
     </div>
@@ -117,8 +123,8 @@
             <p>Are you sure you want to delete this user?</p>
 
             <div class="popup-actions">
-                <button class="green-btn" onclick="confirmDeleteUser()">Yes</button>
-                <button class="red-btn" onclick="closeDeleteUser()">Cancel</button>
+                <button class="green-btn" onclick="confirmDeleteUser()">🗑️ Yes, Delete</button>
+                <button class="red-btn" onclick="closeDeleteUser()">✖ Cancel</button>
             </div>
         </div>
     </div>
