@@ -10,6 +10,7 @@
 
     <!-- SAME DESIGN AS EXPENSES -->
     <link rel="stylesheet" href="../styles/expenses.css">
+    <link rel="stylesheet" href="../styles/easypaisa.css">
 
     <!-- NAVBAR -->
     <script type="module" src="../scripts/load-navbar.js"></script>
@@ -27,55 +28,32 @@
 
     <h1 class="page-title">💸 EasyPaisa</h1>
 
-    <!-- ACTION BAR -->
-    <div class="top-actions">
+    <!-- ADD BUTTON -->
+    <div class="easy-add-row">
         <button class="btn-green" onclick="openEasyPopup()">➕ Add EasyPaisa</button>
     </div>
 
+    <!-- CURRENT MONTH TOTAL -->
+    <div class="total-box easy-total-center">
+        <span>💰 Current Month EasyPaisa</span>
+        <b id="todayEasyTotal">0 PKR</b>
+    </div>
 
-    <!-- TOTAL -->
-<div class="total-box easy-total-center">
-    <span>Current Month EasyPaisa:</span>
-    <b id="todayEasyTotal">0 PKR</b>
-</div>
+    <!-- FILTERS -->
+    <div class="easy-filters">
+        <div class="filter-row">
+            <label for="easyDayFilter">📅 Day Filter:</label>
+            <select id="easyDayFilter" onchange="filterEasyByDay()">
+                <option value="all">All Days</option>
+                <option value="current">Current Day</option>
+            </select>
+        </div>
 
-
-    <div class="filter-row">
-
-    <label>
-        Day Filter:
-    </label>
-
-    <select
-        id="easyDayFilter"
-        onchange="filterEasyByDay()"
-    >
-
-        <option value="all">
-            All Days
-        </option>
-
-        <option value="current">
-            Current Day
-        </option>
-
-    </select>
-
-</div>
-
-    
-    <div class="filter-row admin-only">
-
-    <label class="filter-label">Month:</label>
-
-    <input
-        type="month"
-        id="monthFilter"
-        class="filter-select"
-        onchange="filterEasyByMonth()"
-    >
-
-</div>
+        <div class="filter-row admin-only">
+            <label class="filter-label" for="monthFilter">🗓️ Month:</label>
+            <input type="month" id="monthFilter" class="filter-select" onchange="filterEasyByMonth()">
+        </div>
+    </div>
     
 
     <!-- TABLE -->
@@ -83,10 +61,10 @@
         <table class="exp-table">
             <thead>
 <tr>
-    <th>Date & Time</th>
-    <th>Amount</th>
-    <th>Note</th>
-    <th>Actions</th>
+    <th>🕒 Date & Time</th>
+    <th>💰 Amount</th>
+    <th>📝 Note</th>
+    <th>⚙️ Actions</th>
 </tr>
 </thead>
             <tbody id="easyTable"></tbody>
