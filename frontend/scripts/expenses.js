@@ -1353,6 +1353,12 @@ window.saveExpense = async () => {
         ).value;
 
 
+    const category =
+        document.getElementById(
+            "newCategory"
+        ).value;
+
+
     const title =
         document.getElementById(
             "newTitle"
@@ -1432,6 +1438,8 @@ window.saveExpense = async () => {
 
             type,
 
+            category,
+
             title,
 
             amount,
@@ -1499,7 +1507,8 @@ window.editExpense = (
     amount,
     type,
     shift,
-    created_at
+    created_at,
+    category
 
 ) => {
 
@@ -1523,6 +1532,12 @@ window.editExpense = (
         "editType"
     ).value =
         type || "";
+
+
+    document.getElementById(
+        "editCategory"
+    ).value =
+        category || "other_exp";
 
 
     document.getElementById(
@@ -1607,6 +1622,12 @@ window.updateExpense = async () => {
         ).value;
 
 
+    const category =
+        document.getElementById(
+            "editCategory"
+        ).value;
+
+
     const shift =
         document.getElementById(
             "editShift"
@@ -1653,6 +1674,8 @@ window.updateExpense = async () => {
             amount,
 
             type,
+
+            category,
 
             shift,
 
@@ -2844,6 +2867,16 @@ function renderTable() {
                     );
 
 
+                const safeCategory =
+                    String(
+                        e.category || "other_exp"
+                    )
+                    .replace(
+                        /'/g,
+                        "\\'"
+                    );
+
+
                 const safeCreatedAt =
                     String(
                         e.created_at || ""
@@ -2866,7 +2899,8 @@ function renderTable() {
                             )},
                             '${safeType}',
                             '${e.shift || "shift1"}',
-                            '${safeCreatedAt}'
+                            '${safeCreatedAt}',
+                            '${safeCategory}'
                         )"
                     >
                         ✏️ Edit
@@ -2907,6 +2941,17 @@ function renderTable() {
 
                     <td>
                         ${e.type || "-"}
+                    </td>
+
+
+                    <td>
+                        ${
+                            e.category === "labour"
+                                ? "Labour"
+                                : e.category === "other_exp"
+                                    ? "Other Exp"
+                                    : "-"
+                        }
                     </td>
 
 
