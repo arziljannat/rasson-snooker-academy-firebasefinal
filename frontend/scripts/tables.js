@@ -1474,8 +1474,9 @@ async function setBookedTime(id) {
             if (start > latestStart) { latestStart = start; latest = d; }
         });
         if (!latest) { alert("Running session Firebase mein nahi mili. Dobara try karein."); return; }
-        const durationSeconds = minutes * 60;
-        const bookedEnd = Date.now() + durationSeconds * 1000;
+        const bookedEnd = Date.now() + minutes * 60 * 1000;
+        // Include the time already played since check-in in the final capped bill.
+        const durationSeconds = Math.max(0, Math.floor((bookedEnd - t.checkinTime) / 1000));
         await updateDoc(doc(window.db, "sessions", latest.id), {
             booked_duration_seconds: durationSeconds,
             booked_end_time: new Date(bookedEnd).toISOString(),
