@@ -2423,13 +2423,16 @@ function updateEasyDashboard() {
     if (trendEl) {
         const entries = Object.entries(daily).sort((a,b) => a[0].localeCompare(b[0]));
         const max = Math.max(1, ...entries.map(x => x[1]));
-        trendEl.innerHTML = entries.length ? '<div class="easy-chart-bars">' + entries.map(([date, amount]) =>
-            '<div class="easy-chart-column" title="' + date + ': ' + formatEasyDashboardMoney(amount) + '">' +
-                '<strong>' + formatEasyDashboardMoney(amount) + '</strong>' +
-                '<div class="easy-chart-bar-track"><i style="height:' + Math.max(3, amount / max * 100) + '%"></i></div>' +
-                '<span>' + date.slice(5) + '</span>' +
-            '</div>'
-        ).join("") + '</div>' : "No records in selected date range";
+        const branchWatermark = escapeHtml(("RASSON " + branch.replace(/^rasson/i, "")).trim().toUpperCase());
+        trendEl.innerHTML = entries.length ? '<div class="easy-chart-shell">' +
+            '<div class="easy-chart-watermark">' + branchWatermark + '</div>' +
+            '<div class="easy-chart-bars">' + entries.map(([date, amount]) =>
+                '<div class="easy-chart-column" title="' + date + ': ' + formatEasyDashboardMoney(amount) + '">' +
+                    '<strong>' + formatEasyDashboardMoney(amount) + '</strong>' +
+                    '<div class="easy-chart-bar-track"><i style="height:' + Math.max(3, amount / max * 100) + '%"></i></div>' +
+                    '<span>' + date.slice(5) + '</span>' +
+                '</div>'
+            ).join("") + '</div></div>' : "No records in selected date range";
     }
 }
 
