@@ -90,18 +90,16 @@
 </div>
 
 
-<!-- BOOKED TIME POPUP -->
+<!-- BOOKED TIME POPUP — SAME STRUCTURE AS EDIT TABLE -->
 <div id="bookedTimePopup" class="popup hidden">
     <div class="popup-box">
         <h2>Set Booked Time</h2>
 
-        <label for="bookedMinutesInput">Customer Total Playing Time (Minutes):</label>
-        <input id="bookedMinutesInput" type="number" min="15" max="360" step="1" placeholder="Enter total minutes">
-
-        <p id="bookedTimeElapsedInfo" class="booked-time-info">Elapsed Play Time: 00:00</p>
+        <label for="bookedMinutesInput">Total Playing Time (Minutes):</label>
+        <input id="bookedMinutesInput" type="number" min="15" max="360" step="1" placeholder="Enter minutes">
 
         <div class="popup-buttons">
-            <button id="saveBookedTimeBtn" class="neon-btn">Save Time</button>
+            <button id="saveBookedTimeBtn" class="neon-btn">Save</button>
             <button id="cancelBookedTimeBtn" class="neon-btn red">Cancel</button>
         </div>
     </div>
