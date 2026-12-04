@@ -2619,21 +2619,27 @@ function updateExpenseSummaryDashboard() {
             : "No expenses yet";
     }
 
-    // Aggregate every expense title and show its total for this selected branch.
-    const titleBreakdownEl = document.getElementById("expenseTitleBreakdown");
-    if (titleBreakdownEl) {
-        const titleTotals = {};
+    // Show expense titles and totals separately for Labour and Other Exp.
+    const renderCategoryTitles = (category, elementId) => {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+        const totals = {};
         dashboardRecords.forEach(e => {
+            const savedCategory = String(e.category || "other_exp").toLowerCase();
+            const normalizedCategory = savedCategory === "labour" ? "labour" : "other_exp";
+            if (normalizedCategory !== category) return;
             const title = String(e.title || "Untitled").trim() || "Untitled";
-            titleTotals[title] = (titleTotals[title] || 0) + Number(e.amount || 0);
+            totals[title] = (totals[title] || 0) + Number(e.amount || 0);
         });
-        const titleEntries = Object.entries(titleTotals).sort((a, b) => b[1] - a[1]);
-        titleBreakdownEl.innerHTML = titleEntries.length
-            ? titleEntries.map(([title, amount]) => '<div class="expense-title-row"><span>' +
+        const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+        element.innerHTML = entries.length
+            ? entries.map(([title, amount]) => '<div class="expense-title-row"><span>' +
                 title.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) +
                 '</span><b>' + formatExpenseMoney(amount) + '</b></div>').join("")
             : "No expenses yet";
-    }
+    };
+    renderCategoryTitles("labour", "expenseLabourTitles");
+    renderCategoryTitles("other_exp", "expenseOtherTitles");
 }
 
 function renderTable() {
