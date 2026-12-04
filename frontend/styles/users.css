@@ -391,3 +391,28 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
     gap: 5px !important;
     margin: 3px 4px !important;
 }
+
+
+/* ADD NEW USER: centered directly below Users heading */
+.add-user-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 16px auto 24px !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+.add-user-wrapper .green-btn {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+}
+.users-title {
+    margin-bottom: 0 !important;
+}
+.users-table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
