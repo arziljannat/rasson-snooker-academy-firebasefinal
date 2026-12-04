@@ -2097,8 +2097,12 @@ function updateDisplay(id) {
     checkinEl.innerText = t.checkinTime ? formatTime(t.checkinTime) : "--:--:--";
     checkoutEl.innerText = t.checkoutTime ? formatTime(t.checkoutTime) : "--:--:--";
 
-    playtimeEl.innerText =
-        formatSeconds(t.afterCheckout ? t.finalSeconds : t.playSeconds);
+    let displayPlaySeconds = t.afterCheckout ? t.finalSeconds : t.playSeconds;
+    if (t.isRunning && Number(t.bookedEndTime) > 0) {
+        const elapsedNow = Math.max(0, Math.floor((Date.now() - t.checkinTime) / 1000));
+        displayPlaySeconds = Math.min(elapsedNow, Number(t.bookedDurationSeconds) || elapsedNow);
+    }
+    playtimeEl.innerText = formatSeconds(displayPlaySeconds);
 
 let finalGame = t.afterCheckout
 ? (
