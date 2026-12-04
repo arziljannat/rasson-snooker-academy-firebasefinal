@@ -83,24 +83,66 @@ function getDates() {
     };
 }
 
-const buttons = document.querySelectorAll(".report-btn");
 
+const branchLabel = document.getElementById("reportBranchName");
+if (branchLabel) branchLabel.textContent = (sessionStorage.getItem("branch") || "Selected Branch").toUpperCase();
+
+function setReportRange(range) {
+    const now = new Date();
+    const toKey = d => {
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+        return parts;
+    };
+    let from = new Date(now), to = new Date(now);
+    if (range === "yesterday") {
+        from.setDate(from.getDate() - 1);
+        to = new Date(from);
+    } else if (range === "month") {
+        const todayKey = toKey(now).split("-");
+        from = new Date(Number(todayKey[0]), Number(todayKey[1]) - 1, 1);
+    } else if (range === "lastMonth") {
+        const todayKey = toKey(now).split("-");
+        from = new Date(Number(todayKey[0]), Number(todayKey[1]) - 2, 1);
+        to = new Date(Number(todayKey[0]), Number(todayKey[1]) - 1, 0);
+    }
+    document.getElementById("fromDate").value = toKey(from);
+    document.getElementById("toDate").value = toKey(to);
+    document.querySelectorAll(".quick-filter").forEach(btn => btn.classList.toggle("active", btn.dataset.range === range));
+}
+
+document.querySelectorAll(".quick-filter").forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.range === "custom") {
+        document.querySelectorAll(".quick-filter").forEach(item => item.classList.toggle("active", item === btn));
+        document.getElementById("fromDate").focus();
+        return;
+    }
+    setReportRange(btn.dataset.range);
+}));
+document.getElementById("fromDate").addEventListener("change", () => document.querySelectorAll(".quick-filter").forEach(btn => btn.classList.toggle("active", btn.dataset.range === "custom")));
+document.getElementById("toDate").addEventListener("change", () => document.querySelectorAll(".quick-filter").forEach(btn => btn.classList.toggle("active", btn.dataset.range === "custom")));
+setReportRange("today");
+
+const buttons = document.querySelectorAll(".report-btn");
 let currentReport = "game";
 
-buttons.forEach(btn => btn.classList.remove("active"));
-buttons[0].classList.add("active");
-
-buttons[0].onclick = () => {
-    currentReport = "game";
-    buttons.forEach(btn => btn.classList.remove("active"));
-    buttons[0].classList.add("active");
+const reportMeta = {
+    game: { title: "🎱 Game Report", hint: "Shift-wise collection, balance, discount and closing cash" },
+    expenses: { title: "💸 Expenses Report", hint: "Labour, Other Expenses and transaction details" },
+    easypaisa: { title: "💳 EasyPaisa Report", hint: "EasyPaisa received entries with date, amount and note" },
+    inventory: { title: "📦 Inventory Report", hint: "Stock additions, sales, deletions and current stock" },
+    canteen: { title: "☕ Canteen Report", hint: "Canteen sales and item-wise details" }
 };
 
-buttons[1].onclick = () => {
-    currentReport = "canteen";
-    buttons.forEach(btn => btn.classList.remove("active"));
-    buttons[1].classList.add("active");
-};
+function setCurrentReport(type) {
+    if (!reportMeta[type]) return;
+    currentReport = type;
+    buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.report === type));
+    document.getElementById("activeReportTitle").textContent = reportMeta[type].title;
+    document.getElementById("activeReportHint").textContent = reportMeta[type].hint;
+    document.getElementById("reportOutput").innerHTML = '<div class="report-empty-state"><span>📊</span><strong>' + reportMeta[type].title + ' selected</strong><small>Date range select karke Generate Report dabayein</small></div>';
+}
+
+buttons.forEach(btn => btn.addEventListener("click", () => setCurrentReport(btn.dataset.report)));
 
 
 let operationalDays = {};
@@ -509,58 +551,26 @@ async function loadOperationalDays() {
     return result;
 }
 
-buttons[2].onclick = () => {
 
-    currentReport = "inventory";
-
-    buttons.forEach(btn =>
-        btn.classList.remove("active")
-    );
-
-    buttons[2].classList.add("active");
-};
 
 document.getElementById("viewReportBtn").onclick = async () => {
-
     try {
-
         if (currentReport === "game") {
-
-            // ======================================
-            // DAYS LOAD KARO
-            // ======================================
-
-            const days =
-                await loadOperationalDays();
-
-
-            // ======================================
-            // REPORT KO WAHI DATA PASS KARO
-            // ======================================
-
+            const days = await loadOperationalDays();
             await loadReport(days);
-
-
-        } else if (currentReport === "canteen") {
-
-            await loadCanteenReport();
-
-
-        } else {
-
+        } else if (currentReport === "expenses") {
+            await loadExpensesReport();
+        } else if (currentReport === "easypaisa") {
+            await loadEasyPaisaReport();
+        } else if (currentReport === "inventory") {
             await loadInventoryReport();
-
+        } else if (currentReport === "canteen") {
+            await loadCanteenReport();
         }
-
     } catch (err) {
-
-        console.error(
-            "❌ REPORT BUTTON ERROR:",
-            err
-        );
-
+        console.error("❌ REPORT BUTTON ERROR:", err);
+        document.getElementById("reportOutput").innerHTML = '<div class="report-error-state">⚠️ Report load nahi ho saki. Console mein error check karein.</div>';
     }
-
 };
 
 
@@ -2795,6 +2805,139 @@ console.log(
 
 }
 
+
+// ======================================================
+// SIMPLE REPORT HELPERS + NEW TRANSACTION REPORTS
+// ======================================================
+function reportBranchKey(value) {
+    return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function reportDateValue(value) {
+    if (!value) return null;
+    if (value.toDate && typeof value.toDate === "function") return value.toDate();
+    if (value.seconds) return new Date(value.seconds * 1000);
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function reportDateKey(date) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(date);
+}
+
+function reportMoney(value) {
+    return "Rs " + Number(value || 0).toLocaleString("en-PK");
+}
+
+function reportEscape(value) {
+    return String(value ?? "-").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+}
+
+function reportDateTime(value) {
+    const date = reportDateValue(value);
+    return date ? date.toLocaleString("en-PK", { timeZone: "Asia/Karachi", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
+}
+
+async function getBranchCollection(collectionName) {
+    const snap = await getDocs(collection(window.db, collectionName));
+    const branchKey = reportBranchKey(sessionStorage.getItem("branch"));
+    const records = [];
+    snap.forEach(docSnap => {
+        const data = docSnap.data();
+        if (reportBranchKey(data.branch) !== branchKey) return;
+        if (data.is_deleted === true) return;
+        records.push({ id: docSnap.id, ...data });
+    });
+    return records;
+}
+
+function reportRecordsInRange(records, dates) {
+    return records.filter(record => {
+        const date = reportDateValue(record.created_at || record.date || record.timestamp);
+        if (!date) return false;
+        const key = reportDateKey(date);
+        return key >= dates.fromKey && key <= dates.toKey;
+    }).sort((a, b) => {
+        const da = reportDateValue(a.created_at || a.date || a.timestamp)?.getTime() || 0;
+        const db = reportDateValue(b.created_at || b.date || b.timestamp)?.getTime() || 0;
+        return db - da;
+    });
+}
+
+function reportTable(headers, rows, emptyText) {
+    return '<div class="report-table-wrap"><table class="report-table"><thead><tr>' +
+        headers.map(h => '<th>' + h + '</th>').join("") +
+        '</tr></thead><tbody>' +
+        (rows.length ? rows.join("") : '<tr><td colspan="' + headers.length + '" class="report-no-data">' + emptyText + '</td></tr>') +
+        '</tbody></table></div>';
+}
+
+function reportSummaryCard(icon, label, value) {
+    return '<div class="report-summary-card"><span>' + icon + '</span><small>' + label + '</small><strong>' + value + '</strong></div>';
+}
+
+function reportPeriodHeader(title, dates) {
+    const branch = sessionStorage.getItem("branch") || "Branch";
+    return '<div class="report-result-heading"><div><h3>' + title + '</h3><p>🏢 ' +
+        reportEscape(branch) + ' &nbsp;·&nbsp; 📅 ' + dates.fromKey + ' → ' + dates.toKey +
+        '</p></div></div>';
+}
+
+async function loadExpensesReport() {
+    const dates = getDates();
+    if (!dates) return;
+    const box = document.getElementById("reportOutput");
+    box.innerHTML = '<div class="report-loading">⏳ Expenses load ho rahe hain...</div>';
+    const records = reportRecordsInRange(await getBranchCollection("expenses"), dates);
+    const total = records.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const labour = records.filter(item => String(item.category || "").toLowerCase() === "labour");
+    const other = records.filter(item => String(item.category || "").toLowerCase() !== "labour");
+    const rows = records.map(item => '<tr><td>' + reportDateTime(item.created_at) + '</td><td>' +
+        reportEscape(item.title) + '</td><td>' + (String(item.category || "").toLowerCase() === "labour" ? "👷 Labour" : "🧾 Other Exp") +
+        '</td><td>' + reportEscape(item.type || "-") + '</td><td>' + reportEscape(item.shift || "-") +
+        '</td><td class="amount-cell">' + reportMoney(item.amount) + '</td></tr>');
+    box.innerHTML = reportPeriodHeader("💸 Expenses Report", dates) +
+        '<div class="report-summary-grid">' +
+        reportSummaryCard("💰", "Total Expenses", reportMoney(total)) +
+        reportSummaryCard("👷", "Labour", reportMoney(labour.reduce((s, x) => s + Number(x.amount || 0), 0))) +
+        reportSummaryCard("🧾", "Other Expenses", reportMoney(other.reduce((s, x) => s + Number(x.amount || 0), 0))) +
+        reportSummaryCard("🧮", "Entries", records.length.toLocaleString("en-PK")) +
+        '</div><h4>📋 Expense Transactions</h4>' +
+        reportTable(["📅 Date & Time", "🏷️ Title", "🗂️ Category", "🔁 Type", "🌙 Shift", "💵 Amount"], rows, "Is date range mein koi expense nahi mila.");
+}
+
+async function loadEasyPaisaReport() {
+    const dates = getDates();
+    if (!dates) return;
+    const box = document.getElementById("reportOutput");
+    box.innerHTML = '<div class="report-loading">⏳ EasyPaisa entries load ho rahi hain...</div>';
+    const records = reportRecordsInRange(await getBranchCollection("easypaisa"), dates);
+    const total = records.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const rows = records.map(item => '<tr><td>' + reportDateTime(item.created_at) + '</td><td>' +
+        reportEscape(item.note || "-") + '</td><td class="amount-cell">' + reportMoney(item.amount) + '</td></tr>');
+    box.innerHTML = reportPeriodHeader("💳 EasyPaisa Report", dates) +
+        '<div class="report-summary-grid">' +
+        reportSummaryCard("💳", "Total EasyPaisa", reportMoney(total)) +
+        reportSummaryCard("🧾", "Transactions", records.length.toLocaleString("en-PK")) +
+        '</div><h4>📋 EasyPaisa Transactions</h4>' +
+        reportTable(["📅 Date & Time", "📝 Note", "💰 Amount"], rows, "Is date range mein koi EasyPaisa entry nahi mili.");
+}
+
+async function loadCanteenReport() {
+    const dates = getDates();
+    if (!dates) return;
+    const box = document.getElementById("reportOutput");
+    box.innerHTML = '<div class="report-empty-state"><span>☕</span><strong>Canteen data source abhi repository mein available nahi</strong><small>Current GitHub code mein canteen sales collection ya canteen module nahi mila. Is liye fake/zero sales report show nahi ki ja rahi.</small></div>';
+}
+
+// ======================================================
+// END NEW TRANSACTION REPORTS
+// ======================================================
+
 /// PRINTING FUNCTION report thermal printer
 
 function printReportThermal() {
@@ -3185,7 +3328,7 @@ tr {
 
     <h1>Rasson Snooker Academy</h1>
 
-    <h2>Branch Income Report</h2>
+    <h2>${reportMeta[currentReport]?.title || "Branch Report"}</h2>
 
     <div>Branch: ${branch}</div>
 
@@ -3262,159 +3405,57 @@ tr {
 // =====================================
   
 async function loadInventoryReport() {
-
-    let dates = getDates();
+    const dates = getDates();
     if (!dates) return;
-
-    let branch =
-        sessionStorage.getItem("branch");
-
-    let box =
-        document.getElementById("reportOutput");
-
-    box.innerHTML = "Loading...";
+    const box = document.getElementById("reportOutput");
+    box.innerHTML = '<div class="report-loading">⏳ Inventory load ho rahi hai...</div>';
 
     try {
+        const logs = reportRecordsInRange(await getBranchCollection("inventory_logs"), dates);
+        const currentItems = await getBranchCollection("inventory");
+        let added = 0, sold = 0, deleted = 0;
+        const addedByItem = {}, soldByItem = {}, stockRows = [];
 
-        const snap = await getDocs(
-
-            query(
-                collection(window.db, "inventory_logs"),
-                where("branch", "==", branch)
-            )
-        );
-
-        let added = 0;
-        let sold = 0;
-        let deleted = 0;
-
-        let addItems = [];
-        let soldItems = [];
-
-        snap.forEach(doc => {
-
-            let d = doc.data();
-
-            let date;
-
-            if (d.created_at?.seconds) {
-
-                date = new Date(
-                    d.created_at.seconds * 1000
-                );
-
-            } else {
-
-                date = new Date(d.created_at);
-            }
-
-            if (
-                date < dates.from ||
-                date > dates.to
-            ) return;
-
-            // =====================
-            // ADD
-            // =====================
-
-            if (d.type === "add") {
-
-                added += Number(d.qty || 0);
-
-                addItems.push(`
-                    <tr>
-                        <td>${d.item_name}</td>
-                        <td>${d.qty}</td>
-                    </tr>
-                `);
-            }
-
-            // =====================
-            // DELETE
-            // =====================
-
-            if (d.type === "delete") {
-
-                deleted += Number(d.qty || 0);
-            }
-
-            // =====================
-            // SALE
-            // =====================
-
-            if (d.type === "sale") {
-
-                sold += Number(d.qty || 0);
-
-                soldItems.push(`
-                    <tr>
-                        <td>${d.item_name}</td>
-                        <td>${d.qty}</td>
-                    </tr>
-                `);
+        logs.forEach(item => {
+            const name = String(item.item_name || item.name || "Unknown Item");
+            const qty = Number(item.qty || 0);
+            if (item.type === "add") {
+                added += qty;
+                addedByItem[name] = (addedByItem[name] || 0) + qty;
+            } else if (item.type === "sale") {
+                sold += qty;
+                soldByItem[name] = (soldByItem[name] || 0) + qty;
+            } else if (item.type === "delete") {
+                deleted += qty;
             }
         });
 
-        let remaining =
-            added - sold - deleted;
+        currentItems.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+        currentItems.forEach(item => stockRows.push('<tr><td>' + reportEscape(item.name) +
+            '</td><td>' + Number(item.stock || 0).toLocaleString("en-PK") +
+            '</td><td>' + reportMoney(item.price) + '</td><td>' + reportMoney(item.selling_price) + '</td></tr>'));
 
-        box.innerHTML = `
+        const addRows = Object.entries(addedByItem).sort((a,b) => b[1]-a[1]).map(([name, qty]) =>
+            '<tr><td>' + reportEscape(name) + '</td><td>' + qty.toLocaleString("en-PK") + '</td></tr>');
+        const soldRows = Object.entries(soldByItem).sort((a,b) => b[1]-a[1]).map(([name, qty]) =>
+            '<tr><td>' + reportEscape(name) + '</td><td>' + qty.toLocaleString("en-PK") + '</td></tr>');
 
-            <h2>Inventory Report</h2>
-
-            <div class="report-card">
-                <b>Total Added:</b>
-                ${added}
-            </div>
-
-            <div class="report-card">
-                <b>Total Sold:</b>
-                  ${sold}
-            </div>
-
-            <div class="report-card">
-                <b>Total Deleted:</b>
-                ${deleted}
-            </div>
-
-            <div class="report-card">
-                <b>Remaining Stock:</b>
-                ${remaining}
-            </div>
-
-            <hr>
-
-            <h3>Added Items</h3>
-
-            <table class="report-table">
-                <tr>
-                    <th>Item</th>
-                    <th>Qty</th>
-                </tr>
-
-                ${addItems.join("")}
-            </table>
-
-            <hr>
-
-            <h3>Sold Items</h3>
-
-            <table class="report-table">
-                <tr>
-                    <th>Item</th>
-                    <th>Qty</th>
-                </tr>
-
-                ${soldItems.join("")}
-            </table>
-        `;
-
+        box.innerHTML = reportPeriodHeader("📦 Inventory Report", dates) +
+            '<div class="report-summary-grid">' +
+            reportSummaryCard("➕", "Items Added", added.toLocaleString("en-PK")) +
+            reportSummaryCard("🛒", "Items Sold", sold.toLocaleString("en-PK")) +
+            reportSummaryCard("🗑️", "Items Deleted", deleted.toLocaleString("en-PK")) +
+            reportSummaryCard("📦", "Current Stock Items", currentItems.length.toLocaleString("en-PK")) +
+            '</div><h4>➕ Added Items (Selected Period)</h4>' +
+            reportTable(["📦 Item", "🔢 Quantity"], addRows, "Is period mein koi stock add nahi hua.") +
+            '<h4>🛒 Sold Items (Selected Period)</h4>' +
+            reportTable(["📦 Item", "🔢 Quantity"], soldRows, "Is period mein koi inventory sale log nahi mila.") +
+            '<h4>📦 Current Stock Snapshot</h4>' +
+            reportTable(["📦 Item", "🔢 Current Stock", "🏷️ Cost Price", "💰 Selling Price"], stockRows, "Current inventory empty hai.") +
+            '<p class="report-footnote">ℹ️ Current Stock aaj ka live snapshot hai, selected date ke historical closing stock ka figure nahi.</p>';
     } catch (err) {
-
-        console.error(err);
-
-        box.innerHTML =
-            "Error loading inventory report";
+        console.error("INVENTORY REPORT ERROR:", err);
+        box.innerHTML = '<div class="report-error-state">⚠️ Inventory report load nahi ho saki.</div>';
     }
 }
 
