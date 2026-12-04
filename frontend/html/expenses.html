@@ -40,8 +40,8 @@
             onchange="filterByType()"
         >
             <option value="all">All</option>
-            <option value="daily">Daily</option>
-            <option value="monthly">Monthly</option>
+            <option value="daily">📅 Daily</option>
+            <option value="monthly">🗓️ Monthly</option>
         </select>
     </div>
 
@@ -202,18 +202,19 @@
 
         <label class="lbl" for="newCategory">📂 Category</label>
         <select id="newCategory" class="popup-input">
-            <option value="labour">Labour</option>
-            <option value="other_exp">Other Exp</option>
+            <option value="labour">👷 Labour</option>
+            <option value="other_exp">🧾 Other Exp</option>
         </select>
 
+        <label class="lbl" for="newShift">🌙 Shift</label>
         <select id="newShift" class="popup-input">
 
     <option value="shift1">
-        Shift 1
+        🌅 Shift 1
     </option>
 
     <option value="shift2">
-        Shift 2
+        🌙 Shift 2
     </option>
 
 </select>
@@ -246,14 +247,14 @@
                 class="btn-green"
                 onclick="saveExpense()"
             >
-                Save
+                💾 Save Expense
             </button>
 
             <button
                 class="btn-red"
                 onclick="closeAddPopup()"
             >
-                Cancel
+                ✖ Cancel
             </button>
 
         </div>
@@ -282,6 +283,7 @@
             <option value="other_exp">Other Exp</option>
         </select>
 
+        <label class="lbl" for="editShift">🌙 Shift</label>
         <select id="editShift" class="popup-input">
 
     <option value="shift1">
@@ -320,7 +322,7 @@
                 class="btn-green"
                 onclick="updateExpense()"
             >
-                Update
+                💾 Update Expense
             </button>
 
             <button
