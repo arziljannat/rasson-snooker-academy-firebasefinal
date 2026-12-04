@@ -7307,12 +7307,23 @@ async function loadDaySummaryFirebase() {
         const checkoutMs = new Date(session.end_time).getTime();
         if (!Number.isFinite(checkoutMs)) return;
 
+        // Resolve both legacy table IDs and current table names to the
+        // visible table name used by Shift Close.
+        const rawTableId = String(session.table_id || "").trim();
+        const matchedTable = (tables || []).find(table =>
+            String(table.name || "").trim() === rawTableId ||
+            String(table.id || "").trim() === rawTableId
+        );
+        const tableName = matchedTable?.name || rawTableId || "Unknown Table";
+
+        // final_amount can represent the customer's remaining payment.
+        // Prefer the actual game amount fields, then fall back for legacy sessions.
         const gameAmount = Number(
-            session.original_game_amount ||
-            session.final_amount ||
+            session.original_game_amount ??
+            session.final_game_amount ??
+            session.final_amount ??
             0
         );
-        const tableName = session.table_id || "Unknown Table";
 
         const carriedIntoShift1 =
             session.carry_forward_from_shift2 === true;
