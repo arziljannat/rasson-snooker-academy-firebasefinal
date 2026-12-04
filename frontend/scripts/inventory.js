@@ -60,8 +60,8 @@ function renderInventory() {
                 <td>${item.price}</td>
                 <td>${item.selling_price}</td>
                 <td>
-                    <button class="btn-green" onclick="openEditPopup('${item.id}')">Edit</button>
-                    <button class="btn-red" onclick="openDeletePopup('${item.id}')">Delete</button>
+                    <button class="btn-green" onclick="openEditPopup('${item.id}')" title="Edit Item">✏️ Edit</button>
+                    <button class="btn-red" onclick="openDeletePopup('${item.id}')" title="Delete Item">🗑️ Delete</button>
                 </td>
             </tr>
         `;
