@@ -464,3 +464,128 @@ body::before {
     .easy-dashboard-filters label { width: min(100%, 280px); justify-content: space-between; }
     .easy-dashboard-filters input { width: 145px; }
 }
+
+
+/* EASYPAISA DASHBOARD — SINGLE HORIZONTAL SUMMARY ROW */
+.expense-summary-dashboard[aria-label="EasyPaisa summary"] {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, max-content)) !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    margin: 12px auto 18px !important;
+}
+#easyAdminDashboard {
+    display: contents;
+}
+#easyAdminDashboard[style*="display: none"] {
+    display: none !important;
+}
+.expense-summary-dashboard[aria-label="EasyPaisa summary"] > .expense-summary-card,
+#easyAdminDashboard > .expense-summary-card {
+    width: fit-content !important;
+    min-width: 165px !important;
+    max-width: 220px !important;
+    min-height: 0 !important;
+    padding: 9px 12px !important;
+    align-self: stretch !important;
+}
+.expense-summary-dashboard[aria-label="EasyPaisa summary"] .expense-summary-heading,
+#easyAdminDashboard .expense-summary-heading {
+    justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+}
+#easyAdminDashboard .expense-date-summary input {
+    width: 145px !important;
+}
+#easyAdminDashboard .easy-dashboard-filters,
+#easyAdminDashboard .easy-breakdown-grid {
+    grid-column: 1 / -1 !important;
+}
+#easyAdminDashboard .easy-dashboard-filters {
+    margin: 3px auto 5px !important;
+}
+#easyAdminDashboard .easy-breakdown-grid {
+    display: block !important;
+    width: min(100%, 900px) !important;
+    margin: 5px auto 0 !important;
+}
+#easyAdminDashboard .easy-trend-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.easy-trend-total {
+    margin: 0 0 10px;
+    text-align: center;
+    color: #ffe5ad;
+    font-size: 13px;
+}
+.easy-trend-total strong {
+    color: #00d68f;
+    white-space: nowrap;
+}
+.easy-chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    min-height: 180px;
+    padding: 12px 8px 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(232,185,95,.28);
+}
+.easy-chart-column {
+    display: flex;
+    flex: 1 0 52px;
+    min-width: 52px;
+    height: 165px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+.easy-chart-column strong {
+    color: #ffe5ad;
+    font-size: 10px;
+    white-space: nowrap;
+}
+.easy-chart-bar-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 24px;
+    height: 105px;
+    overflow: hidden;
+    border-radius: 6px 6px 2px 2px;
+    background: rgba(255,255,255,.07);
+}
+.easy-chart-bar-track i {
+    display: block;
+    width: 100%;
+    min-height: 3px;
+    border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(0deg, #00a879, #b5ff70);
+    box-shadow: 0 0 9px rgba(0,255,160,.3);
+}
+.easy-chart-column span {
+    color: #d8c9a6;
+    font-size: 10px;
+    white-space: nowrap;
+}
+@media(max-width:760px) {
+    .expense-summary-dashboard[aria-label="EasyPaisa summary"] {
+        grid-template-columns: repeat(2, minmax(0, max-content)) !important;
+    }
+}
+@media(max-width:420px) {
+    .expense-summary-dashboard[aria-label="EasyPaisa summary"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: min(100%, 300px) !important;
+    }
+    .expense-summary-dashboard[aria-label="EasyPaisa summary"] > .expense-summary-card,
+    #easyAdminDashboard > .expense-summary-card {
+        width: 100% !important;
+        max-width: none !important;
+    }
+}
