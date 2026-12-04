@@ -2505,6 +2505,13 @@ function setCurrentMonthFilter() {
         )}`;
 
 
+    // Keep the visible date controls synchronized with the active filter.
+    const fromInput = document.getElementById("fromDate");
+    const toInput = document.getElementById("toDate");
+    if (fromInput) fromInput.value = fromDate;
+    if (toInput) toInput.value = toDate;
+
+
     console.log(
         "📅 CURRENT OPERATIONAL MONTH:",
         operationalMonth
@@ -2571,10 +2578,13 @@ function updateExpenseSummaryDashboard() {
     const previousEl = document.getElementById("expensePreviousDateTotal");
     if (previousEl) previousEl.textContent = selectedDate ? formatExpenseMoney(previousTotal) : "Select a date";
 
+    // Dashboard breakdowns follow the same active From/To date filter as the table.
+    const dashboardRecords = expenseData.filter(e => isExpenseInSelectedMonth(e));
+
     const breakdownEl = document.getElementById("expenseTypeBreakdown");
     if (breakdownEl) {
         const totals = {};
-        expenseData.forEach(e => {
+        dashboardRecords.forEach(e => {
             const type = String(e.type || "Other").trim() || "Other";
             totals[type] = (totals[type] || 0) + Number(e.amount || 0);
         });
@@ -2590,7 +2600,7 @@ function updateExpenseSummaryDashboard() {
     const titleBreakdownEl = document.getElementById("expenseTitleBreakdown");
     if (titleBreakdownEl) {
         const titleTotals = {};
-        expenseData.forEach(e => {
+        dashboardRecords.forEach(e => {
             const title = String(e.title || "Untitled").trim() || "Untitled";
             titleTotals[title] = (titleTotals[title] || 0) + Number(e.amount || 0);
         });
