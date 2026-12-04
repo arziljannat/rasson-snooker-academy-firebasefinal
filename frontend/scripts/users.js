@@ -74,8 +74,8 @@ ${u.created_at
     : "—"}
 </td>
             <td class="admin-only">
-                <button class="popup-btn" onclick="openEditUser('${u.id}')">Edit</button>
-<button class="popup-btn delete" onclick="openDeleteUser('${u.id}')">Delete</button>
+                <button class="popup-btn" onclick="openEditUser('${u.id}')">✏️ Edit</button>
+<button class="popup-btn delete" onclick="openDeleteUser('${u.id}')">🗑️ Delete</button>
             </td>
         </tr>
         `;
