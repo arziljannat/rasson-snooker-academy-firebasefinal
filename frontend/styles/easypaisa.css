@@ -397,3 +397,70 @@ body::before {
 .easy-trend-track{height:7px;margin-top:5px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}
 .easy-trend-track i{display:block;height:100%;border-radius:inherit;background:var(--neon);box-shadow:0 0 8px var(--neon)}
 @media(max-width:700px){.easy-dashboard{padding:12px}.easy-summary-card{min-width:145px;padding:10px 12px}.easy-summary-card b{font-size:18px}.easy-dashboard-filters{flex-direction:column}.easy-breakdown-grid{grid-template-columns:1fr}}
+
+
+/* EASYPAISA DASHBOARD — MATCH EXPENSES COMPACT SUMMARY */
+.easy-dashboard,
+.easy-dashboard-heading { display: none !important; }
+.easy-dashboard-filters {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 4px auto 8px;
+}
+.easy-dashboard-filters label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffe5ad;
+    font-size: 12px;
+    font-weight: 700;
+}
+.easy-dashboard-filters input {
+    width: 145px;
+    min-height: 30px;
+    padding: 4px 7px;
+    box-sizing: border-box;
+}
+#easyAdminDashboard .expense-date-summary input {
+    width: min(100%, 190px) !important;
+    min-height: 30px !important;
+    padding: 4px 7px !important;
+    margin: 1px auto 4px !important;
+}
+#easyAdminDashboard .expense-summary-card strong {
+    white-space: nowrap;
+}
+#easyAdminDashboard .easy-breakdown-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+#easyAdminDashboard .easy-breakdown-card {
+    box-sizing: border-box;
+    width: fit-content;
+    min-width: min(220px, 100%);
+    max-width: 100%;
+    justify-self: center;
+    padding: 9px 11px;
+    border: 1px solid rgba(232,185,95,.2);
+    border-radius: 8px;
+    background: rgba(255,255,255,.025);
+}
+#easyAdminDashboard .easy-breakdown-card h3 {
+    margin: 0 0 7px;
+    font-size: 12px;
+}
+@media(max-width:800px) {
+    #easyAdminDashboard .easy-breakdown-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:520px) {
+    .easy-dashboard-filters { flex-direction: column; }
+    .easy-dashboard-filters label { width: min(100%, 280px); justify-content: space-between; }
+    .easy-dashboard-filters input { width: 145px; }
+}
