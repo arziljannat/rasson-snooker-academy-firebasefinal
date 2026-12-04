@@ -756,3 +756,62 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
         width: min(100%, 360px) !important;
     }
 }
+
+
+/* EXPENSE DASHBOARD — CONTENT-SIZED CARDS */
+.expense-admin-summary {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+}
+.expense-admin-summary > .expense-summary-card {
+    width: fit-content !important;
+    min-width: 175px !important;
+    max-width: 100% !important;
+    flex: 0 1 auto !important;
+    padding: 8px 11px !important;
+}
+.expense-admin-summary > .expense-breakdown-card {
+    width: fit-content !important;
+    max-width: 100% !important;
+    flex: 0 1 auto !important;
+    grid-column: auto !important;
+}
+.expense-title-category-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+}
+.expense-title-category {
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 150px !important;
+    padding: 7px 9px !important;
+    border: 1px solid rgba(232,185,95,.2) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.025) !important;
+}
+.expense-title-category h4 {
+    margin: 0 0 6px !important;
+    color: #e8edf5 !important;
+    text-align: center !important;
+    font-size: 12px !important;
+}
+.expense-title-category .expense-title-breakdown {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 5px !important;
+}
+@media (max-width: 520px) {
+    .expense-admin-summary > .expense-summary-card {
+        min-width: min(175px, 100%) !important;
+    }
+    .expense-title-category {
+        width: 100% !important;
+    }
+}
