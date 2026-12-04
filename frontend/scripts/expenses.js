@@ -2780,7 +2780,7 @@ function renderTable() {
                             '${safeCreatedAt}'
                         )"
                     >
-                        Edit
+                        ✏️ Edit
                     </button>
 
 
@@ -2790,7 +2790,7 @@ function renderTable() {
                             '${e.id}'
                         )"
                     >
-                        Delete
+                        🗑️ Delete
                     </button>
 
                 `;
