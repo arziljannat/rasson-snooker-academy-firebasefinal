@@ -2428,6 +2428,7 @@ function renderTable() {
 
                     <button
                         class="btn-green"
+                        title="Edit EasyPaisa"
                         onclick='editEasy(
                             ${JSON.stringify(
                                 e.id
@@ -2440,19 +2441,20 @@ function renderTable() {
                             )}
                         )'
                     >
-                        Edit
+                        ✏️ Edit
                     </button>
 
 
                     <button
                         class="btn-red"
+                        title="Delete EasyPaisa"
                         onclick='deleteEasy(
                             ${JSON.stringify(
                                 e.id
                             )}
                         )'
                     >
-                        Delete
+                        🗑️ Delete
                     </button>
 
                 `;
@@ -2469,21 +2471,21 @@ function renderTable() {
                 <tr>
 
                     <td>
-                        ${formatTime(
+                        🕒 ${formatTime(
                             e.created_at
                         )}
                     </td>
 
 
                     <td>
-                        ${Number(
+                        💵 ${Number(
                             e.amount || 0
-                        )}
+                        ).toLocaleString()} PKR
                     </td>
 
 
                     <td>
-                        ${escapeHtml(
+                        📝 ${escapeHtml(
                             e.note || "-"
                         )}
                     </td>
