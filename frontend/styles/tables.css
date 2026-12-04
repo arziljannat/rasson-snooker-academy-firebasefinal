@@ -11993,3 +11993,59 @@ and (max-width: 900px) {
         flex: 0 0 auto !important;
     }
 }
+
+
+/* DAY HISTORY — MAKE TABLE-WISE GAME BILL FILL ITS FULL RIGHT PANEL
+   Shift Close already displays the bill at full panel width. Day History's
+   generated table was shrinking to its content width; force the wrapper,
+   bill card and table to occupy the available column width.
+   Presentation only — no totals or accounting calculations changed.
+*/
+#dayHistoryPopup .day-history-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+#dayHistoryPopup .day-history-bill-column {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column .day-history-game-breakdown > .table-mobile-wrapper {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column table.day-history-bill-table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin: 8px 0 !important;
+    table-layout: fixed !important;
+    box-sizing: border-box !important;
+}
+#dayHistoryPopup .day-history-bill-column table.day-history-bill-table th,
+#dayHistoryPopup .day-history-bill-column table.day-history-bill-table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+@media (max-width: 850px) {
+    #dayHistoryPopup .day-history-pair {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #dayHistoryPopup .day-history-bill-column,
+    #dayHistoryPopup .day-history-bill-column .day-history-game-breakdown {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
