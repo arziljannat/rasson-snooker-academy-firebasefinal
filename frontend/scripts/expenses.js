@@ -2525,7 +2525,70 @@ function setCurrentMonthFilter() {
 // RENDER TABLE
 // ======================================================
 
+
+function formatExpenseMoney(value) {
+    return Number(value || 0).toLocaleString("en-PK") + " PKR";
+}
+function getExpenseDateKey(expense) {
+    return getPakistanDateKey(getRecordDate(expense.created_at));
+}
+function updateExpenseSummaryDashboard() {
+    const isAdmin = role === "admin" || role === "super_admin";
+    const adminPanel = document.getElementById("expenseAdminSummary");
+    if (adminPanel) adminPanel.style.display = isAdmin ? "" : "none";
+
+    const today = getCurrentOperationalDay();
+    const todayId = String(window.currentDayId || "").trim();
+    const todayRecords = expenseData.filter(e => {
+        const recordDayId = getRecordDayId(e);
+        if (todayId && recordDayId) return recordDayId === todayId;
+        const expenseDay = getExpenseOperationalDay(e);
+        return !!(today && expenseDay && expenseDay.startDate.getTime() === today.startDate.getTime());
+    });
+    const todayTotal = todayRecords.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const todayEl = document.getElementById("expenseTodayTotal");
+    if (todayEl) todayEl.textContent = formatExpenseMoney(todayTotal);
+
+    if (!isAdmin) return;
+
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterdayKey = getPakistanDateKey(yesterdayDate);
+    const yesterdayTotal = expenseData.filter(e => getExpenseDateKey(e) === yesterdayKey)
+        .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const yesterdayEl = document.getElementById("expenseYesterdayTotal");
+    if (yesterdayEl) yesterdayEl.textContent = formatExpenseMoney(yesterdayTotal);
+
+    const operationalMonth = today?.operationalMonth || getMonthKey(new Date());
+    const monthTotal = expenseData.filter(e => getExpenseOperationalMonth(e) === operationalMonth)
+        .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const monthEl = document.getElementById("expenseMonthTotal");
+    if (monthEl) monthEl.textContent = formatExpenseMoney(monthTotal);
+
+    const selectedDate = document.getElementById("expensePreviousDate")?.value || "";
+    const previousTotal = selectedDate ? expenseData.filter(e => getExpenseDateKey(e) === selectedDate)
+        .reduce((sum, e) => sum + Number(e.amount || 0), 0) : null;
+    const previousEl = document.getElementById("expensePreviousDateTotal");
+    if (previousEl) previousEl.textContent = selectedDate ? formatExpenseMoney(previousTotal) : "Select a date";
+
+    const breakdownEl = document.getElementById("expenseTypeBreakdown");
+    if (breakdownEl) {
+        const totals = {};
+        expenseData.forEach(e => {
+            const type = String(e.type || "Other").trim() || "Other";
+            totals[type] = (totals[type] || 0) + Number(e.amount || 0);
+        });
+        const entries = Object.entries(totals).sort((a,b) => b[1] - a[1]);
+        breakdownEl.innerHTML = entries.length
+            ? entries.map(([type, amount]) => '<div class="expense-type-row"><span>' +
+                type.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) +
+                '</span><b>' + formatExpenseMoney(amount) + '</b></div>').join("")
+            : "No expenses yet";
+    }
+}
+
 function renderTable() {
+    updateExpenseSummaryDashboard();
 
     const body =
         document.getElementById(
@@ -3123,5 +3186,7 @@ async function initExpenses() {
 
 }
 
+
+document.getElementById("expensePreviousDate")?.addEventListener("change", updateExpenseSummaryDashboard);
 
 initExpenses();
