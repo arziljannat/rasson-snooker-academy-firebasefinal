@@ -189,15 +189,25 @@ function getPakistanDateKey(
     }
 
 
-    return date.toLocaleDateString(
-        "en-CA",
+    // Build an ISO date key explicitly. Some browsers/locales return
+    // MM/DD/YYYY even for "en-CA", which breaks date comparisons.
+    const parts = new Intl.DateTimeFormat(
+        "en-US",
         {
-
-            timeZone:
-                "Asia/Karachi"
-
+            timeZone: "Asia/Karachi",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
         }
-    );
+    ).formatToParts(date);
+
+    const year = parts.find(p => p.type === "year")?.value;
+    const month = parts.find(p => p.type === "month")?.value;
+    const day = parts.find(p => p.type === "day")?.value;
+
+    return year && month && day
+        ? `${year}-${month}-${day}`
+        : null;
 
 }
 
@@ -788,64 +798,26 @@ function getCurrentOperationalDay() {
         .trim();
 
 
-    // ==============================================
-    // PRIMARY
-    // ==============================================
-
-    if (
-        currentId &&
-        operationalDays[
-            currentId
-        ]
-    ) {
-
-        return operationalDays[
-            currentId
-        ];
-
-    }
-
-
-    // ==============================================
-    // FALLBACK
-    // LATEST OPEN DAY
-    // ==============================================
-
+    // FIRST PRIORITY: latest open operational day from the branch's
+    // actual "days" records. A stale system/current_day document must not
+    // keep EasyPaisa stuck on an old month (for example November).
     const openDays =
-        Object.values(
-            operationalDays
-        )
-        .filter(
-            day => {
-
-                return (
-                    day.raw?.is_closed !== true
-                );
-
-            }
-        )
-        .sort(
-            (a, b) =>
-                b.startDate.getTime()
-                -
-                a.startDate.getTime()
+        Object.values(operationalDays)
+        .filter(day => day.raw?.is_closed !== true)
+        .sort((a, b) =>
+            b.startDate.getTime() - a.startDate.getTime()
         );
 
-
-    if (
-        openDays.length
-    ) {
-
-        const latest =
-            openDays[0];
-
-
-        window.currentDayId =
-            latest.dayId;
-
-
+    if (openDays.length) {
+        const latest = openDays[0];
+        window.currentDayId = latest.dayId;
         return latest;
+    }
 
+    // Fallback to the system current-day record only when no open day
+    // exists in the operational "days" collection.
+    if (currentId && operationalDays[currentId]) {
+        return operationalDays[currentId];
     }
 
 
@@ -2054,265 +2026,28 @@ function isEasyInSelectedDateRange(
         }
 
 
-        // ==============================================
-        // PRIMARY:
-        // SAVED operational_month
-        // ==============================================
+        // Month filter follows the actual transaction calendar date.
+        // Do not trust operational_month/day_id for legacy records because
+        // old Rasson4 records may point to a stale November operational day.
+        const transactionDate = getRecordDate(easy.created_at);
 
-        if (
-            easy.operational_month
-        ) {
-
-            return (
-
-                String(
-                    easy.operational_month
-                )
-                .trim()
-
-                ===
-
-                String(
-                    selectedOperationalMonth
-                )
-                .trim()
-
-            );
-
-        }
-
-
-        // ==============================================
-        // SECONDARY:
-        // OPERATIONAL DAY
-        // ==============================================
-
-        const easyDay =
-            getEasyOperationalDay(
-                easy
-            );
-
-
-        if (
-            easyDay
-        ) {
-
-            return (
-
-                String(
-                    easyDay.operationalMonth
-                )
-                .trim()
-
-                ===
-
-                String(
-                    selectedOperationalMonth
-                )
-                .trim()
-
-            );
-
-        }
-
-
-        // ==============================================
-        // LEGACY FALLBACK
-        // ==============================================
-
-        const easyDate =
-            getRecordDate(
-                easy.created_at
-            );
-
-
-        if (!easyDate) {
-
-            return false;
-
-        }
-
-
-        return (
-
-            getMonthKey(
-                easyDate
-            )
-
-            ===
-
-            selectedOperationalMonth
-
-        );
+        return !!transactionDate &&
+            getMonthKey(transactionDate) === selectedOperationalMonth;
 
     }
 
 
-    // ==================================================
-    // DATE RANGE
-    // ==================================================
+    // Date range always uses the actual EasyPaisa transaction date.
+    // Operational-day start dates are not transaction dates and can cross
+    // month boundaries, which caused December entries to disappear.
+    const transactionDate = getRecordDate(easy.created_at);
+    if (!transactionDate) return false;
 
-    const easyDay =
-        getEasyOperationalDay(
-            easy
-        );
+    const transactionKey = getPakistanDateKey(transactionDate);
+    if (!transactionKey) return false;
 
-
-    // ==================================================
-    // LEGACY RECORD
-    // ==================================================
-
-    if (!easyDay) {
-
-        const easyDate =
-            getRecordDate(
-                easy.created_at
-            );
-
-
-        if (!easyDate) {
-
-            return false;
-
-        }
-
-
-        if (
-            fromDate
-        ) {
-
-            const from =
-                new Date(
-                    `${fromDate}T00:00:00`
-                );
-
-
-            if (
-                easyDate <
-                from
-            ) {
-
-                return false;
-
-            }
-
-        }
-
-
-        if (
-            toDate
-        ) {
-
-            const to =
-                new Date(
-                    `${toDate}T23:59:59.999`
-                );
-
-
-            if (
-                easyDate >
-                to
-            ) {
-
-                return false;
-
-            }
-
-        }
-
-
-        return true;
-
-    }
-
-
-    // ==================================================
-    // SAME OPERATIONAL MONTH
-    // ==================================================
-
-    const fromMonth =
-        fromDate
-            ? fromDate.slice(
-                0,
-                7
-            )
-            : null;
-
-
-    const toMonth =
-        toDate
-            ? toDate.slice(
-                0,
-                7
-            )
-            : null;
-
-
-    if (
-        fromMonth &&
-        toMonth &&
-        fromMonth ===
-        toMonth
-    ) {
-
-        return (
-
-            easyDay.operationalMonth
-            ===
-            fromMonth
-
-        );
-
-    }
-
-
-    // ==================================================
-    // MULTI MONTH / CUSTOM RANGE
-    // ==================================================
-
-    if (
-        fromDate
-    ) {
-
-        const from =
-            new Date(
-                `${fromDate}T00:00:00`
-            );
-
-
-        if (
-            easyDay.startDate <
-            from
-        ) {
-
-            return false;
-
-        }
-
-    }
-
-
-    if (
-        toDate
-    ) {
-
-        const to =
-            new Date(
-                `${toDate}T23:59:59.999`
-            );
-
-
-        if (
-            easyDay.startDate >
-            to
-        ) {
-
-            return false;
-
-        }
-
-    }
-
+    if (fromDate && transactionKey < fromDate) return false;
+    if (toDate && transactionKey > toDate) return false;
 
     return true;
 
@@ -2373,10 +2108,17 @@ function updateEasyDashboard() {
     const currentDay = getCurrentOperationalDay();
     const currentDayId = String(window.currentDayId || "").trim();
     const todayTotal = easyData.filter(e => {
+        const recordDate = getRecordDate(e.created_at);
+
+        // Prefer the actual transaction timestamp so stale/duplicate day_id
+        // values cannot make the Today card include the whole month.
+        if (recordDate && currentDay?.startDate) {
+            return recordDate >= currentDay.startDate &&
+                recordDate <= (currentDay.endDate || new Date());
+        }
+
         const savedDayId = getRecordDayId(e);
-        if (currentDayId && savedDayId) return savedDayId === currentDayId;
-        const recordDay = getEasyOperationalDay(e);
-        return !!(currentDay && recordDay && recordDay.dayId === currentDay.dayId);
+        return !!(currentDayId && savedDayId && savedDayId === currentDayId);
     }).reduce((sum, e) => sum + Number(e.amount || 0), 0);
     const todayEl = document.getElementById("easyDashToday");
     if (todayEl) todayEl.textContent = formatEasyDashboardMoney(todayTotal);
@@ -2390,9 +2132,11 @@ function updateEasyDashboard() {
     const yesterdayEl = document.getElementById("easyDashYesterday");
     if (yesterdayEl) yesterdayEl.textContent = formatEasyDashboardMoney(yesterdayTotal);
 
-    const operationalMonth = currentDay?.operationalMonth || getMonthKey(new Date());
-    const monthTotal = easyData.filter(e => getEasyOperationalMonth(e) === operationalMonth)
-        .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const monthInput = document.getElementById("monthFilter");
+    const selectedMonth = monthInput?.value || getMonthKey(new Date());
+    const monthTotal = easyData.filter(e =>
+        getMonthKey(getRecordDate(e.created_at)) === selectedMonth
+    ).reduce((sum, e) => sum + Number(e.amount || 0), 0);
     const monthEl = document.getElementById("easyDashMonth");
     if (monthEl) monthEl.textContent = formatEasyDashboardMoney(monthTotal);
 
