@@ -104,7 +104,7 @@ function renderUsers() {
         body.innerHTML += `
         <tr>
             <td>${u.username}</td>
-            <td>${u.role}</td>
+            <td>${u.role === "admin" || u.role === "super_admin" ? "👑 Admin" : "👤 Staff"}</td>
             <td>${u.status}</td>
             <td>
 ${u.created_at 
@@ -164,7 +164,15 @@ window.openEditUser = (id) => {
 
     const u = users.find(x => x.id === id);
 
-    document.getElementById("editUsername").value = u.username;
+    document.getElementById("editUsername").value = u.username || "";
+    // Existing password is populated from the current users document.
+    document.getElementById("editPassword").value = u.password || "";
+    const passwordToggle = document.querySelector("#editUserPopup .password-toggle");
+    if (passwordToggle) {
+        document.getElementById("editPassword").type = "password";
+        passwordToggle.textContent = "👁️";
+        passwordToggle.setAttribute("aria-label", "Show password");
+    }
     document.getElementById("editRole").value = u.role;
     document.getElementById("editStatus").value = u.status;
 
@@ -212,4 +220,14 @@ window.confirmDeleteUser = async () => {
     await deleteDoc(doc(window.db, "users", selectedId));
 
     closeDeleteUser();
+};
+
+// Password visibility toggle for Add and Edit popups.
+window.togglePasswordVisibility = (inputId, button) => {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    button.textContent = isHidden ? "🙈" : "👁️";
+    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
 };
