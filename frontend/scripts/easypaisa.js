@@ -291,6 +291,7 @@ async function loadCurrentDayId() {
         let foundCurrentDay =
             null;
 
+        let latestCreatedAt = -Infinity;
 
         snap.forEach(
             docSnap => {
@@ -298,34 +299,31 @@ async function loadCurrentDayId() {
                 const data =
                     docSnap.data();
 
-
                 const dataBranch =
                     normalizeBranch(
                         data.branch
                     );
 
-
                 if (
-
-                    data.type ===
-                    "current_day" &&
-
-                    dataBranch ===
-                    branch
-
+                    data.type === "current_day" &&
+                    dataBranch === branch
                 ) {
+                    const createdAt = data.created_at?.seconds
+                        ? data.created_at.seconds * 1000
+                        : new Date(data.created_at || 0).getTime();
 
-                    foundCurrentDay = {
+                    const sortTime = Number.isFinite(createdAt)
+                        ? createdAt
+                        : 0;
 
-                        id:
-                            docSnap.id,
-
-                        ...data
-
-                    };
-
+                    if (!foundCurrentDay || sortTime >= latestCreatedAt) {
+                        latestCreatedAt = sortTime;
+                        foundCurrentDay = {
+                            id: docSnap.id,
+                            ...data
+                        };
+                    }
                 }
-
             }
         );
 
