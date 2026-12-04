@@ -17,7 +17,7 @@ function applyRoleAccess() {
     }
 
     // REPORTS
-    if (ROLE !== "admin" && ROLE !== "manager") {
+    if (ROLE !== "admin" && ROLE !== "super_admin" && ROLE !== "manager") {
         hideClass("reports-only");
     }
 
