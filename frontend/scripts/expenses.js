@@ -2585,6 +2585,22 @@ function updateExpenseSummaryDashboard() {
                 '</span><b>' + formatExpenseMoney(amount) + '</b></div>').join("")
             : "No expenses yet";
     }
+
+    // Aggregate every expense title and show its total for this selected branch.
+    const titleBreakdownEl = document.getElementById("expenseTitleBreakdown");
+    if (titleBreakdownEl) {
+        const titleTotals = {};
+        expenseData.forEach(e => {
+            const title = String(e.title || "Untitled").trim() || "Untitled";
+            titleTotals[title] = (titleTotals[title] || 0) + Number(e.amount || 0);
+        });
+        const titleEntries = Object.entries(titleTotals).sort((a, b) => b[1] - a[1]);
+        titleBreakdownEl.innerHTML = titleEntries.length
+            ? titleEntries.map(([title, amount]) => '<div class="expense-title-row"><span>' +
+                title.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) +
+                '</span><b>' + formatExpenseMoney(amount) + '</b></div>').join("")
+            : "No expenses yet";
+    }
 }
 
 function renderTable() {
