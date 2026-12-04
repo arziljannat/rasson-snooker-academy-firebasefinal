@@ -714,3 +714,54 @@ body::before {
     min-height: 2px !important;
     opacity: .45;
 }
+
+
+/* EASYPAISA POPUP — COMPACT FIELDS MATCHING THEIR LABELS */
+#easyPopup .popup-card {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: 370px !important;
+    max-width: min(94vw, 370px) !important;
+    padding: 22px 24px !important;
+}
+#easyPopup .popup-card h2 {
+    margin: 0 auto 8px !important;
+    text-align: center !important;
+}
+#easyPopup .popup-card .lbl {
+    width: min(100%, 270px) !important;
+    margin: 2px auto 0 !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+#easyPopup .popup-card .popup-input {
+    box-sizing: border-box !important;
+    width: min(100%, 270px) !important;
+    min-height: 38px !important;
+    margin: 0 auto 4px !important;
+    padding: 8px 11px !important;
+    font-size: 14px !important;
+}
+#easyPopup .popup-actions {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+}
+#easyPopup .popup-actions button {
+    min-width: 110px !important;
+    min-height: 39px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+}
+@media(max-width:480px) {
+    #easyPopup .popup-card {
+        width: calc(100vw - 24px) !important;
+        padding: 18px 14px !important;
+    }
+}
