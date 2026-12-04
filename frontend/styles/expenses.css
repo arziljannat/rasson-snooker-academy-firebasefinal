@@ -815,3 +815,65 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
         width: 100% !important;
     }
 }
+
+
+/* EXPENSE POPUPS — COMPACT CONTENT-SIZED FIELDS + ICON LABELS */
+#addPopup .popup-card,
+#editPopup .popup-card {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 390px !important;
+    max-width: min(94vw, 390px) !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    padding: 22px 24px !important;
+}
+#addPopup .popup-card h2,
+#editPopup .popup-card h2 {
+    margin: 0 auto 8px !important;
+    text-align: center !important;
+}
+#addPopup .popup-card .lbl,
+#editPopup .popup-card .lbl {
+    width: min(100%, 290px) !important;
+    margin: 3px auto 0 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+}
+#addPopup .popup-card .popup-input,
+#editPopup .popup-card .popup-input {
+    box-sizing: border-box !important;
+    width: min(100%, 290px) !important;
+    min-height: 37px !important;
+    margin: 0 auto 4px !important;
+    padding: 8px 11px !important;
+    font-size: 14px !important;
+}
+#addPopup .popup-actions,
+#editPopup .popup-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin-top: 9px !important;
+}
+#addPopup .popup-actions button,
+#editPopup .popup-actions button {
+    min-width: 125px !important;
+    min-height: 39px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+}
+@media(max-width:480px) {
+    #addPopup .popup-card,
+    #editPopup .popup-card {
+        width: calc(100vw - 24px) !important;
+        padding: 18px 14px !important;
+    }
+}
