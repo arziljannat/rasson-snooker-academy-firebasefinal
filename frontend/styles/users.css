@@ -416,3 +416,78 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
     text-align: center !important;
     vertical-align: middle !important;
 }
+
+
+/* USERS POPUP: compact fields, clear icons and password eye control */
+.popup .popup-content {
+    width: 390px !important;
+    max-width: min(94vw, 390px) !important;
+    gap: 9px !important;
+    padding: 22px 24px !important;
+}
+.popup .popup-content label {
+    width: min(100%, 290px) !important;
+    margin: 2px auto 0 !important;
+    text-align: left !important;
+    font-size: 13px !important;
+}
+.popup .popup-content > .popup-input {
+    width: min(100%, 290px) !important;
+    min-height: 37px !important;
+    padding: 8px 11px !important;
+    margin: 0 auto 4px !important;
+    font-size: 14px !important;
+}
+.popup .password-field {
+    display: flex !important;
+    align-items: center !important;
+    width: min(100%, 290px) !important;
+    margin: 0 auto 4px !important;
+    position: relative !important;
+}
+.popup .password-field .popup-input {
+    width: 100% !important;
+    min-height: 37px !important;
+    margin: 0 !important;
+    padding: 8px 44px 8px 11px !important;
+    font-size: 14px !important;
+}
+.popup .password-toggle {
+    position: absolute !important;
+    right: 5px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    min-width: 34px !important;
+    width: 34px !important;
+    min-height: 30px !important;
+    padding: 3px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: rgba(232,185,95,.12) !important;
+    color: #ffe5ad !important;
+    box-shadow: none !important;
+    font-size: 16px !important;
+}
+.popup .password-toggle:hover {
+    transform: translateY(-50%) !important;
+    color: #00ffcc !important;
+}
+.popup .popup-actions {
+    gap: 9px !important;
+    margin-top: 10px !important;
+}
+.popup .popup-actions button {
+    min-width: 125px !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+}
+.users-table td:nth-child(2) {
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
+@media (max-width: 480px) {
+    .popup .popup-content {
+        width: calc(100vw - 24px) !important;
+        padding: 18px 14px !important;
+    }
+}
