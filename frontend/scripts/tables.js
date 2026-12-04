@@ -921,6 +921,7 @@ Century (${t.centuryRate})
                 <div class="timer-line"><span>Checkout:</span><span id="checkout-${t.id}">--:--:--</span></div>
                 <div class="timer-line"><span>Play Time:</span><span id="playtime-${t.id}">00:00:00</span></div>
                 <div class="timer-line" id="bookedLine-${t.id}" style="display:none;"><span>⏳ Remaining:</span><span id="bookedCountdown-${t.id}">--:--</span></div>
+                <div class="timer-line"><span>⏱ Booked Time:</span><button id="bookedTimeBtn-${t.id}" class="neon-btn small-btn hidden" onclick="setBookedTime('${t.id}')">SET TIME</button></div>
                 <div class="timer-line"><span>Amount:</span><span id="amount-${t.id}">0</span></div>
                 <div class="timer-line" style="font-size:12px; color:#0f0;" id="canteen-items-${t.id}"></div>
             </div>
@@ -938,7 +939,6 @@ Century (${t.centuryRate})
 
                 <div class="second-row">
                     <button id="historyBtn-${t.id}" class="neon-btn small-btn" onclick="openHistory('${t.id}')">HISTORY</button>
-                    <button id="bookedTimeBtn-${t.id}" class="neon-btn small-btn" onclick="setBookedTime('${t.id}')">⏱ SET TIME</button>
                     <button id="editBtn-${t.id}" class="neon-btn small-btn" onclick="editTable('${t.id}')">EDIT</button>
                     <button id="deleteBtn-${t.id}" class="neon-btn small-btn red" onclick="deleteTableOpen('${t.id}')">DELETE</button>
 
@@ -1994,6 +1994,10 @@ function runTimer(id) {
     const remaining = hasBookedEnd ? Math.ceil((t.bookedEndTime - now) / 1000) : null;
 
     if (hasBookedEnd && remaining <= 0) {
+        if (!t._expiryAnnounced) {
+            t._expiryAnnounced = true;
+            announceTableVoice("Time is over. " + t.name + ", please finish your game.");
+        }
         // Cap play/billing time at booked end; actual checkout timestamp remains the staff/system time.
         t.playSeconds = Math.max(0, Number(t.bookedDurationSeconds) ||
             Math.floor((t.bookedEndTime - t.checkinTime) / 1000));
@@ -2141,6 +2145,7 @@ function updateButtons(id, mode) {
 
     let canteenBtn = document.getElementById(`canteenBtn-${id}`);
     let shiftBtn = document.getElementById(`shiftBtn-${id}`);
+    let bookedTimeBtn = document.getElementById(`bookedTimeBtn-${id}`);
 
     let t = tables.find(x => String(x.id) === String(id));
     let last = t.history[t.history.length - 1];
@@ -2148,6 +2153,7 @@ function updateButtons(id, mode) {
     // 🔥 RUNNING MODE
     if (mode === "running") {
 
+        if (bookedTimeBtn) bookedTimeBtn.classList.remove("hidden");
         checkInBtn.classList.add("hidden");
         checkOutBtn.classList.remove("hidden");
         afterRow.classList.add("hidden");
@@ -2165,6 +2171,7 @@ function updateButtons(id, mode) {
     // 🔥 AFTER CHECKOUT MODE
     if (mode === "afterCheckout") {
 
+        if (bookedTimeBtn) bookedTimeBtn.classList.add("hidden");
         checkInBtn.classList.add("hidden");
         checkOutBtn.classList.add("hidden");
 
@@ -2187,6 +2194,7 @@ function updateButtons(id, mode) {
     }
 
     // 🔥 IDLE MODE
+    if (bookedTimeBtn) bookedTimeBtn.classList.add("hidden");
     checkInBtn.classList.remove("hidden");
     checkOutBtn.classList.add("hidden");
     afterRow.classList.add("hidden");
