@@ -23,9 +23,16 @@
 
     <h1 class="page-title">🧾 Expenses</h1>
 
+    <!-- EXPENSE CONTROLS — DIRECTLY BELOW PAGE HEADING -->
+    <div class="expense-toolbar">
+        <button class="btn-green add-expense-btn" onclick="openAddPopup()">
+            <span aria-hidden="true">➕</span> Add Expense
+        </button>
+
+        <div class="expense-filters">
     <!-- EXPENSE TYPE -->
     <div class="filter-row">
-        <label class="filter-label">Expense Type:</label>
+        <label class="filter-label">🧾 Expense Type:</label>
 
         <select
             id="filterType"
@@ -41,15 +48,15 @@
     <!-- DAY FILTER -->
     <div class="filter-row">
 
-        <label class="filter-label">Day Filter:</label>
+        <label class="filter-label">📅 Day Filter:</label>
 
         <select
             id="dayFilter"
             class="filter-select"
             onchange="filterByDay()"
         >
-            <option value="all">All Days</option>
-            <option value="current">Current Day</option>
+            <option value="all">🗓️ All Days</option>
+            <option value="today">📍 Current Day</option>
         </select>
 
     </div>
@@ -58,7 +65,7 @@
 <div class="filter-row admin-only" id="monthFilterBox">
 
     <label class="filter-label">
-        From Date:
+        🗓️ From Date:
     </label>
 
 <input
@@ -73,7 +80,7 @@
 <div class="filter-row admin-only">
 
     <label class="filter-label">
-        To Date:
+        🗓️ To Date:
     </label>
 
     <input
@@ -85,16 +92,11 @@
 
 </div>
 
-    <!-- ACTIONS -->
+        </div><!-- /.expense-filters -->
+    </div><!-- /.expense-toolbar -->
+
+    <!-- SEARCH / PRINT -->
     <div class="top-actions">
-
-        <button
-            class="btn-green"
-            onclick="openAddPopup()"
-        >
-            ➕ Add Expense
-        </button>
-
 <div class="search-print-box">
 
     <input
@@ -117,7 +119,7 @@
     </div>
 
     <!-- TOTAL -->
-<div class="total-box">
+<div class="total-box expense-total-center">
 
     <span id="totalLabel">
         Current Month Total:
@@ -136,12 +138,12 @@
 
             <thead>
                 <tr>
-                    <th>Title</th>
-                    <th>Amount</th>
-                    <th>Type</th>
-                    <th>Shift</th>
-                    <th>Date & Time</th>
-                    <th>Actions</th>
+                    <th>📝 Title</th>
+                    <th>💰 Amount</th>
+                    <th>🧾 Type</th>
+                    <th>🌙 Shift</th>
+                    <th>🕒 Date &amp; Time</th>
+                    <th>⚙️ Actions</th>
                 </tr>
             </thead>
 
@@ -160,7 +162,7 @@
 
         <h2>🧾 Add Expense</h2>
 
-        <label class="lbl">Expense Type</label>
+        <label class="lbl">🧾 Expense Type</label>
 
         <select id="newType" class="popup-input">
             <option value="daily">Daily</option>
@@ -179,12 +181,14 @@
 
 </select>
 
+        <label class="lbl" for="newTitle">📝 Expense Title</label>
         <input
             id="newTitle"
             class="popup-input"
             placeholder="Expense Title"
         >
 
+        <label class="lbl" for="newAmount">💰 Amount (PKR)</label>
         <input
             id="newAmount"
             type="number"
@@ -192,6 +196,7 @@
             placeholder="Amount"
         >
 
+        <label class="lbl" for="newDate">🕒 Date &amp; Time</label>
         <input
             id="newDate"
             type="datetime-local"
@@ -227,7 +232,7 @@
 
         <h2>✏️ Edit Expense</h2>
 
-        <label class="lbl">Expense Type</label>
+        <label class="lbl">🧾 Expense Type</label>
 
         <select id="editType" class="popup-input">
             <option value="daily">Daily</option>
@@ -246,17 +251,20 @@
 
 </select>
 
+        <label class="lbl" for="editTitle">📝 Expense Title</label>
         <input
             id="editTitle"
             class="popup-input"
         >
 
+        <label class="lbl" for="editAmount">💰 Amount (PKR)</label>
         <input
             id="editAmount"
             type="number"
             class="popup-input"
         >
 
+        <label class="lbl" for="editDate">🕒 Date &amp; Time</label>
         <input
             id="editDate"
             type="datetime-local"
