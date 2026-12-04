@@ -108,12 +108,14 @@
     <div class="popup-card">
         <h2>💸 Add EasyPaisa</h2>
 
-        <input id="easyAmount" type="number" class="popup-input" placeholder="Amount">
-        <input id="easyNote" class="popup-input" placeholder="Note">
+        <label class="lbl" for="easyAmount">💰 Amount (PKR)</label>
+        <input id="easyAmount" type="number" class="popup-input" placeholder="Enter amount">
+        <label class="lbl" for="easyNote">📝 Note</label>
+        <input id="easyNote" class="popup-input" placeholder="Enter note">
 
         <div class="popup-actions">
-            <button class="btn-green" onclick="editId ? updateEasy() : saveEasy()">Save</button>
-            <button class="btn-red" onclick="closeEasyPopup()">Cancel</button>
+            <button class="btn-green" onclick="editId ? updateEasy() : saveEasy()">💾 Save</button>
+            <button class="btn-red" onclick="closeEasyPopup()">✖ Cancel</button>
         </div>
     </div>
 </div>
