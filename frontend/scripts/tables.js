@@ -1454,16 +1454,53 @@ if (bookingForThisTable) {
  ******************************************************/
 let pendingPlayerCheckout = null;
 
-async function setBookedTime(id) {
+let bookedTimeTargetId = null;
+
+function setBookedTime(id) {
     const t = tables.find(x => String(x.id) === String(id));
     if (!t || !t.isRunning) { alert("Pehle table check-in karein."); return; }
-    const oldMinutes = t.bookedDurationSeconds ? Math.round(t.bookedDurationSeconds / 60) : "";
-    const answer = prompt("Customer kitne minutes khelega? (15 se 360 minutes)", oldMinutes);
-    if (answer === null) return;
-    const minutes = Number(String(answer).trim());
-    if (!Number.isInteger(minutes) || minutes < 15 || minutes > 360) {
-        alert("15 se 360 minutes ke darmiyan valid time enter karein."); return;
+
+    bookedTimeTargetId = id;
+    const elapsedSeconds = Math.max(0, Math.floor((Date.now() - t.checkinTime) / 1000));
+    const elapsedMinutes = Math.floor(elapsedSeconds / 60);
+    const elapsedRemainder = elapsedSeconds % 60;
+    const elapsedInfo = document.getElementById("bookedTimeElapsedInfo");
+    const minutesInput = document.getElementById("bookedMinutesInput");
+
+    if (elapsedInfo) {
+        elapsedInfo.textContent = "Elapsed Play Time: " +
+            String(elapsedMinutes).padStart(2, "0") + ":" +
+            String(elapsedRemainder).padStart(2, "0");
     }
+
+    minutesInput.value = t.bookedDurationSeconds
+        ? String(Math.round(t.bookedDurationSeconds / 60))
+        : "";
+    document.getElementById("bookedTimePopup").classList.remove("hidden");
+    minutesInput.focus();
+
+    document.getElementById("saveBookedTimeBtn").onclick = saveBookedTime;
+    document.getElementById("cancelBookedTimeBtn").onclick = () => {
+        document.getElementById("bookedTimePopup").classList.add("hidden");
+        bookedTimeTargetId = null;
+    };
+}
+
+async function saveBookedTime() {
+    const id = bookedTimeTargetId;
+    const t = tables.find(x => String(x.id) === String(id));
+    if (!t || !t.isRunning) {
+        document.getElementById("bookedTimePopup").classList.add("hidden");
+        alert("Table ab running nahi hai.");
+        return;
+    }
+
+    const minutes = Number(String(document.getElementById("bookedMinutesInput").value).trim());
+    if (!Number.isInteger(minutes) || minutes < 15 || minutes > 360) {
+        alert("15 se 360 minutes ke darmiyan total playing time enter karein.");
+        return;
+    }
+
     try {
         const q = query(collection(window.db, "sessions"),
             where("table_id", "==", t.name), where("branch", "==", BRANCH), where("end_time", "==", null));
@@ -1474,23 +1511,31 @@ async function setBookedTime(id) {
             if (start > latestStart) { latestStart = start; latest = d; }
         });
         if (!latest) { alert("Running session Firebase mein nahi mili. Dobara try karein."); return; }
-        const bookedEnd = Date.now() + minutes * 60 * 1000;
-        // Include the time already played since check-in in the final capped bill.
-        const durationSeconds = Math.max(0, Math.floor((bookedEnd - t.checkinTime) / 1000));
+
+        // Customer ka entered time check-in se count hoga, popup save karne ke waqt se nahi.
+        // Example: 1 minute already played + 15 minutes total = 14 minutes remaining.
+        const sessionStart = Number(t.checkinTime) || latestStart;
+        const bookedEnd = sessionStart + minutes * 60 * 1000;
+        const durationSeconds = Math.max(0, Math.floor((bookedEnd - sessionStart) / 1000));
+
         await updateDoc(doc(window.db, "sessions", latest.id), {
             booked_duration_seconds: durationSeconds,
             booked_end_time: new Date(bookedEnd).toISOString(),
             one_minute_announced: false,
             thirty_second_popup_opened: false
         });
+
         t.activeSessionId = latest.id;
         t.bookedDurationSeconds = durationSeconds;
         t.bookedEndTime = bookedEnd;
         t._oneMinuteAnnounced = false;
         t._thirtySecondPopupOpened = false;
         t._autoCheckoutTriggered = false;
+
+        document.getElementById("bookedTimePopup").classList.add("hidden");
+        bookedTimeTargetId = null;
         updateDisplay(id);
-        alert(t.name + " ke liye " + minutes + " minutes ka timer set ho gaya.");
+        alert(t.name + " ke liye total " + minutes + " minutes ka time set ho gaya.");
     } catch (error) {
         console.error("Booked timer save error:", error);
         alert("Timer save nahi ho saka. Internet connection check karein.");
