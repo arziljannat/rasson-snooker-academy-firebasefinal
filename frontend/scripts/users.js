@@ -31,26 +31,64 @@ document.addEventListener("DOMContentLoaded", () => {
     loadUsers();
 });
 
-function loadUsers() {
+// Branch labels Firebase/session mein mukhtalif format mein ho sakte hain:
+// "Rasson 4", "rasson4" aur "RASSON4" ko same samjha jayega.
+function normalizeBranch(value) {
+    return String(value || "").toLowerCase().replace(/\\s+/g, "").trim();
+}
 
-    onSnapshot(collection(window.db, "users"), (snap) => {
+async function loadUsers() {
+    const body = document.getElementById("usersBody");
 
-        users = [];
+    if (!normalizeBranch(branch)) {
+        body.innerHTML = '<tr><td colspan="5">Branch session nahi mili. Logout karke dobara login karein.</td></tr>';
+        console.error("Users page: sessionStorage branch missing");
+        return;
+    }
 
-        snap.forEach(docSnap => {
+    body.innerHTML = '<tr><td colspan="5">Loading users...</td></tr>';
 
-            const u = docSnap.data();
+    // Firebase config module initialize hone ka wait.
+    for (let attempt = 0; attempt < 50 && !window.db; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
 
-            if (u.branch !== branch) return;
+    if (!window.db) {
+        body.innerHTML = '<tr><td colspan="5">Firebase connection initialize nahi hui. Page refresh karein.</td></tr>';
+        console.error("Users page: window.db is not initialized");
+        return;
+    }
 
-            users.push({
-                id: docSnap.id,
-                ...u
+    onSnapshot(
+        collection(window.db, "users"),
+        (snap) => {
+            users = [];
+
+            snap.forEach(docSnap => {
+                const u = docSnap.data();
+
+                // Sirf selected branch ke users show honge.
+                if (normalizeBranch(u.branch) !== normalizeBranch(branch)) return;
+
+                users.push({
+                    id: docSnap.id,
+                    ...u
+                });
             });
-        });
 
-        renderUsers();
-    });
+            renderUsers();
+
+            if (!users.length) {
+                body.innerHTML = '<tr><td colspan="5">Is branch ke liye koi user record nahi mila.</td></tr>';
+            }
+        },
+        (error) => {
+            console.error("Users Firestore load error:", error);
+            body.innerHTML = '<tr><td colspan="5">Users load nahi ho sake: ' +
+                (error.code || error.message || "Unknown Firebase error") +
+                '</td></tr>';
+        }
+    );
 }
 
 // ==========================
