@@ -553,3 +553,21 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
     .search-print-box .search-bar { width: min(68vw, 240px); }
     .total-box.expense-total-center { padding: 10px 18px !important; }
 }
+
+
+/* ROLE-BASED EXPENSE SUMMARY DASHBOARD */
+.expense-summary-dashboard{display:grid;grid-template-columns:minmax(220px,1fr);gap:14px;margin:18px 0 22px}
+.expense-admin-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.expense-summary-card{background:linear-gradient(145deg,rgba(19,25,35,.98),rgba(9,13,20,.98));border:1px solid rgba(214,166,60,.42);border-radius:14px;padding:16px 18px;min-width:0;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.today-summary-card{border-color:rgba(36,190,130,.55)}
+.expense-summary-heading{display:flex;align-items:center;gap:8px;color:#e8edf5;font-weight:700;margin-bottom:10px}
+.expense-summary-card strong{display:block;color:#e5b84f;font-size:clamp(21px,2vw,29px);line-height:1.25;font-weight:800}
+.today-summary-card strong{color:#39d49a}
+.expense-summary-card small{display:block;color:#9da8b7;margin-top:7px;font-size:11px}
+.expense-date-summary input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:8px;background:#111923;color:#f4f6f8;border:1px solid rgba(214,166,60,.4);border-radius:8px}
+.expense-breakdown-card{grid-column:1/-1}
+.expense-type-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.expense-type-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;background:rgba(255,255,255,.045);border-radius:8px;color:#dce3ec;font-size:13px}
+.expense-type-row b{color:#e5b84f;white-space:nowrap}
+@media(max-width:800px){.expense-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.expense-admin-summary{grid-template-columns:1fr}.expense-breakdown-card{grid-column:auto}.expense-summary-card{padding:13px}}
