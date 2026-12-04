@@ -118,18 +118,35 @@
 
     </div>
 
-    <!-- TOTAL -->
-<div class="total-box expense-total-center">
-
-    <span id="totalLabel">
-        Current Month Total:
-    </span>
-
-    <b id="todayTotal">
-        0 PKR
-    </b>
-
-</div>
+    <!-- EXPENSE SUMMARY DASHBOARD -->
+    <section class="expense-summary-dashboard" aria-label="Expense summary">
+        <div class="expense-summary-card today-summary-card">
+            <div class="expense-summary-heading"><span>📅</span> Today Total</div>
+            <strong id="expenseTodayTotal">0 PKR</strong>
+            <small>Selected branch · Current operational day</small>
+        </div>
+        <div class="expense-admin-summary admin-only" id="expenseAdminSummary">
+            <div class="expense-summary-card">
+                <div class="expense-summary-heading"><span>🗓️</span> Yesterday Total</div>
+                <strong id="expenseYesterdayTotal">0 PKR</strong>
+                <small>Previous calendar day</small>
+            </div>
+            <div class="expense-summary-card">
+                <div class="expense-summary-heading"><span>📆</span> This Month Total</div>
+                <strong id="expenseMonthTotal">0 PKR</strong>
+                <small>Operational month · Selected branch</small>
+            </div>
+            <div class="expense-summary-card expense-date-summary">
+                <div class="expense-summary-heading"><span>🕰️</span> Previous Date Total</div>
+                <input type="date" id="expensePreviousDate" aria-label="Choose previous expense date">
+                <strong id="expensePreviousDateTotal">Select a date</strong>
+            </div>
+            <div class="expense-summary-card expense-breakdown-card">
+                <div class="expense-summary-heading"><span>📊</span> Expense Type Breakdown</div>
+                <div id="expenseTypeBreakdown" class="expense-type-breakdown">No expenses yet</div>
+            </div>
+        </div>
+    </section>
 
     <!-- TABLE -->
     <div class="table-box">
