@@ -374,3 +374,26 @@ body::before {
         min-width: 620px;
     }
 }
+
+
+/* EasyPaisa dashboard — compact Expenses-style layout */
+.easy-dashboard{margin:22px auto 26px;padding:18px;border:1px solid rgba(93,255,74,.45);border-radius:14px;background:rgba(0,0,0,.42);box-shadow:0 0 14px rgba(93,255,74,.12)}
+.easy-dashboard-heading{margin:0 0 16px;text-align:center;font-size:23px}
+.easy-summary-grid{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:12px;margin:12px auto}
+.easy-summary-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:fit-content;min-width:175px;max-width:100%;padding:12px 18px;border:1px solid var(--neon);border-radius:10px;background:rgba(0,0,0,.65);text-align:center}
+.easy-summary-card span{font-size:14px;font-weight:700}
+.easy-summary-card b{font-size:21px;text-shadow:0 0 9px var(--neon)}
+.easy-today-card{border-color:#20c879}
+.easy-dashboard-filters{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:18px auto}
+.easy-dashboard-filters label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.easy-dashboard-filters input{min-height:36px;padding:6px 9px;color:var(--neon);background:rgba(0,0,0,.75);border:1px solid var(--neon);border-radius:7px}
+.easy-breakdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.easy-breakdown-card{min-width:0;padding:14px;border:1px solid rgba(93,255,74,.35);border-radius:10px;background:rgba(0,0,0,.58)}
+.easy-breakdown-card h3{margin:0 0 12px;text-align:center;font-size:17px}
+.easy-trend-row,.easy-note-row{margin:9px 0}
+.easy-trend-meta,.easy-note-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.easy-note-row{padding:7px 0;border-bottom:1px solid rgba(93,255,74,.2)}
+.easy-note-row span{overflow-wrap:anywhere}
+.easy-trend-track{height:7px;margin-top:5px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}
+.easy-trend-track i{display:block;height:100%;border-radius:inherit;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+@media(max-width:700px){.easy-dashboard{padding:12px}.easy-summary-card{min-width:145px;padding:10px 12px}.easy-summary-card b{font-size:18px}.easy-dashboard-filters{flex-direction:column}.easy-breakdown-grid{grid-template-columns:1fr}}
