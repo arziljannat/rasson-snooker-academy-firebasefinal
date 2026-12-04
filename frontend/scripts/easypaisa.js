@@ -2402,7 +2402,7 @@ function updateEasyDashboard() {
     const previousTotal = selectedDate ? easyData.filter(e => getEasyDashboardDateKey(e) === selectedDate)
         .reduce((sum, e) => sum + Number(e.amount || 0), 0) : null;
     const previousEl = document.getElementById("easyDashPrevious");
-    if (previousEl) previousEl.textContent = selectedDate ? formatEasyDashboardMoney(previousTotal) : "Select a date";
+    if (previousEl) previousEl.textContent = formatEasyDashboardMoney(previousTotal || 0);
 
     const from = document.getElementById("easyDashFrom")?.value || "";
     const to = document.getElementById("easyDashTo")?.value || "";
@@ -2850,7 +2850,13 @@ async function initEasyPaisa() {
             dashFrom.addEventListener("change", updateEasyDashboard);
             dashTo.addEventListener("change", updateEasyDashboard);
         }
-        document.getElementById("easyDashPreviousDate")?.addEventListener("change", updateEasyDashboard);
+        const previousDatePicker = document.getElementById("easyDashPreviousDate");
+        if (previousDatePicker) {
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            previousDatePicker.value = getPakistanDateKey(yesterday);
+            previousDatePicker.addEventListener("change", updateEasyDashboard);
+        }
 
 
         // ==============================================
