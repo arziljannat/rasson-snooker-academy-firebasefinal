@@ -1,84 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Revenue Report – Rasson Snooker Academy</title>
-
-    <!-- NAVBAR STYLES -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports – Rasson Snooker Academy</title>
     <link rel="stylesheet" href="../styles/navbar.css">
     <link rel="stylesheet" href="../styles/mobile.css">
-
-    <!-- NEON THEME -->
-    <link rel="stylesheet" href="../styles/reports.css"> 
+    <link rel="stylesheet" href="../styles/reports.css">
 </head>
-
 <body>
-
-    <!-- NAVBAR -->
     <div id="navbar-container"></div>
     <script src="../scripts/load-navbar.js"></script>
     <script src="../scripts/navbar.js"></script>
 
-
-
-    <!-- MAIN REPORT PAGE -->
     <main class="report-main">
+        <section class="report-shell">
+            <header class="reports-heading">
+                <h1>📊 Reports Center</h1>
+                <p>Apni selected branch ki reports dekhein aur print karein</p>
+            </header>
 
-        <div class="report-container">
+            <nav class="report-tabs" aria-label="Report categories">
+                <button class="report-btn active" data-report="game">🎱 Game</button>
+                <button class="report-btn" data-report="expenses">💸 Expenses</button>
+                <button class="report-btn" data-report="easypaisa">💳 EasyPaisa</button>
+                <button class="report-btn" data-report="inventory">📦 Inventory</button>
+                <button class="report-btn" data-report="canteen">☕ Canteen</button>
+            </nav>
 
-            <!-- LEFT SIDEBAR -->
-            <aside class="report-sidebar">
-                <h2 class="sidebar-title">📊 Reports</h2>
-
-<button class="report-btn active">🎱 Game Income Report</button>
-<button class="report-btn">☕ Canteen Income Report</button>
-<button class="report-btn">📦 Inventory Report</button>
-            </aside>
-
-            <!-- RIGHT CONTENT AREA -->
-            <section class="report-content">
-
-                <div class="report-panel">
-
-                    <h1>📈 Branch Income Report</h1>
-                    <p class="sub-heading">Select options to filter report</p>
-
-                    <!-- FILTER BAR -->
-                    <div class="filter-row">
-
-                        <div>
-                            <label>From</label><br>
-                            <input type="date" id="fromDate">
-                        </div>
-
-                        <div>
-                            <label>To</label><br>
-                            <input type="date" id="toDate">
-                        </div>
-
-                        <button id="viewReportBtn">📊 Generate Report</button>
-                        <button id="printReportBtn">🖨️ Print Report</button>
+            <section class="report-panel">
+                <div class="report-panel-heading">
+                    <div>
+                        <h2 id="activeReportTitle">🎱 Game Report</h2>
+                        <p id="activeReportHint">Shift-wise collection and closing summary</p>
                     </div>
+                    <span class="report-branch-chip">🏢 <span id="reportBranchName">Selected Branch</span></span>
+                </div>
 
-                    <hr>
-
-                    <!-- RESULT AREA -->
-                    <div id="reportOutput" class="output-box">
-                        Select date range and click “View Report”.
+                <div class="report-filters">
+                    <div class="quick-filters" aria-label="Quick date filters">
+                        <button type="button" class="quick-filter active" data-range="today">📅 Today</button>
+                        <button type="button" class="quick-filter" data-range="yesterday">↩️ Yesterday</button>
+                        <button type="button" class="quick-filter" data-range="month">🗓️ This Month</button>
+                        <button type="button" class="quick-filter" data-range="lastMonth">📆 Last Month</button>
+                        <button type="button" class="quick-filter" data-range="custom">🛠️ Custom</button>
                     </div>
+                    <div class="date-filter-row">
+                        <label>📅 From <input type="date" id="fromDate"></label>
+                        <label>📅 To <input type="date" id="toDate"></label>
+                        <button id="viewReportBtn" class="primary-report-btn">🔎 Generate Report</button>
+                        <button id="printReportBtn" class="print-report-btn">🖨️ Print / Save PDF</button>
+                    </div>
+                </div>
 
+                <div id="reportOutput" class="output-box">
+                    <div class="report-empty-state">
+                        <span>📊</span>
+                        <strong>Report dekhne ke liye Generate Report dabayein</strong>
+                        <small>Upar se date range select kar sakte hain</small>
+                    </div>
                 </div>
             </section>
-
-        </div>
-
+        </section>
     </main>
 
-    <!-- JS FILE -->
     <script type="module" src="../scripts/firebase-config.js"></script>
     <script type="module" src="../scripts/reports.js"></script>
-    
-
 </body>
 </html>
