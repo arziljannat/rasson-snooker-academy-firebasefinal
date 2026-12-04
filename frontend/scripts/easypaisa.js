@@ -2410,30 +2410,26 @@ function updateEasyDashboard() {
         const key = getEasyDashboardDateKey(e);
         return !!key && (!from || key >= from) && (!to || key <= to);
     });
-    const daily = {}, notes = {};
+    const daily = {};
     records.forEach(e => {
         const key = getEasyDashboardDateKey(e);
         daily[key] = (daily[key] || 0) + Number(e.amount || 0);
-        const note = String(e.note || "No Note").trim() || "No Note";
-        notes[note] = (notes[note] || 0) + Number(e.amount || 0);
     });
+    const periodTotal = records.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const trendTotalEl = document.getElementById("easyDashTrendTotal");
+    if (trendTotalEl) trendTotalEl.textContent = formatEasyDashboardMoney(periodTotal);
+
     const trendEl = document.getElementById("easyDashTrend");
     if (trendEl) {
         const entries = Object.entries(daily).sort((a,b) => a[0].localeCompare(b[0]));
         const max = Math.max(1, ...entries.map(x => x[1]));
-        trendEl.innerHTML = entries.length ? entries.map(([date, amount]) =>
-            '<div class="easy-trend-row"><div class="easy-trend-meta"><span>' + date + '</span><b>' +
-            formatEasyDashboardMoney(amount) + '</b></div><div class="easy-trend-track"><i style="width:' +
-            Math.max(2, amount / max * 100) + '%"></i></div></div>'
-        ).join("") : "No records in selected date range";
-    }
-    const notesEl = document.getElementById("easyDashNotes");
-    if (notesEl) {
-        const entries = Object.entries(notes).sort((a,b) => b[1] - a[1]);
-        notesEl.innerHTML = entries.length ? entries.map(([note, amount]) =>
-            '<div class="easy-note-row"><span>' + escapeHtml(note) + '</span><b>' +
-            formatEasyDashboardMoney(amount) + '</b></div>'
-        ).join("") : "No records in selected date range";
+        trendEl.innerHTML = entries.length ? '<div class="easy-chart-bars">' + entries.map(([date, amount]) =>
+            '<div class="easy-chart-column" title="' + date + ': ' + formatEasyDashboardMoney(amount) + '">' +
+                '<strong>' + formatEasyDashboardMoney(amount) + '</strong>' +
+                '<div class="easy-chart-bar-track"><i style="height:' + Math.max(3, amount / max * 100) + '%"></i></div>' +
+                '<span>' + date.slice(5) + '</span>' +
+            '</div>'
+        ).join("") + '</div>' : "No records in selected date range";
     }
 }
 
