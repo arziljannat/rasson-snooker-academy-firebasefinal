@@ -356,3 +356,38 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
     .filter-row { flex-wrap: wrap !important; }
     .users-table-wrapper, .table-box, .report-panel { overflow-x: auto !important; }
 }
+
+
+/* USERS PAGE LAYOUT & TABLE ALIGNMENT */
+.users-title {
+    margin-bottom: 18px !important;
+}
+.add-user-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto 24px !important;
+}
+.users-table-wrapper {
+    margin: 20px auto 25px !important;
+    overflow-x: auto !important;
+}
+.users-table th,
+.users-table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+.users-table th {
+    white-space: nowrap !important;
+}
+.users-table td:last-child {
+    white-space: nowrap !important;
+}
+.users-table .popup-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    margin: 3px 4px !important;
+}
