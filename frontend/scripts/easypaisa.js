@@ -2415,6 +2415,22 @@ function updateEasyDashboard() {
         const key = getEasyDashboardDateKey(e);
         daily[key] = (daily[key] || 0) + Number(e.amount || 0);
     });
+
+    // Include every calendar date in the selected range, even when no
+    // EasyPaisa entry exists for that date (show a zero-value bar).
+    if (from && to && from <= to) {
+        const cursor = new Date(from + "T12:00:00");
+        const lastDate = new Date(to + "T12:00:00");
+        while (cursor <= lastDate) {
+            const year = cursor.getFullYear();
+            const month = String(cursor.getMonth() + 1).padStart(2, "0");
+            const day = String(cursor.getDate()).padStart(2, "0");
+            const key = year + "-" + month + "-" + day;
+            if (!(key in daily)) daily[key] = 0;
+            cursor.setDate(cursor.getDate() + 1);
+        }
+    }
+
     const periodTotal = records.reduce((sum, e) => sum + Number(e.amount || 0), 0);
     const trendTotalEl = document.getElementById("easyDashTrendTotal");
     if (trendTotalEl) trendTotalEl.textContent = formatEasyDashboardMoney(periodTotal);
@@ -2430,7 +2446,7 @@ function updateEasyDashboard() {
                 '<div class="easy-chart-column" title="' + date + ': ' + formatEasyDashboardMoney(amount) + '">' +
                     '<strong>' + formatEasyDashboardMoney(amount) + '</strong>' +
                     '<div class="easy-chart-bar-track"><i style="height:' + Math.max(3, amount / max * 100) + '%"></i></div>' +
-                    '<span>' + date.slice(5) + '</span>' +
+                    '<span>' + date.slice(8, 10) + '/' + date.slice(5, 7) + '</span>' +
                 '</div>'
             ).join("") + '</div></div>' : "No records in selected date range";
     }
