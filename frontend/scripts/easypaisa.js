@@ -2443,7 +2443,7 @@ function updateEasyDashboard() {
         trendEl.innerHTML = entries.length ? '<div class="easy-chart-shell">' +
             '<div class="easy-chart-watermark">' + branchWatermark + '</div>' +
             '<div class="easy-chart-bars">' + entries.map(([date, amount]) =>
-                '<div class="easy-chart-column" title="' + date + ': ' + formatEasyDashboardMoney(amount) + '">' +
+                '<div class="easy-chart-column' + (amount === 0 ? ' is-zero' : '') + '" title="' + date + ': ' + formatEasyDashboardMoney(amount) + '">' +
                     '<strong>' + formatEasyDashboardMoney(amount) + '</strong>' +
                     '<div class="easy-chart-bar-track"><i style="height:' + Math.max(3, amount / max * 100) + '%"></i></div>' +
                     '<span>' + date.slice(8, 10) + '/' + date.slice(5, 7) + '</span>' +
