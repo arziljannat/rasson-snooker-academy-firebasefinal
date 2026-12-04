@@ -693,3 +693,24 @@ body::before {
         min-width: 0 !important;
     }
 }
+
+
+/* KEEP TODAY TOTAL CONTENT-SIZED AFTER TREND GRAPH RENDERS */
+.expense-summary-dashboard[aria-label="EasyPaisa summary"] > .today-summary-card {
+    align-self: start !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+}
+.expense-summary-dashboard[aria-label="EasyPaisa summary"] {
+    align-items: start !important;
+}
+#easyAdminDashboard > .expense-summary-card {
+    align-self: start !important;
+    height: fit-content !important;
+}
+.easy-chart-column.is-zero .easy-chart-bar-track i {
+    height: 2px !important;
+    min-height: 2px !important;
+    opacity: .45;
+}
