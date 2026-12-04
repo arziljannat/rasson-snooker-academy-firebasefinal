@@ -33,29 +33,32 @@
         <button class="btn-green" onclick="openEasyPopup()">➕ Add EasyPaisa</button>
     </div>
 
-    <!-- CURRENT MONTH TOTAL -->
-    <div class="total-box easy-total-center">
-        <span>💰 Current Month EasyPaisa</span>
-        <b id="todayEasyTotal">0 PKR</b>
-    </div>
-
-
-    <!-- EASYPAISA DASHBOARD -->
-    <section id="easyDashboard" class="easy-dashboard">
-        <h2 class="easy-dashboard-heading">📊 EasyPaisa Dashboard</h2>
-        <div class="easy-summary-grid">
-            <div class="easy-summary-card easy-today-card"><span>📅 Today Total</span><b id="easyDashToday">0 PKR</b></div>
+    <!-- EASYPAISA SUMMARY — SAME COMPACT LAYOUT AS EXPENSES -->
+    <section class="expense-summary-dashboard" aria-label="EasyPaisa summary">
+        <div class="expense-summary-card today-summary-card">
+            <div class="expense-summary-heading"><span>📅</span> Today Total</div>
+            <strong id="easyDashToday">0 PKR</strong>
+            <small>Selected branch · Current operational day</small>
         </div>
-        <div id="easyAdminDashboard" class="admin-only">
-            <div class="easy-summary-grid">
-                <div class="easy-summary-card"><span>🗓️ Yesterday Total</span><b id="easyDashYesterday">0 PKR</b></div>
-                <div class="easy-summary-card"><span>📆 Current Month Total</span><b id="easyDashMonth">0 PKR</b></div>
-                <div class="easy-summary-card"><span>🗓️ Previous Date Total</span><b id="easyDashPrevious">Select a date</b></div>
+        <div class="expense-admin-summary admin-only" id="easyAdminDashboard">
+            <div class="expense-summary-card">
+                <div class="expense-summary-heading"><span>🗓️</span> Yesterday Total</div>
+                <strong id="easyDashYesterday">0 PKR</strong>
+                <small>Previous calendar day</small>
+            </div>
+            <div class="expense-summary-card">
+                <div class="expense-summary-heading"><span>📆</span> Current Month Total</div>
+                <strong id="easyDashMonth">0 PKR</strong>
+                <small>Operational month · Selected branch</small>
+            </div>
+            <div class="expense-summary-card expense-date-summary">
+                <div class="expense-summary-heading"><span>🕰️</span> Previous Date Total</div>
+                <input type="date" id="easyDashPreviousDate" aria-label="Choose EasyPaisa date">
+                <strong id="easyDashPrevious">0 PKR</strong>
             </div>
             <div class="easy-dashboard-filters">
                 <label>📅 From Date <input type="date" id="easyDashFrom"></label>
                 <label>📅 To Date <input type="date" id="easyDashTo"></label>
-                <label>🔎 Previous Date <input type="date" id="easyDashPreviousDate"></label>
             </div>
             <div class="easy-breakdown-grid">
                 <div class="easy-breakdown-card"><h3>📈 Monthly / Date-wise Trend</h3><div id="easyDashTrend" class="easy-trend-list">No records yet</div></div>
