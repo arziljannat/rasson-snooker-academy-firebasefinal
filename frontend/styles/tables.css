@@ -11900,3 +11900,96 @@ and (max-width: 900px) {
 
 
 /* VERCEL DEPLOY TRIGGER CHECK — 2026-12-03: CSS file saved to verify GitHub-to-Vercel deployment. No styles or application logic changed. */
+
+
+/* =========================================================
+   MOBILE TABLE HISTORY — KEEP SUMMARY + ALL RECORDS IN ONE
+   VERTICAL SCROLL AREA; DETAIL TABLE SCROLLS SIDEWAYS ONLY.
+   Visual-only fix. No Firebase/history/accounting logic changed.
+========================================================= */
+@media screen and (max-width: 768px) {
+    html body #tableHistoryPopup {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        align-items: flex-start !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    html body #tableHistoryPopup > .popup-box {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        max-height: 92vh !important;
+        max-height: 92dvh !important;
+        margin: 8px auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Do not create a second vertical scroll box below the summary cards. */
+    html body #tableHistoryPopup .table-mobile-wrapper {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 120px !important;
+        max-height: none !important;
+        height: auto !important;
+        flex: 0 0 auto !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-x: contain !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Keep every history column readable; swipe left/right to see all columns. */
+    html body #tableHistoryPopup .table-mobile-wrapper > .history-table {
+        display: table !important;
+        width: max-content !important;
+        min-width: 1080px !important;
+        max-width: none !important;
+        table-layout: auto !important;
+        border-collapse: separate !important;
+    }
+
+    html body #tableHistoryPopup .history-table thead {
+        display: table-header-group !important;
+    }
+
+    html body #tableHistoryPopup .history-table tbody {
+        display: table-row-group !important;
+    }
+
+    html body #tableHistoryPopup .history-table tr {
+        display: table-row !important;
+    }
+
+    html body #tableHistoryPopup .history-table th,
+    html body #tableHistoryPopup .history-table td {
+        display: table-cell !important;
+        min-width: 72px !important;
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+        font-size: 12px !important;
+        padding: 9px 8px !important;
+        vertical-align: middle !important;
+    }
+
+    html body #tableHistoryPopup .history-summary-counters {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    html body #tableHistoryPopup .popup-buttons {
+        flex: 0 0 auto !important;
+    }
+}
