@@ -2360,7 +2360,86 @@ function escapeHtml(
 // RENDER TABLE
 // ======================================================
 
+
+function formatEasyDashboardMoney(value) {
+    return Number(value || 0).toLocaleString("en-PK") + " PKR";
+}
+function getEasyDashboardDateKey(record) {
+    return getPakistanDateKey(getRecordDate(record.created_at));
+}
+function updateEasyDashboard() {
+    const isAdmin = role === "admin" || role === "super_admin";
+    const adminPanel = document.getElementById("easyAdminDashboard");
+    if (adminPanel) adminPanel.style.display = isAdmin ? "" : "none";
+
+    const currentDay = getCurrentOperationalDay();
+    const currentDayId = String(window.currentDayId || "").trim();
+    const todayTotal = easyData.filter(e => {
+        const savedDayId = getRecordDayId(e);
+        if (currentDayId && savedDayId) return savedDayId === currentDayId;
+        const recordDay = getEasyOperationalDay(e);
+        return !!(currentDay && recordDay && recordDay.dayId === currentDay.dayId);
+    }).reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const todayEl = document.getElementById("easyDashToday");
+    if (todayEl) todayEl.textContent = formatEasyDashboardMoney(todayTotal);
+    if (!isAdmin) return;
+
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayKey = getPakistanDateKey(yesterday);
+    const yesterdayTotal = easyData.filter(e => getEasyDashboardDateKey(e) === yesterdayKey)
+        .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const yesterdayEl = document.getElementById("easyDashYesterday");
+    if (yesterdayEl) yesterdayEl.textContent = formatEasyDashboardMoney(yesterdayTotal);
+
+    const operationalMonth = currentDay?.operationalMonth || getMonthKey(new Date());
+    const monthTotal = easyData.filter(e => getEasyOperationalMonth(e) === operationalMonth)
+        .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const monthEl = document.getElementById("easyDashMonth");
+    if (monthEl) monthEl.textContent = formatEasyDashboardMoney(monthTotal);
+
+    const selectedDate = document.getElementById("easyDashPreviousDate")?.value || "";
+    const previousTotal = selectedDate ? easyData.filter(e => getEasyDashboardDateKey(e) === selectedDate)
+        .reduce((sum, e) => sum + Number(e.amount || 0), 0) : null;
+    const previousEl = document.getElementById("easyDashPrevious");
+    if (previousEl) previousEl.textContent = selectedDate ? formatEasyDashboardMoney(previousTotal) : "Select a date";
+
+    const from = document.getElementById("easyDashFrom")?.value || "";
+    const to = document.getElementById("easyDashTo")?.value || "";
+    const records = easyData.filter(e => {
+        const key = getEasyDashboardDateKey(e);
+        return !!key && (!from || key >= from) && (!to || key <= to);
+    });
+    const daily = {}, notes = {};
+    records.forEach(e => {
+        const key = getEasyDashboardDateKey(e);
+        daily[key] = (daily[key] || 0) + Number(e.amount || 0);
+        const note = String(e.note || "No Note").trim() || "No Note";
+        notes[note] = (notes[note] || 0) + Number(e.amount || 0);
+    });
+    const trendEl = document.getElementById("easyDashTrend");
+    if (trendEl) {
+        const entries = Object.entries(daily).sort((a,b) => a[0].localeCompare(b[0]));
+        const max = Math.max(1, ...entries.map(x => x[1]));
+        trendEl.innerHTML = entries.length ? entries.map(([date, amount]) =>
+            '<div class="easy-trend-row"><div class="easy-trend-meta"><span>' + date + '</span><b>' +
+            formatEasyDashboardMoney(amount) + '</b></div><div class="easy-trend-track"><i style="width:' +
+            Math.max(2, amount / max * 100) + '%"></i></div></div>'
+        ).join("") : "No records in selected date range";
+    }
+    const notesEl = document.getElementById("easyDashNotes");
+    if (notesEl) {
+        const entries = Object.entries(notes).sort((a,b) => b[1] - a[1]);
+        notesEl.innerHTML = entries.length ? entries.map(([note, amount]) =>
+            '<div class="easy-note-row"><span>' + escapeHtml(note) + '</span><b>' +
+            formatEasyDashboardMoney(amount) + '</b></div>'
+        ).join("") : "No records in selected date range";
+    }
+}
+
 function renderTable() {
+
+    updateEasyDashboard();
 
     const tbody =
         document.getElementById(
@@ -2756,6 +2835,22 @@ async function initEasyPaisa() {
         // ==============================================
 
         setCurrentMonthFilter();
+
+
+        // ==============================================
+        // 5. DEFAULT DASHBOARD DATE RANGE
+        // ==============================================
+        const dashFrom = document.getElementById("easyDashFrom");
+        const dashTo = document.getElementById("easyDashTo");
+        if (dashFrom && dashTo) {
+            const month = getMonthKey(new Date());
+            const [year, monthNumber] = month.split("-").map(Number);
+            dashFrom.value = month + "-01";
+            dashTo.value = month + "-" + String(new Date(year, monthNumber, 0).getDate()).padStart(2, "0");
+            dashFrom.addEventListener("change", updateEasyDashboard);
+            dashTo.addEventListener("change", updateEasyDashboard);
+        }
+        document.getElementById("easyDashPreviousDate")?.addEventListener("change", updateEasyDashboard);
 
 
         // ==============================================
