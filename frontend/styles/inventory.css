@@ -316,3 +316,6 @@ input:focus, select:focus, textarea:focus, .popup-input:focus {
     .filter-row { flex-wrap: wrap !important; }
     .users-table-wrapper, .table-box, .report-panel { overflow-x: auto !important; }
 }
+
+
+.inventory-add-row{display:flex!important;justify-content:center!important;align-items:center!important;margin:-8px 0 20px!important;text-align:center!important}.inventory-add-row button{min-width:170px}.inv-table th,.inv-table td{text-align:center!important;vertical-align:middle!important}.inv-table th{white-space:nowrap}.inv-table td{padding:13px 12px!important}.inv-table td:last-child{white-space:nowrap}.inv-table td:last-child button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:94px;margin:3px 4px;padding:8px 12px!important}@media(max-width:600px){.inventory-add-row{margin:0 0 16px!important}.inv-table{min-width:650px}}
