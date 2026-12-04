@@ -920,6 +920,7 @@ Century (${t.centuryRate})
                 <div class="timer-line"><span>Check-in:</span><span id="checkin-${t.id}">--:--:--</span></div>
                 <div class="timer-line"><span>Checkout:</span><span id="checkout-${t.id}">--:--:--</span></div>
                 <div class="timer-line"><span>Play Time:</span><span id="playtime-${t.id}">00:00:00</span></div>
+                <div class="timer-line" id="bookedLine-${t.id}" style="display:none;"><span>⏳ Remaining:</span><span id="bookedCountdown-${t.id}">--:--</span></div>
                 <div class="timer-line"><span>Amount:</span><span id="amount-${t.id}">0</span></div>
                 <div class="timer-line" style="font-size:12px; color:#0f0;" id="canteen-items-${t.id}"></div>
             </div>
@@ -937,6 +938,7 @@ Century (${t.centuryRate})
 
                 <div class="second-row">
                     <button id="historyBtn-${t.id}" class="neon-btn small-btn" onclick="openHistory('${t.id}')">HISTORY</button>
+                    <button id="bookedTimeBtn-${t.id}" class="neon-btn small-btn" onclick="setBookedTime('${t.id}')">⏱ SET TIME</button>
                     <button id="editBtn-${t.id}" class="neon-btn small-btn" onclick="editTable('${t.id}')">EDIT</button>
                     <button id="deleteBtn-${t.id}" class="neon-btn small-btn red" onclick="deleteTableOpen('${t.id}')">DELETE</button>
 
@@ -1399,10 +1401,16 @@ sessionData.booking_advance =
         sessionData.from_booking = false;
     }
 
-await addDoc(
+const createdSession = await addDoc(
     collection(window.db, "sessions"),
     sessionData
 );
+t.activeSessionId = createdSession.id;
+t.bookedDurationSeconds = null;
+t.bookedEndTime = null;
+t._oneMinuteAnnounced = false;
+t._thirtySecondPopupOpened = false;
+t._autoCheckoutTriggered = false;
 
   // =====================================================
 // ✅ BOOKING CHECK-IN SUCCESS
@@ -1445,6 +1453,48 @@ if (bookingForThisTable) {
  * CHECK-OUT FUNCTION
  ******************************************************/
 let pendingPlayerCheckout = null;
+
+async function setBookedTime(id) {
+    const t = tables.find(x => String(x.id) === String(id));
+    if (!t || !t.isRunning) { alert("Pehle table check-in karein."); return; }
+    const oldMinutes = t.bookedDurationSeconds ? Math.round(t.bookedDurationSeconds / 60) : "";
+    const answer = prompt("Customer kitne minutes khelega? (15 se 360 minutes)", oldMinutes);
+    if (answer === null) return;
+    const minutes = Number(String(answer).trim());
+    if (!Number.isInteger(minutes) || minutes < 15 || minutes > 360) {
+        alert("15 se 360 minutes ke darmiyan valid time enter karein."); return;
+    }
+    try {
+        const q = query(collection(window.db, "sessions"),
+            where("table_id", "==", t.name), where("branch", "==", BRANCH), where("end_time", "==", null));
+        const snap = await getDocs(q);
+        let latest = null, latestStart = 0;
+        snap.forEach(d => {
+            const start = new Date(d.data().start_time).getTime();
+            if (start > latestStart) { latestStart = start; latest = d; }
+        });
+        if (!latest) { alert("Running session Firebase mein nahi mili. Dobara try karein."); return; }
+        const durationSeconds = minutes * 60;
+        const bookedEnd = Date.now() + durationSeconds * 1000;
+        await updateDoc(doc(window.db, "sessions", latest.id), {
+            booked_duration_seconds: durationSeconds,
+            booked_end_time: new Date(bookedEnd).toISOString(),
+            one_minute_announced: false,
+            thirty_second_popup_opened: false
+        });
+        t.activeSessionId = latest.id;
+        t.bookedDurationSeconds = durationSeconds;
+        t.bookedEndTime = bookedEnd;
+        t._oneMinuteAnnounced = false;
+        t._thirtySecondPopupOpened = false;
+        t._autoCheckoutTriggered = false;
+        updateDisplay(id);
+        alert(t.name + " ke liye " + minutes + " minutes ka timer set ho gaya.");
+    } catch (error) {
+        console.error("Booked timer save error:", error);
+        alert("Timer save nahi ho saka. Internet connection check karein.");
+    }
+}
 
 function checkOut(id) {
 
@@ -1540,6 +1590,9 @@ async function confirmPlayerCheckout(playerNumber) {
 
     if (!t) return;
 
+    if (t._checkoutInProgress) return;
+    t._checkoutInProgress = true;
+
     // Selected billed player temporarily table par save
     t.checkoutPlayer = selectedPlayer;
 
@@ -1557,7 +1610,13 @@ async function confirmPlayerCheckout(playerNumber) {
     pendingPlayerCheckout = null;
 
     // Original checkout continue
-    await completeCheckOut(tableId);
+    try {
+        await completeCheckOut(tableId);
+    } catch (error) {
+        t._checkoutInProgress = false;
+        console.error("Checkout failed:", error);
+        alert("Checkout save nahi ho saka. Dobara try karein.");
+    }
 }
 
 
@@ -1606,7 +1665,7 @@ document.getElementById(
 async function completeCheckOut(id) {
 
     let t = tables.find(x => String(x.id) === String(id));
-
+    if (!t || t.afterCheckout) return;
 
 // 🔥 FINAL FREEZE (IMPORTANT)
 t.afterCheckout = true;
@@ -1699,6 +1758,7 @@ console.log({
         ),
         {
             end_time: checkoutNow,
+            ...(t.bookedEndTime ? { billed_end_time: new Date(t.bookedEndTime).toISOString() } : {}),
 
             original_game_amount:
                 t.finalAmount,
@@ -1893,44 +1953,82 @@ remainingPayment: 0
 
     updateButtons(id, "afterCheckout");
     updateDisplay(id);
+    t._checkoutInProgress = false;
+    t.bookedEndTime = null;
+    t.bookedDurationSeconds = null;
 }
 /******************************************************
  * TIMER — (1 SEC = 1 MIN CHARGE FIX)
  ******************************************************/
-function runTimer(id) {
-    let t = tables.find(x => String(x.id) === String(id));
-
-    // 🔥 FREEZE FIX
-    if (!t || !t.isRunning || t.afterCheckout) return;
-
-    t.playSeconds = Math.floor((Date.now() - t.checkinTime) / 1000);
-
+function calculateLiveAmount(t, seconds) {
     const isPoolTable = /^pools?\b/i.test(String(t.name || ""));
-    const chargeMinutes = Math.ceil(t.playSeconds / 60);
-
+    const chargeMinutes = Math.ceil(seconds / 60);
     if (isPoolTable) {
-        // Pool: Rs. 100 minimum for the first 15 minutes.
-        // After 15 minutes, add Rs. 7 per extra minute, then apply normal rounding.
         const poolBillMinutes = Math.max(15, chargeMinutes);
-        const rawAmount = 100 + Math.max(0, poolBillMinutes - 15) * 7;
-        t.liveAmount = smartRoundAmount(rawAmount);
-    } else {
-        // Existing Table and Room billing remains unchanged: 10-minute minimum.
-        const rate = t.selectedRate || (
-            t.playType === "century"
-                ? t.centuryRate
-                : t.frameRate
-        );
-        const billMinutes = Math.max(10, chargeMinutes);
-        const rawAmount = billMinutes * rate;
-        t.liveAmount = smartRoundAmount(rawAmount);
+        return smartRoundAmount(100 + Math.max(0, poolBillMinutes - 15) * 7);
+    }
+    const rate = t.selectedRate || (t.playType === "century" ? t.centuryRate : t.frameRate);
+    return smartRoundAmount(Math.max(10, chargeMinutes) * rate);
+}
+
+function announceTableVoice(message) {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+    try {
+        window.speechSynthesis.cancel();
+        const speech = new SpeechSynthesisUtterance(message);
+        speech.lang = "en-US";
+        speech.rate = 0.92;
+        window.speechSynthesis.speak(speech);
+    } catch (error) { console.warn("Voice announcement unavailable:", error); }
+}
+
+function runTimer(id) {
+    const t = tables.find(x => String(x.id) === String(id));
+    if (!t || !t.isRunning || t.afterCheckout) {
+        if (t) t._timerLoopRunning = false;
+        return;
+    }
+    const now = Date.now();
+    const elapsed = Math.floor((now - t.checkinTime) / 1000);
+    const hasBookedEnd = Number(t.bookedEndTime) > 0;
+    const remaining = hasBookedEnd ? Math.ceil((t.bookedEndTime - now) / 1000) : null;
+
+    if (hasBookedEnd && remaining <= 0) {
+        // Cap play/billing time at booked end; actual checkout timestamp remains the staff/system time.
+        t.playSeconds = Math.max(0, Number(t.bookedDurationSeconds) ||
+            Math.floor((t.bookedEndTime - t.checkinTime) / 1000));
+        t.liveAmount = calculateLiveAmount(t, t.playSeconds);
+        updateDisplay(id);
+        if (!t._autoCheckoutTriggered) {
+            t._autoCheckoutTriggered = true;
+            if (!pendingPlayerCheckout || String(pendingPlayerCheckout.tableId) !== String(id)) checkOut(id);
+            if (pendingPlayerCheckout && String(pendingPlayerCheckout.tableId) === String(id)) confirmPlayerCheckout(1);
+        }
+        t._timerLoopRunning = false;
+        return;
     }
 
+    t.playSeconds = elapsed;
+    t.liveAmount = calculateLiveAmount(t, t.playSeconds);
+
+    if (hasBookedEnd && remaining <= 60 && !t._oneMinuteAnnounced) {
+        t._oneMinuteAnnounced = true;
+        announceTableVoice("Attention please! " + t.name + ", one minute remaining.");
+        if (t.activeSessionId) updateDoc(doc(window.db, "sessions", t.activeSessionId),
+            { one_minute_announced: true }).catch(e => console.warn("Timer warning sync:", e));
+    }
+    if (hasBookedEnd && remaining <= 30 && !t._thirtySecondPopupOpened) {
+        t._thirtySecondPopupOpened = true;
+        checkOut(id);
+        if (t.activeSessionId) updateDoc(doc(window.db, "sessions", t.activeSessionId),
+            { thirty_second_popup_opened: true }).catch(e => console.warn("Timer popup sync:", e));
+    }
 
     updateDisplay(id);
-     
-
-    setTimeout(() => runTimer(id), 1000);
+    if (!t._timerLoopRunning) {
+        t._timerLoopRunning = true;
+        setTimeout(() => { t._timerLoopRunning = false; runTimer(id); }, 1000);
+    }
 }
 
 /******************************************************
@@ -1947,6 +2045,8 @@ function updateDisplay(id) {
     let playtimeEl = document.getElementById(`playtime-${id}`);
     let amountEl = document.getElementById(`amount-${id}`);
     let canteenEl = document.getElementById(`canteen-items-${id}`);
+    let bookedLine = document.getElementById(`bookedLine-${id}`);
+    let bookedCountdown = document.getElementById(`bookedCountdown-${id}`);
 
     // ❌ AGAR DOM READY NA HO → SKIP
     if (!checkinEl || !checkoutEl || !playtimeEl || !amountEl) return;
@@ -1969,6 +2069,17 @@ let amount =
 finalGame + (t.canteenTotal || 0);
 
     amountEl.innerText = amount;
+
+    if (bookedLine && bookedCountdown) {
+        if (t.isRunning && t.bookedEndTime) {
+            const left = Math.max(0, Math.ceil((t.bookedEndTime - Date.now()) / 1000));
+            bookedLine.style.display = "";
+            bookedCountdown.innerText = formatSeconds(left);
+            bookedCountdown.style.color = left <= 60 ? "#ff6666" : "#00ffcc";
+        } else {
+            bookedLine.style.display = "none";
+        }
+    }
 
     let itemsHTML = "";
     Object.values(t.canteenItems).forEach(item => {
@@ -8443,6 +8554,7 @@ else {
 // ✅ FIX: HTML BUTTON ACCESS
 window.checkIn = checkIn;
 window.checkOut = checkOut;
+window.setBookedTime = setBookedTime;
 window.openHistory = openHistory;
 window.editTable = editTable;
 window.deleteTableOpen = deleteTableOpen;
@@ -8717,6 +8829,11 @@ if (!start || Number.isNaN(start)) {
 
 t.isRunning = true;
 t.checkinTime = start;
+t.activeSessionId = docSnap.id;
+t.bookedDurationSeconds = Number(s.booked_duration_seconds) || null;
+t.bookedEndTime = s.booked_end_time ? new Date(s.booked_end_time).getTime() : null;
+t._oneMinuteAnnounced = !!s.one_minute_announced;
+t._thirtySecondPopupOpened = !!s.thirty_second_popup_opened;
 
 // 👥 RESTORE PLAYER NAMES FROM SESSION
 t.player1 = s.player1_name || "";
@@ -8786,6 +8903,11 @@ if (t.afterCheckout) return;
 
 t.isRunning = true;
 t.checkinTime = start;
+t.activeSessionId = docSnap.id;
+t.bookedDurationSeconds = Number(s.booked_duration_seconds) || null;
+t.bookedEndTime = s.booked_end_time ? new Date(s.booked_end_time).getTime() : null;
+t._oneMinuteAnnounced = !!s.one_minute_announced;
+t._thirtySecondPopupOpened = !!s.thirty_second_popup_opened;
 
 // 👥 REALTIME PLAYER NAMES
 t.player1 = s.player1_name || "";
