@@ -3413,8 +3413,8 @@ async function loadInventoryReport() {
     try {
         const logs = reportRecordsInRange(await getBranchCollection("inventory_logs"), dates);
         const currentItems = await getBranchCollection("inventory");
-        let added = 0, sold = 0, deleted = 0;
-        const addedByItem = {}, soldByItem = {}, stockRows = [];
+        let added = 0, deleted = 0;
+        const addedByItem = {}, stockRows = [];
 
         logs.forEach(item => {
             const name = String(item.item_name || item.name || "Unknown Item");
@@ -3422,9 +3422,6 @@ async function loadInventoryReport() {
             if (item.type === "add") {
                 added += qty;
                 addedByItem[name] = (addedByItem[name] || 0) + qty;
-            } else if (item.type === "sale") {
-                sold += qty;
-                soldByItem[name] = (soldByItem[name] || 0) + qty;
             } else if (item.type === "delete") {
                 deleted += qty;
             }
@@ -3437,22 +3434,17 @@ async function loadInventoryReport() {
 
         const addRows = Object.entries(addedByItem).sort((a,b) => b[1]-a[1]).map(([name, qty]) =>
             '<tr><td>' + reportEscape(name) + '</td><td>' + qty.toLocaleString("en-PK") + '</td></tr>');
-        const soldRows = Object.entries(soldByItem).sort((a,b) => b[1]-a[1]).map(([name, qty]) =>
-            '<tr><td>' + reportEscape(name) + '</td><td>' + qty.toLocaleString("en-PK") + '</td></tr>');
 
         box.innerHTML = reportPeriodHeader("📦 Inventory Report", dates) +
             '<div class="report-summary-grid">' +
             reportSummaryCard("➕", "Items Added", added.toLocaleString("en-PK")) +
-            reportSummaryCard("🛒", "Items Sold", sold.toLocaleString("en-PK")) +
             reportSummaryCard("🗑️", "Items Deleted", deleted.toLocaleString("en-PK")) +
             reportSummaryCard("📦", "Current Stock Items", currentItems.length.toLocaleString("en-PK")) +
             '</div><h4>➕ Added Items (Selected Period)</h4>' +
             reportTable(["📦 Item", "🔢 Quantity"], addRows, "Is period mein koi stock add nahi hua.") +
-            '<h4>🛒 Sold Items (Selected Period)</h4>' +
-            reportTable(["📦 Item", "🔢 Quantity"], soldRows, "Is period mein koi inventory sale log nahi mila.") +
             '<h4>📦 Current Stock Snapshot</h4>' +
             reportTable(["📦 Item", "🔢 Current Stock", "🏷️ Cost Price", "💰 Selling Price"], stockRows, "Current inventory empty hai.") +
-            '<p class="report-footnote">ℹ️ Current Stock aaj ka live snapshot hai, selected date ke historical closing stock ka figure nahi.</p>';
+            '<p class="report-footnote">ℹ️ Current Stock aaj ka live snapshot hai. Inventory sales ka separate log abhi system mein record nahi ho raha, is liye Sold quantity show nahi ki gayi.</p>';
     } catch (err) {
         console.error("INVENTORY REPORT ERROR:", err);
         box.innerHTML = '<div class="report-error-state">⚠️ Inventory report load nahi ho saki.</div>';
