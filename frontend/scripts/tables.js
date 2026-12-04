@@ -16,34 +16,51 @@ import { increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-f
 import { orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // 🔥 CENTRAL DAY SYSTEM (FIREBASE)
+// Resolve branch names consistently (for example "rasson4" and "rasson 4").
+function normalizeBranchName(value) {
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "");
+}
+
 async function initCurrentDay() {
 
-    const q = query(
-        collection(window.db, "system"),
-        where("branch", "==", BRANCH),
-        where("type", "==", "current_day"),
-        orderBy("created_at", "desc"),
-        limit(1)
+    const currentBranch = normalizeBranchName(BRANCH);
+
+    // Match existing current-day records after branch normalization.
+    // This prevents a duplicate operational day for legacy spaced names.
+    const snap = await getDocs(
+        collection(window.db, "system")
     );
 
-    const snap = await getDocs(q);
+    const matchingDays = [];
 
-    if (!snap.empty) {
+    snap.forEach(docSnap => {
+        const data = docSnap.data();
 
-        const docSnap = snap.docs[0];
+        if (
+            data.type === "current_day" &&
+            normalizeBranchName(data.branch) === currentBranch &&
+            data.day_id !== undefined &&
+            data.day_id !== null
+        ) {
+            const createdAt = data.created_at?.seconds
+                ? data.created_at.seconds * 1000
+                : new Date(data.created_at || 0).getTime();
 
-        if (docSnap) {
-            const d = docSnap.data();
-            window.currentDayId = d.day_id;
+            matchingDays.push({
+                dayId: data.day_id,
+                createdAt: Number.isFinite(createdAt) ? createdAt : 0
+            });
         }
+    });
 
-        // 🔥 SAFE CHECK ANDAR HI
-        if (!window.currentDayId) {
-            console.error("❌ DAY ID NOT SET - CRITICAL");
-        }
+    matchingDays.sort((a, b) => b.createdAt - a.createdAt);
 
+    if (matchingDays.length) {
+        window.currentDayId = matchingDays[0].dayId;
     } else {
-
         const newDayId = Date.now();
 
         await addDoc(collection(window.db, "system"), {
@@ -56,7 +73,11 @@ async function initCurrentDay() {
         window.currentDayId = newDayId;
     }
 
-    console.log("🔥 CENTRAL DAY:", window.currentDayId);
+    if (!window.currentDayId) {
+        console.error("❌ DAY ID NOT SET - CRITICAL");
+    }
+
+    console.log("🔥 CENTRAL DAY:", window.currentDayId, "BRANCH:", currentBranch);
 }
 
 
@@ -537,22 +558,14 @@ refreshCurrentDayHistory();
 
 function listenEasyRealtime() {
 
-    // 🔥 READ OPTIMIZATION
-    // Older EasyPaisa records can contain either "rasson4" or "rasson 4".
-    // Query only those exact branch values instead of downloading the entire
-    // easypaisa collection on every computer.
-    const normalizeEasyBranch = (value) =>
-        String(value || "")
-            .trim()
-            .toLowerCase()
-            .replace(/\s+/g, "");
-
-    const currentBranch =
-        normalizeEasyBranch(BRANCH);
+    // 🔥 READ OPTIMIZATION + LEGACY BRANCH COMPATIBILITY
+    // Include both compact and spaced forms, e.g. "rasson4" and "rasson 4".
+    const currentBranch = normalizeBranchName(BRANCH);
+    const spacedBranch = currentBranch.replace(/^(rasson)(\d+)$/, "$1 $2");
 
     const branchVariants = [
         ...new Set(
-            [BRANCH, currentBranch]
+            [BRANCH, currentBranch, spacedBranch]
                 .map(v => String(v || "").trim().toLowerCase())
                 .filter(Boolean)
         )
@@ -572,7 +585,7 @@ function listenEasyRealtime() {
             const data = docSnap.data();
 
             const recordBranch =
-                normalizeEasyBranch(data.branch);
+                normalizeBranchName(data.branch);
 
             if (recordBranch !== currentBranch) {
                 return;
