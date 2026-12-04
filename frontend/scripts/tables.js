@@ -1461,18 +1461,7 @@ function setBookedTime(id) {
     if (!t || !t.isRunning) { alert("Pehle table check-in karein."); return; }
 
     bookedTimeTargetId = id;
-    const elapsedSeconds = Math.max(0, Math.floor((Date.now() - t.checkinTime) / 1000));
-    const elapsedMinutes = Math.floor(elapsedSeconds / 60);
-    const elapsedRemainder = elapsedSeconds % 60;
-    const elapsedInfo = document.getElementById("bookedTimeElapsedInfo");
     const minutesInput = document.getElementById("bookedMinutesInput");
-
-    if (elapsedInfo) {
-        elapsedInfo.textContent = "Elapsed Play Time: " +
-            String(elapsedMinutes).padStart(2, "0") + ":" +
-            String(elapsedRemainder).padStart(2, "0");
-    }
-
     minutesInput.value = t.bookedDurationSeconds
         ? String(Math.round(t.bookedDurationSeconds / 60))
         : "";
@@ -2035,9 +2024,13 @@ function runTimer(id) {
         return;
     }
     const now = Date.now();
-    const elapsed = Math.floor((now - t.checkinTime) / 1000);
+    const elapsed = Math.max(0, Math.floor((now - t.checkinTime) / 1000));
     const hasBookedEnd = Number(t.bookedEndTime) > 0;
-    const remaining = hasBookedEnd ? Math.ceil((t.bookedEndTime - now) / 1000) : null;
+    // Use the same floored elapsed seconds for Play Time and Remaining.
+    // This keeps Play Time + Remaining exactly equal to booked duration.
+    const remaining = hasBookedEnd
+        ? Math.max(0, Number(t.bookedDurationSeconds || 0) - elapsed)
+        : null;
 
     if (hasBookedEnd && remaining <= 0) {
         if (!t._expiryAnnounced) {
@@ -2122,7 +2115,8 @@ finalGame + (t.canteenTotal || 0);
 
     if (bookedLine && bookedCountdown) {
         if (t.isRunning && t.bookedEndTime) {
-            const left = Math.max(0, Math.ceil((t.bookedEndTime - Date.now()) / 1000));
+            const elapsedNow = Math.max(0, Math.floor((Date.now() - t.checkinTime) / 1000));
+            const left = Math.max(0, Number(t.bookedDurationSeconds || 0) - elapsedNow);
             bookedLine.style.display = "";
             bookedCountdown.innerText = formatSeconds(left);
             bookedCountdown.style.color = left <= 60 ? "#ff6666" : "#00ffcc";
