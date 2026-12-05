@@ -12314,3 +12314,66 @@ and (max-width: 900px) {
         font-size: 9px !important;
     }
 }
+
+
+/* TABLE HISTORY — GIVE THE RECORD LIST REAL VERTICAL SPACE AT 100% ZOOM
+   Fixes the cramped one-row viewport beneath the summary cards. UI only. */
+#tableHistoryPopup > .popup-box {
+    height: 96vh !important;
+    max-height: 96vh !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+    gap: 4px !important;
+    padding: 10px 14px !important;
+}
+#tableHistoryPopup .history-summary-counters {
+    flex: 0 0 auto !important;
+    margin: 2px auto 5px !important;
+}
+#tableHistoryPopup .history-summary-box {
+    min-height: 0 !important;
+    padding: 4px 7px !important;
+}
+#tableHistoryPopup .table-mobile-wrapper {
+    display: block !important;
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 42vh !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    margin: 2px 0 !important;
+}
+#tableHistoryPopup .table-mobile-wrapper > .history-table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 1080px !important;
+    max-width: none !important;
+    table-layout: auto !important;
+}
+#tableHistoryPopup .history-table thead th {
+    height: 30px !important;
+    padding: 4px 3px !important;
+}
+#tableHistoryPopup .history-table tbody td {
+    padding: 4px 3px !important;
+    line-height: 1.15 !important;
+}
+#tableHistoryPopup .popup-buttons {
+    flex: 0 0 auto !important;
+    margin: 3px 0 0 !important;
+}
+@media (max-width: 900px) {
+    #tableHistoryPopup > .popup-box {
+        height: 96dvh !important;
+        max-height: 96dvh !important;
+    }
+    #tableHistoryPopup .table-mobile-wrapper {
+        min-height: 35vh !important;
+    }
+}
