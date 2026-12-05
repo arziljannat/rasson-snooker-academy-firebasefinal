@@ -12479,3 +12479,36 @@ and (max-width: 900px) {
     #historyPopup .history-line strong,
     #historyPopup .history-money { font-size: 9px !important; }
 }
+
+
+/* TABLE CARD HISTORY — CENTER TITLE AND SUMMARY CARDS */
+#historyPopup .history-heading-nav {
+    justify-content: center !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+#historyPopup .history-heading-nav h2,
+#historyPopup #historyTableTitle {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#historyPopup .history-summary-counters {
+    justify-content: center !important;
+    justify-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+}
+#historyPopup .history-summary-box {
+    width: 100% !important;
+    text-align: center !important;
+}
+#historyPopup .history-summary-box .history-line {
+    justify-content: space-between !important;
+    text-align: left !important;
+}
+#historyPopup .history-summary-box .history-title,
+#historyPopup .history-summary-box .history-money {
+    text-align: center !important;
+}
