@@ -2073,6 +2073,13 @@ let operationalMonthDays =
 
 
     // ======================================================
+    // MONTHLY DATE-WISE TREND
+    // ======================================================
+
+    renderDashboardMonthlyTrend();
+
+
+    // ======================================================
     // TABLE SALES BOXES
     // ======================================================
 
@@ -2169,6 +2176,157 @@ let operationalMonthDays =
 
 }
 
+
+// ======================================================
+// MONTHLY DATE-WISE FINANCIAL TREND
+// Uses the same closed operational days as monthly cards.
+// ======================================================
+
+function formatDashboardTrendMoney(value){
+    return "Rs " + Math.round(Number(value || 0)).toLocaleString("en-PK");
+}
+
+function renderDashboardMonthlyTrend(){
+
+    const graph = document.getElementById("dashboardMonthlyTrendGraph");
+    const legend = document.getElementById("dashboardTrendLegend");
+    if (!graph || !legend) return;
+
+    const branch = (sessionStorage.getItem("branch") || "").toLowerCase().trim();
+    const dailyCanteen = new Map();
+
+    // Match the existing Monthly Canteen calculation:
+    // only canteen logs assigned to a closed operational day.
+    (canteenData || []).forEach(record => {
+        if (record.is_deleted === true) return;
+        const dayId = getRecordDayId(record);
+        if (!dayId) return;
+        const operational = operationalDays[dayId];
+        if (
+            !operational ||
+            operational.month !== selectedMonth ||
+            operational.year !== selectedYear ||
+            operational.raw?.is_closed !== true
+        ) return;
+
+        const amount = Number(record.total ?? record.amount ?? 0);
+        dailyCanteen.set(dayId, (dailyCanteen.get(dayId) || 0) + amount);
+    });
+
+    const dailyByDate = new Map();
+
+    Object.entries(operationalDays || {})
+        .sort((a, b) => a[1].startDate - b[1].startDate)
+        .forEach(([dayId, day]) => {
+            const raw = day.raw || {};
+            if (
+                String(raw.branch || "").toLowerCase().trim() !== branch ||
+                day.month !== selectedMonth ||
+                day.year !== selectedYear ||
+                raw.is_closed !== true ||
+                !day.startDate
+            ) return;
+
+            const dateKey = new Intl.DateTimeFormat("en-CA", {
+                timeZone: "Asia/Karachi",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).format(new Date(day.startDate));
+
+            // Same duplicate-date rule as monthly accounting:
+            // count only the first operational record for a date.
+            if (dailyByDate.has(dateKey)) return;
+
+            const shift1 = raw.shift1 || {};
+            const shift2 = raw.shift2 || {};
+            const combined = raw.combined || {};
+            const game = Number(shift1.gameCollection || 0) +
+                Number(shift2.gameCollection || 0);
+            const canteen = Number(dailyCanteen.get(dayId) || 0);
+            const expenses = Number(shift1.expenses || 0) +
+                Number(shift2.expenses || 0);
+            const easyPaisa = Number(combined.easypaisa || 0);
+
+            dailyByDate.set(dateKey, {
+                game,
+                canteen,
+                expenses,
+                easyPaisa,
+                net: game + canteen - expenses - easyPaisa
+            });
+        });
+
+    const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+    const entries = [];
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = selectedYear + "-" +
+            String(selectedMonth + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+        entries.push({
+            dateKey,
+            values: dailyByDate.get(dateKey) || {
+                game: 0, canteen: 0, expenses: 0, easyPaisa: 0, net: 0
+            }
+        });
+    }
+
+    const series = [
+        { key: "game", label: "Game Income", color: "game" },
+        { key: "canteen", label: "Canteen", color: "canteen" },
+        { key: "expenses", label: "Expenses", color: "expenses" },
+        { key: "easyPaisa", label: "EasyPaisa", color: "easypaisa" },
+        { key: "net", label: "Net Profit", color: "net" }
+    ];
+
+    const totals = {};
+    series.forEach(item => {
+        totals[item.key] = entries.reduce((sum, entry) =>
+            sum + Number(entry.values[item.key] || 0), 0);
+    });
+
+    legend.innerHTML = series.map(item =>
+        '<span class="dashboard-trend-legend-item trend-' + item.color + '">' +
+            '<i></i><b>' + item.label + '</b>' +
+            '<small>' + formatDashboardTrendMoney(totals[item.key]) + '</small>' +
+        '</span>'
+    ).join("");
+
+    const maxValue = Math.max(1, ...entries.flatMap(entry =>
+        series.map(item => Math.abs(Number(entry.values[item.key] || 0)))
+    ));
+
+    const hasData = entries.some(entry =>
+        series.some(item => Number(entry.values[item.key] || 0) !== 0)
+    );
+
+    if (!hasData) {
+        graph.innerHTML = '<div class="dashboard-trend-empty">Is month ka closed-day financial data abhi available nahi hai.</div>';
+        return;
+    }
+
+    graph.innerHTML = '<div class="dashboard-trend-bars">' +
+        entries.map(entry => {
+            const dateLabel = entry.dateKey.slice(8, 10) + "/" + entry.dateKey.slice(5, 7);
+            const detail = series.map(item =>
+                item.label + ": " + formatDashboardTrendMoney(entry.values[item.key])
+            ).join(" | ");
+
+            return '<div class="dashboard-trend-day" title="' +
+                dateLabel + " — " + detail.replace(/"/g, "&quot;") + '">' +
+                '<div class="dashboard-trend-bar-group">' +
+                    series.map(item => {
+                        const value = Number(entry.values[item.key] || 0);
+                        const height = value === 0 ? 2 : Math.max(3, Math.abs(value) / maxValue * 112);
+                        return '<i class="dashboard-trend-bar trend-' + item.color +
+                            (value < 0 ? ' is-negative' : '') +
+                            '" style="height:' + height.toFixed(1) + 'px" aria-label="' +
+                            item.label + ': ' + formatDashboardTrendMoney(value) + '"></i>';
+                    }).join("") +
+                '</div><span>' + dateLabel + '</span></div>';
+        }).join("") +
+    '</div>';
+}
 
 // ======================================================
 // TABLE SALES BOXES
