@@ -435,3 +435,136 @@ body {
         transition: none;
     }
 }
+
+
+/* MONTHLY DATE-WISE FINANCIAL TREND */
+.dashboard-trend-card {
+    box-sizing: border-box;
+    width: min(96%, 1680px);
+    margin: 12px auto 30px;
+    padding: 17px;
+    overflow: hidden;
+    border: 1px solid rgba(232,185,95,.38);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(17,20,24,.97), rgba(6,9,12,.98));
+    box-shadow: 0 9px 25px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.dashboard-trend-heading { text-align: center; margin-bottom: 13px; }
+.dashboard-trend-heading h2 {
+    margin: 0;
+    color: var(--dash-gold-light);
+    font-size: 20px;
+    font-weight: 900;
+}
+.dashboard-trend-heading p {
+    margin: 5px 0 0;
+    color: var(--dash-muted);
+    font-size: 12px;
+}
+.dashboard-trend-legend {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+.dashboard-trend-legend-item {
+    display: grid;
+    grid-template-columns: 9px auto;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 3px;
+    min-width: 118px;
+    padding: 7px 9px;
+    border: 1px solid rgba(232,185,95,.16);
+    border-radius: 8px;
+    background: rgba(255,255,255,.025);
+}
+.dashboard-trend-legend-item i {
+    grid-row: 1 / span 2;
+    width: 8px;
+    height: 25px;
+    border-radius: 5px;
+}
+.dashboard-trend-legend-item b { color: #e9d6b1; font-size: 10px; }
+.dashboard-trend-legend-item small {
+    color: var(--dash-gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.trend-game i, .dashboard-trend-bar.trend-game { background: linear-gradient(180deg,#ffe39a,#c9912d); }
+.trend-canteen i, .dashboard-trend-bar.trend-canteen { background: linear-gradient(180deg,#8ce9d1,#159c83); }
+.trend-expenses i, .dashboard-trend-bar.trend-expenses { background: linear-gradient(180deg,#ff9a9a,#c83d4b); }
+.trend-easypaisa i, .dashboard-trend-bar.trend-easypaisa { background: linear-gradient(180deg,#9cc8ff,#397bd0); }
+.trend-net i, .dashboard-trend-bar.trend-net { background: linear-gradient(180deg,#d6b2ff,#8754bd); }
+.dashboard-trend-graph {
+    min-height: 205px;
+    overflow: hidden;
+    border: 1px solid rgba(232,185,95,.20);
+    border-radius: 12px;
+    background:
+        linear-gradient(rgba(232,185,95,.055) 1px, transparent 1px) 0 0 / 100% 38px,
+        linear-gradient(90deg, rgba(232,185,95,.03) 1px, transparent 1px) 0 0 / 54px 100%,
+        rgba(3,9,13,.72);
+}
+.dashboard-trend-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    min-height: 205px;
+    padding: 12px 12px 9px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.dashboard-trend-day {
+    flex: 1 0 54px;
+    min-width: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+.dashboard-trend-bar-group {
+    width: 100%;
+    height: 142px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.dashboard-trend-bar {
+    display: block;
+    width: 7px;
+    min-height: 2px;
+    border-radius: 4px 4px 1px 1px;
+    opacity: .92;
+    box-shadow: 0 0 7px rgba(232,185,95,.10);
+}
+.dashboard-trend-bar.is-negative { opacity: .55; border: 1px dashed rgba(255,255,255,.6); }
+.dashboard-trend-day > span {
+    color: #e6d6b5;
+    font-size: 10px;
+    white-space: nowrap;
+}
+.dashboard-trend-empty {
+    min-height: 205px;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    color: var(--dash-muted);
+    text-align: center;
+    font-size: 13px;
+}
+@media(max-width:760px) {
+    .dashboard-trend-card { width: calc(100% - 20px); padding: 12px 9px; }
+    .dashboard-trend-heading h2 { font-size: 17px; }
+    .dashboard-trend-legend { justify-content: flex-start; gap: 6px; }
+    .dashboard-trend-legend-item { min-width: calc(50% - 20px); flex: 1 1 calc(50% - 20px); }
+    .dashboard-trend-bars { gap: 7px; padding-left: 8px; padding-right: 8px; }
+    .dashboard-trend-day { flex-basis: 49px; min-width: 49px; }
+    .dashboard-trend-bar { width: 6px; }
+}
