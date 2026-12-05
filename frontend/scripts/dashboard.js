@@ -1,9 +1,42 @@
 import {
     collection,
-    getDocs
+    getDocs,
+    query,
+    where
 }
 from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+
+// ======================================================
+// BRANCH-SCOPED FIRESTORE READS
+// Handles legacy branch casing without downloading every
+// branch's documents. Results are de-duplicated by document ID.
+// ======================================================
+
+async function getBranchScopedDocs(collectionName, branchValue, extraField, extraValue){
+
+    const raw = String(branchValue || "").trim();
+    const variants = [...new Set([raw, raw.toLowerCase()].filter(Boolean))];
+    const docsById = new Map();
+
+    for (const branchName of variants) {
+        const constraints = [where("branch", "==", branchName)];
+
+        if (extraField) {
+            constraints.push(where(extraField, "==", extraValue));
+        }
+
+        const snapshot = await getDocs(
+            query(collection(window.db, collectionName), ...constraints)
+        );
+
+        snapshot.forEach(docSnap => {
+            docsById.set(docSnap.id, docSnap);
+        });
+    }
+
+    return Array.from(docsById.values());
+}
 
 // ======================================================
 // PAGE LOAD
@@ -11,36 +44,54 @@ from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const branch =
-        (sessionStorage.getItem("branch") || "")
-        .toLowerCase()
-        .trim();
+    const branchRaw =
+        (sessionStorage.getItem("branch") || "").trim();
 
+    const branch = branchRaw.toLowerCase();
 
     // ==================================================
-    // GET CURRENT OPERATIONAL DAY
+    // GET ONLY THIS BRANCH'S CURRENT DAY
+    // Current day lives in system; days collection contains
+    // completed day-history records, not the active day.
     // ==================================================
 
-    const snap = await getDocs(
-        collection(window.db, "system")
-    );
+    const currentDayDocs =
+        await getBranchScopedDocs("system", branchRaw, "type", "current_day");
 
+    let latestCurrentDay = null;
+    let latestCurrentDayTime = 0;
 
-    snap.forEach(d => {
+    currentDayDocs.forEach(d => {
+        const data = d.data();
+        const id = String(data.day_id ?? "").trim();
+        if (!id) return;
 
-        let data = d.data();
+        const created = getRecordDate(data.created_at);
+        const fallbackTime = Number(id);
+        const timestamp = created?.getTime() ||
+            (Number.isFinite(fallbackTime) && fallbackTime > 0 ? fallbackTime : 0);
 
-        if (
-            data.type === "current_day" &&
-            (data.branch || "").toLowerCase().trim() === branch
-        ) {
-
-            window.currentDayId =
-                data.day_id;
-
+        if (!latestCurrentDay || timestamp >= latestCurrentDayTime) {
+            latestCurrentDay = data;
+            latestCurrentDayTime = timestamp;
         }
-
     });
+
+    if (latestCurrentDay) {
+        window.currentDayId = latestCurrentDay.day_id;
+        currentOperationalDayRecord = {
+            raw: latestCurrentDay,
+            startDate: getRecordDate(latestCurrentDay.created_at) ||
+                getRecordDate(Number(latestCurrentDay.day_id)),
+            month: (getRecordDate(latestCurrentDay.created_at) ||
+                getRecordDate(Number(latestCurrentDay.day_id)) || new Date()).getMonth(),
+            year: (getRecordDate(latestCurrentDay.created_at) ||
+                getRecordDate(Number(latestCurrentDay.day_id)) || new Date()).getFullYear(),
+            isCurrent: true
+        };
+    } else {
+        currentOperationalDayRecord = null;
+    }
 
 
     console.log(
@@ -187,6 +238,7 @@ let selectedYear =
     new Date().getFullYear();
 
 let operationalDays = {};
+let currentOperationalDayRecord = null;
 
 
 // ======================================================
@@ -286,65 +338,22 @@ function resolveCurrentOperationalDay(){
         .toLowerCase()
         .trim();
 
-    const configuredId =
-        String(window.currentDayId || "").trim();
+    const current =
+        currentOperationalDayRecord;
 
-    // 1) Prefer the configured current_day record
-    if(
-        configuredId &&
-        operationalDays[configuredId] &&
-        (operationalDays[configuredId].raw?.branch || "")
-            .toLowerCase()
-            .trim() === branch &&
-        operationalDays[configuredId].raw?.is_closed !== true
-    ){
-
-        return operationalDays[configuredId];
-
-    }
-
-    // 2) Fallback: latest OPEN operational day for this branch
-    const openDays =
-        Object.values(operationalDays || {})
-        .filter(day => {
-
-            return (
-                (day.raw?.branch || "")
-                    .toLowerCase()
-                    .trim() === branch
-                &&
-                day.raw?.is_closed !== true
-                &&
-                day.startDate
-            );
-
-        })
-        .sort(
-            (a,b) =>
-                b.startDate.getTime() -
-                a.startDate.getTime()
-        );
-
-    if(openDays.length){
-
-        const fallbackId =
-            String(
-                openDays[0].raw?.day_id || ""
-            ).trim();
-
-        if(fallbackId){
-
-            window.currentDayId =
-                fallbackId;
-
-        }
-
-        return openDays[0];
-
+    // Active day is sourced from system/current_day.
+    // The days collection is historical and is written at Day Close.
+    if (
+        current &&
+        String(current.raw?.branch || "").toLowerCase().trim() === branch &&
+        String(current.raw?.day_id ?? "").trim() ===
+            String(window.currentDayId ?? "").trim() &&
+        current.startDate
+    ) {
+        return current;
     }
 
     return null;
-
 }
 
 
@@ -478,13 +487,16 @@ async function loadOperationalDays(){
     operationalDays = {};
 
 
-    const snap =
-        await getDocs(
-            collection(window.db, "days")
-        );
+    const branchRaw =
+        (sessionStorage.getItem("branch") || "").trim();
+
+    // Only completed history days for this branch are needed
+    // for monthly accounting.
+    const dayDocs =
+        await getBranchScopedDocs("days", branchRaw);
 
 
-    snap.forEach(doc => {
+    dayDocs.forEach(doc => {
 
         let d =
             doc.data();
@@ -535,29 +547,10 @@ async function loadOperationalDays(){
         // CLOSED CHECK
         // ==============================================
 
-        const isClosed =
-
-            d.is_closed === true ||
-
-            d.closed === true ||
-
-            d.day_closed === true ||
-
-            !!d.close_time ||
-
-            !!d.closeTime ||
-
-            !!d.end_time ||
-
-            !!d.endTime ||
-
-            !!d.shift2?.close_time ||
-
-            !!d.shift2?.closeTime ||
-
-            !!d.shift1?.close_time ||
-
-            !!d.shift1?.closeTime;
+        // Every document in "days" is created by closeDay()
+        // after both shifts are closed. Shift-1 close alone must
+        // never be used to decide whether the operational day ended.
+        const isClosed = true;
 
 
         // ==============================================
@@ -959,12 +952,7 @@ async function loadDashboardRealtime(){
 
     const tablesSnap =
 
-        await getDocs(
-            collection(
-                window.db,
-                "tables"
-            )
-        );
+        await getBranchScopedDocs("tables", sessionStorage.getItem("branch") || "")
 
 
     tablesData = [];
@@ -1031,12 +1019,7 @@ async function loadDashboardRealtime(){
 
     const sessionsSnap =
 
-        await getDocs(
-            collection(
-                window.db,
-                "sessions"
-            )
-        );
+        await getBranchScopedDocs("sessions", sessionStorage.getItem("branch") || "")
 
 
     sessionsData = [];
@@ -1073,12 +1056,7 @@ async function loadDashboardRealtime(){
 
     const canteenSnap =
 
-        await getDocs(
-            collection(
-                window.db,
-                "canteen_logs"
-            )
-        );
+        await getBranchScopedDocs("canteen_logs", sessionStorage.getItem("branch") || "")
 
 
     canteenData = [];
@@ -1115,12 +1093,7 @@ async function loadDashboardRealtime(){
 
     const expenseSnap =
 
-        await getDocs(
-            collection(
-                window.db,
-                "expenses"
-            )
-        );
+        await getBranchScopedDocs("expenses", sessionStorage.getItem("branch") || "")
 
 
     expenseData = [];
@@ -1157,12 +1130,7 @@ async function loadDashboardRealtime(){
 
     const easySnap =
 
-        await getDocs(
-            collection(
-                window.db,
-                "easypaisa"
-            )
-        );
+        await getBranchScopedDocs("easypaisa", sessionStorage.getItem("branch") || "")
 
 
     window.latestEasyDocs = [];
