@@ -12069,3 +12069,81 @@ and (max-width: 900px) {
         max-width: 270px !important;
     }
 }
+
+
+/* ============================================================
+   HISTORY POPUP — KEEP SUMMARY AND ACTIONS FIXED
+   Only the history records area scrolls.
+============================================================ */
+#historyPopup .popup-box {
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    height: 88vh !important;
+    max-height: 88vh !important;
+    overflow: hidden !important;
+}
+
+#historyPopup .history-heading-nav,
+#historyPopup #historyTableTitle {
+    flex: 0 0 auto !important;
+}
+
+#historyPopup .history-summary-counters {
+    flex: 0 0 auto !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    min-width: 0 !important;
+}
+
+#historyPopup .table-mobile-wrapper {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+}
+
+#historyPopup .popup-buttons {
+    flex: 0 0 auto !important;
+    margin-top: 10px !important;
+}
+
+/* Replace VS between player inputs with the same crossed-swords emblem
+   used in the Game Off checkout popup. */
+.player-names-box::before {
+    content: "⚔" !important;
+    order: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    border: 1px solid rgba(232,185,95,.78) !important;
+    border-radius: 50% !important;
+    color: #ffe3a3 !important;
+    background: radial-gradient(circle, rgba(232,185,95,.25), rgba(232,185,95,.06) 70%) !important;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    text-shadow: 0 0 7px rgba(232,185,95,.9), 0 0 16px rgba(232,185,95,.5) !important;
+    box-shadow: 0 0 12px rgba(232,185,95,.2), inset 0 0 8px rgba(232,185,95,.12) !important;
+}
+
+@media (max-width: 900px) {
+    #historyPopup .popup-box {
+        width: 96vw !important;
+        max-width: 96vw !important;
+        height: 90vh !important;
+        max-height: 90vh !important;
+        padding: 14px !important;
+    }
+
+    #historyPopup .history-summary-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+}
