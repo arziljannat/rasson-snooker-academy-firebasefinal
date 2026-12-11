@@ -1457,6 +1457,9 @@ let pendingPlayerCheckout = null;
 let bookedTimeTargetId = null;
 
 function setBookedTime(id) {
+    // Safety guard: booked-time popup is intentionally disabled for now.
+    return;
+
     const t = tables.find(x => String(x.id) === String(id));
     if (!t || !t.isRunning) { alert("Pehle table check-in karein."); return; }
 
@@ -2197,7 +2200,13 @@ function updateButtons(id, mode) {
     // 🔥 RUNNING MODE
     if (mode === "running") {
 
-        if (bookedTimeBtn) bookedTimeBtn.classList.remove("hidden");
+        // SET TIME button stays visible for reference but is disabled for now.
+        if (bookedTimeBtn) {
+            bookedTimeBtn.classList.remove("hidden");
+            bookedTimeBtn.disabled = true;
+            bookedTimeBtn.title = "Set Time filhal disabled hai";
+            bookedTimeBtn.setAttribute("aria-disabled", "true");
+        }
         checkInBtn.classList.add("hidden");
         checkOutBtn.classList.remove("hidden");
         afterRow.classList.add("hidden");
