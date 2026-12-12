@@ -1,0 +1,27 @@
+/* RASSON ACADEMY — GLOBAL PREMIUM BACKGROUND
+   Visual-only layer. Does not change application/accounting logic. */
+html {
+    min-height: 100%;
+    background-color: #050709;
+}
+body {
+    min-height: 100vh;
+    background-color: #050709 !important;
+    background-image:
+        linear-gradient(135deg, rgba(3, 6, 9, .80), rgba(3, 7, 10, .70)),
+        url("../assets/rasson-premium-bg.png") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+/* Keep content readable while allowing the artwork to remain visible. */
+body > * {
+    position: relative;
+}
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+        background-position: center top !important;
+    }
+}
