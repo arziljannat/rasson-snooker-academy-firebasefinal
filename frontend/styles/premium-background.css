@@ -25,3 +25,13 @@ body > * {
         background-position: center top !important;
     }
 }
+
+
+/* Login page: keep the central RASSON artwork bright and unobstructed. */
+body:has(.login-box) {
+    background-image:
+        linear-gradient(135deg, rgba(3, 6, 9, .34), rgba(3, 7, 10, .30)),
+        url("../assets/rasson-premium-bg.png") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+}
