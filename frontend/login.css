@@ -176,3 +176,136 @@ body,
 body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icons):not(.material-symbols-outlined) {
     font-family: "Century Schoolbook", "Century Schoolbook L", serif !important;
 }
+
+
+/* =========================================
+   RASSON PREMIUM LOGIN — GOLD + CYAN
+   Visual-only styling; login/auth logic unchanged.
+========================================= */
+.login-box {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 32px));
+    padding: 36px 32px 30px;
+    overflow: hidden;
+    border: 1px solid rgba(232, 185, 95, .88);
+    border-radius: 16px;
+    background:
+        linear-gradient(145deg, rgba(3, 10, 14, .94), rgba(2, 5, 8, .91));
+    box-shadow:
+        0 0 0 1px rgba(0, 205, 255, .20),
+        0 0 28px rgba(232, 185, 95, .22),
+        0 0 42px rgba(0, 190, 255, .12),
+        inset 0 0 28px rgba(0, 190, 255, .055);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Slim luminous side rails */
+.login-box::before,
+.login-box::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    width: 2px;
+    border-radius: 99px;
+    pointer-events: none;
+    z-index: -1;
+}
+.login-box::before {
+    left: 10px;
+    background: linear-gradient(180deg, transparent, #E8B95F 18%, #00CFFF 50%, #E8B95F 82%, transparent);
+    box-shadow: 0 0 12px rgba(0, 207, 255, .55);
+}
+.login-box::after {
+    right: 10px;
+    background: linear-gradient(180deg, transparent, #E8B95F 18%, #00CFFF 50%, #E8B95F 82%, transparent);
+    box-shadow: 0 0 12px rgba(232, 185, 95, .55);
+}
+
+/* RASSON wordmark treatment */
+.login-title {
+    position: relative;
+    margin: 0 0 28px;
+    padding: 0 0 17px;
+    color: #F3CD78;
+    font-family: "Century Schoolbook", Georgia, serif !important;
+    font-size: clamp(27px, 5vw, 34px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(100deg, #fff2c9 4%, #E8B95F 42%, #fff0c5 64%, #c78b2d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(232, 185, 95, .14);
+}
+.login-title::before {
+    content: "♛";
+    display: block;
+    margin: 0 auto 7px;
+    color: #F3C45F;
+    font-size: 32px;
+    line-height: 1;
+    -webkit-text-fill-color: #F3C45F;
+    text-shadow: 0 0 12px rgba(232, 185, 95, .7);
+}
+.login-title::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #E8B95F 28%, #00CFFF 50%, #E8B95F 72%, transparent);
+    box-shadow: 0 0 12px rgba(0, 207, 255, .38);
+}
+
+.login-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    margin: 10px 0;
+    padding: 0 14px;
+    border: 1px solid rgba(232, 185, 95, .62);
+    border-radius: 9px;
+    background: rgba(2, 8, 12, .86);
+    color: #fff0cc;
+    box-shadow: inset 0 0 12px rgba(0, 190, 255, .045);
+}
+.login-input::placeholder { color: rgba(225, 218, 200, .72); }
+.login-input:focus {
+    border-color: #00CFFF;
+    box-shadow: 0 0 0 2px rgba(0, 207, 255, .12), 0 0 17px rgba(0, 207, 255, .24);
+    transform: none;
+}
+.login-btn {
+    height: 46px;
+    margin-top: 15px;
+    border: 1px solid #E8B95F;
+    border-radius: 9px;
+    background: linear-gradient(100deg, rgba(112, 75, 22, .88), rgba(6, 48, 59, .96));
+    color: #fff1cc;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    box-shadow: 0 0 14px rgba(232, 185, 95, .14), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.login-btn:hover {
+    border-color: #00CFFF;
+    box-shadow: 0 0 20px rgba(0, 207, 255, .28), 0 0 18px rgba(232, 185, 95, .18);
+    transform: translateY(-2px);
+}
+.error-text { color: #ff777f; }
+
+@media screen and (max-width: 768px) {
+    .login-box {
+        width: calc(100% - 30px);
+        padding: 30px 24px 25px;
+    }
+    .login-title { font-size: 25px; letter-spacing: 1.4px; }
+}
