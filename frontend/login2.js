@@ -120,8 +120,8 @@ window.toggleLoginPassword = function () {
 
     // Force readable text when shown; restore transparent text for red-ball masking.
     if (isHidden) {
-        input.style.setProperty("color", "#ffffff", "important");
-        input.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+        input.style.setProperty("color", "#F3CD78", "important");
+        input.style.setProperty("-webkit-text-fill-color", "#F3CD78", "important");
         input.style.setProperty("caret-color", "#f3cd78", "important");
     } else {
         input.style.removeProperty("color");
