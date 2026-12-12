@@ -28,9 +28,13 @@
 
         <input type="text" id="loginUserId" class="login-input" placeholder="Enter User ID">
 
-        <input type="password" id="loginPassword" class="login-input" placeholder="Enter Password">
+        <div class="login-password-field">
+            <span class="password-ball-icon" aria-hidden="true">🔴</span>
+            <input type="password" id="loginPassword" class="login-input" placeholder="Enter Password" autocomplete="current-password">
+            <button type="button" class="login-password-toggle" onclick="toggleLoginPassword()" aria-label="Show password" title="Show password">👁️</button>
+        </div>
 
-        <button class="login-btn" onclick="loginUser()">Login</button>
+        <button class="login-btn" onclick="loginUser()">🎱 Login</button>
 
 
         <p id="errorMsg" class="error-text"></p>
