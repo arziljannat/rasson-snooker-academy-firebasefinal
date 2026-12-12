@@ -452,3 +452,34 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
 @media screen and (max-width: 768px) {
     .login-password-field { grid-column: 1; }
 }
+
+
+/* Red snooker balls replace password dots while password is hidden. */
+.login-password-field .login-input[type="password"]:not(:placeholder-shown) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    caret-color: #f3cd78;
+}
+.password-ball-mask {
+    display: none;
+    position: absolute;
+    left: 43px;
+    right: 53px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    color: #ef343d;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 1px;
+    filter: drop-shadow(0 0 4px rgba(255, 35, 45, .58));
+}
+.password-ball-mask.visible { display: block; }
+.login-password-field .login-input[type="text"] {
+    color: #fff0cc !important;
+    -webkit-text-fill-color: #fff0cc !important;
+}
