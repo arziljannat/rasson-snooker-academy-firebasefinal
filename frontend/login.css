@@ -483,3 +483,26 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
     color: #fff0cc !important;
     -webkit-text-fill-color: #fff0cc !important;
 }
+
+
+/* Compact login fields: sized neatly to their text, centered in the panel. */
+.login-box > #branchCode,
+.login-box > #loginUserId {
+    width: min(100%, 210px);
+    justify-self: center;
+}
+.login-box > .login-password-field {
+    width: min(100%, 230px);
+    justify-self: center;
+}
+.login-password-field .login-input {
+    width: 100%;
+}
+@media screen and (max-width: 768px) {
+    .login-box > #branchCode,
+    .login-box > #loginUserId,
+    .login-box > .login-password-field {
+        width: min(100%, 280px);
+        justify-self: center;
+    }
+}
