@@ -116,6 +116,19 @@ window.toggleLoginPassword = function () {
     if (!input || !button) return;
     const isHidden = input.type === "password";
     input.type = isHidden ? "text" : "password";
+    input.classList.toggle("password-visible", isHidden);
+
+    // Force readable text when shown; restore transparent text for red-ball masking.
+    if (isHidden) {
+        input.style.setProperty("color", "#ffffff", "important");
+        input.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+        input.style.setProperty("caret-color", "#f3cd78", "important");
+    } else {
+        input.style.removeProperty("color");
+        input.style.removeProperty("-webkit-text-fill-color");
+        input.style.setProperty("caret-color", "#f3cd78", "important");
+    }
+
     button.textContent = isHidden ? "🙈" : "👁️";
     button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
     button.title = isHidden ? "Hide password" : "Show password";
