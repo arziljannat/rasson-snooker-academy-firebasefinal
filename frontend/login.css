@@ -506,3 +506,21 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
         justify-self: center;
     }
 }
+
+
+/* Center login fields and their entered/placeholder text. */
+.login-box > #branchCode,
+.login-box > #loginUserId,
+.login-password-field .login-input {
+    text-align: center;
+}
+.login-box > #branchCode::placeholder,
+.login-box > #loginUserId::placeholder,
+.login-password-field .login-input::placeholder {
+    text-align: center;
+}
+.password-ball-mask {
+    left: 43px;
+    right: 53px;
+    text-align: center;
+}
