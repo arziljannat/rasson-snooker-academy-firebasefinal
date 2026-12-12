@@ -92,7 +92,24 @@ const branchInput = document.getElementById("branchCode").value.trim().toLowerCa
 };
 
 
-// Login password visibility toggle (same eye behavior as Users page).
+// Display one red snooker ball for each password character while hidden.
+function refreshLoginPasswordMask() {
+    const input = document.getElementById("loginPassword");
+    const mask = document.querySelector(".password-ball-mask");
+    if (!input || !mask) return;
+    mask.textContent = input.type === "password"
+        ? Array.from(input.value).map(() => "🔴").join(" ")
+        : "";
+    mask.classList.toggle("visible", input.type === "password" && input.value.length > 0);
+}
+
+const loginPasswordInput = document.getElementById("loginPassword");
+if (loginPasswordInput) {
+    loginPasswordInput.addEventListener("input", refreshLoginPasswordMask);
+    loginPasswordInput.addEventListener("change", refreshLoginPasswordMask);
+}
+
+// Eye button toggles between red-ball masking and the real password.
 window.toggleLoginPassword = function () {
     const input = document.getElementById("loginPassword");
     const button = document.querySelector(".login-password-toggle");
@@ -102,4 +119,6 @@ window.toggleLoginPassword = function () {
     button.textContent = isHidden ? "🙈" : "👁️";
     button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
     button.title = isHidden ? "Hide password" : "Show password";
+    refreshLoginPasswordMask();
+    input.focus();
 };
