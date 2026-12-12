@@ -379,3 +379,27 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]):not(.material-icon
     .login-btn,
     .error-text { grid-column: 1; }
 }
+
+
+/* =========================================
+   CLEAR MIRROR GLASS LOGIN PANEL
+   Background artwork remains visible through
+   the panel; layout and authentication untouched.
+========================================= */
+.login-box {
+    background: linear-gradient(
+        135deg,
+        rgba(5, 13, 18, .24),
+        rgba(3, 9, 13, .16) 48%,
+        rgba(4, 12, 17, .25)
+    ) !important;
+    backdrop-filter: blur(2px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(2px) saturate(125%) !important;
+    border: 1px solid rgba(232, 195, 112, .82);
+    box-shadow:
+        0 0 0 1px rgba(0, 207, 255, .18),
+        0 0 26px rgba(232, 185, 95, .16),
+        0 0 34px rgba(0, 190, 255, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        inset 0 -1px 0 rgba(0, 207, 255, .14);
+}
