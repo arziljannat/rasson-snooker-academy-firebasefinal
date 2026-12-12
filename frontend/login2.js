@@ -90,3 +90,16 @@ const branchInput = document.getElementById("branchCode").value.trim().toLowerCa
         alert("Login failed");
     }
 };
+
+
+// Login password visibility toggle (same eye behavior as Users page).
+window.toggleLoginPassword = function () {
+    const input = document.getElementById("loginPassword");
+    const button = document.querySelector(".login-password-toggle");
+    if (!input || !button) return;
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    button.textContent = isHidden ? "🙈" : "👁️";
+    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    button.title = isHidden ? "Hide password" : "Show password";
+};
