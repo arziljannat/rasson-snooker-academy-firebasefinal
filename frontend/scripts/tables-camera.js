@@ -1,1108 +1,258 @@
 /******************************************************
- * RASSON CAMERA SYSTEM
- * Rasson1 + Rasson4
- * ADMIN / SUPER ADMIN ONLY
- * Separate from Tables / Billing / Timer logic
+ * RASSON IMOU CAMERA SYSTEM
+ * Admin / Super Admin only
+ * Keeps camera cards beside their assigned tables/rooms.
+ * Independent from billing, timer and accounting logic.
  ******************************************************/
-
 (() => {
-
-    const CAMERA_CONFIG = {
-
-rasson1: [
-
-    {
-        id: "table12",
-        title: "TABLE 1 & 2 CAMERA",
-        path: "/table12/stream.m3u8"
-    },
-
-    {
-        id: "table34",
-        title: "TABLE 3 & 4 CAMERA",
-        path: "/table34/stream.m3u8"
-    },
-
-    {
-        id: "room1",
-        title: "ROOM 1 CAMERA",
-        path: "/room1/stream.m3u8"
-    },
-
-    {
-        id: "room2",
-        title: "ROOM 2 CAMERA",
-        path: "/room2/stream.m3u8"
-    }
-
-],
-
-        rasson4: [
-            {
-                id: "table1",
-                title: "TABLE 1 & 2 CAMERA",
-                path: "/table1/stream.m3u8"
-            },
-            {
-                id: "table345",
-                title: "TABLE 3 / 4 / 5 CAMERA",
-                path: "/table345/stream.m3u8"
-            },
-            {
-                id: "room1",
-                title: "ROOM 1 CAMERA",
-                path: "/room1/stream.m3u8"
-            },
-            {
-                id: "room2",
-                title: "ROOM 2 CAMERA",
-                path: "/room2/stream.m3u8"
-            },
-            {
-                id: "room3",
-                title: "ROOM 3 CAMERA",
-                path: "/room3/stream.m3u8"
-            }
-        ]
-
-    };
-
-
-    /*
-     * Har camera ka apna HLS instance
-     */
-    const hlsInstances = {};
-
-    /*
- * Har camera ka live watchdog timer
- */
-const cameraWatchdogs = {};
-
-
-    /*
-     * Multiple render calls ko control karne ke liye
-     */
-    let renderInProgress = false;
-
-
-    /******************************************************
-     * GET CURRENT BRANCH
-     ******************************************************/
-
-    function getCameraBranch() {
-
-        if (
-            typeof BRANCH !== "undefined" &&
-            BRANCH
-        ) {
-            return String(BRANCH)
-                .toLowerCase()
-                .trim();
-        }
-
-        return String(
-            sessionStorage.getItem("branch") || ""
-        )
-            .toLowerCase()
-            .trim();
-    }
-
-
-    /******************************************************
-     * ADMIN CHECK
-     ******************************************************/
-
-    function isCameraAdmin() {
-
-        const role = String(
-            sessionStorage.getItem("role") || ""
-        )
-            .toLowerCase()
-            .trim();
-
-        return (
-            role === "admin" ||
-            role === "super admin" ||
-            role === "superadmin"
-        );
-    }
-
-
-    /******************************************************
-     * CLEAN OLD HLS
-     ******************************************************/
-
-    function destroyCameraHls(cameraId) {
-
-        if (cameraWatchdogs[cameraId]) {
-
-    clearInterval(
-        cameraWatchdogs[cameraId]
-    );
-
-    delete cameraWatchdogs[cameraId];
-}
-
-        if (!hlsInstances[cameraId]) {
-            return;
-        }
-
-        try {
-
-            hlsInstances[cameraId].destroy();
-
-        }
-        catch (error) {
-
-            console.warn(
-                "📷 Camera HLS cleanup:",
-                cameraId,
-                error
-            );
-
-        }
-
-        delete hlsInstances[cameraId];
-    }
-
-
-    
-
-
-    /******************************************************
-     * GET FIREBASE CAMERA BASE URL
-     ******************************************************/
-
-     async function getCameraBaseUrl(branch) {
-    
-        /*
-         * RASSON 4
-         * Permanent Cloudflare Tunnel
-         * Firestore URL ki zarurat nahi
-         */
-        if (branch === "rasson4") {
-            return "https://rasson4.rassonsnookeracademy.dpdns.org";
-        }
-
-        if (branch === "rasson1") {
-        return "https://rasson1.rassonsnookeracademy.dpdns.org";
-        }
-
-        if (
-            !window.db ||
-            !window.fs ||
-            !window.fs.doc ||
-            !window.fs.getDoc
-        ) {
-            throw new Error(
-                "Firebase not ready"
-            );
-        }
-
-
-        const cameraDocRef =
-            window.fs.doc(
-                window.db,
-                "camera_config",
-                branch
-            );
-
-
-        const cameraSnapshot =
-            await window.fs.getDoc(
-                cameraDocRef
-            );
-
-
-        if (!cameraSnapshot.exists()) {
-
-            throw new Error(
-                "Camera config not found: " +
-                branch
-            );
-
-        }
-
-
-        const cameraData =
-            cameraSnapshot.data();
-
-
-        if (!cameraData.url) {
-
-            throw new Error(
-                "Camera URL missing: " +
-                branch
-            );
-
-        }
-
-
-        /*
-         * Last slash remove
-         */
-        return String(cameraData.url)
-            .replace(/\/+$/, "");
-    }
-
-
-    /******************************************************
-     * CREATE CAMERA CARD
-     ******************************************************/
-
-function createCameraCard(
-    camera,
-    streamUrl
-) {
-
-    const branch = getCameraBranch();
-
-    const cardId =
-        "cameraCard_" + camera.id;
-
-    // Duplicate protection
-    if (document.getElementById(cardId)) {
+  "use strict";
+
+  const IMOU_ASSET_ORIGIN = "https://rasson-central-monitor.vercel.app";
+  const IMOU_SDK_URL = IMOU_ASSET_ORIGIN + "/imou-player.js";
+  const IMOU_CSS_URL = IMOU_ASSET_ORIGIN + "/imou-player.css";
+
+  const CAMERA_CONFIG = {
+    rasson1: [
+      { number: 1, title: "RASSON 1 COUNTER", area: "tables", position: "first" },
+      { number: 2, title: "TABLE 1 & 2 CAMERA", area: "tables", afterTable: 2, className: "camera-table12" },
+      { number: 3, title: "TABLE 3 & 4 CAMERA", area: "tables", afterTable: 4 },
+      { number: 4, title: "ROOM 1 CAMERA", area: "rooms", afterRoom: 1, className: "camera-room" },
+      { number: 5, title: "ROOM 2 CAMERA", area: "rooms", afterRoom: 2, className: "camera-room" }
+    ],
+    rasson3: [
+      { number: 1, title: "RASSON 3 CAMERA 1", area: "tables", afterTable: 2 },
+      { number: 2, title: "RASSON 3 CAMERA 2", area: "tables", afterTable: 4 },
+      { number: 3, title: "RASSON 3 CAMERA 3", area: "tables", afterTable: 6 }
+    ],
+    rasson4: [
+      { number: 1, title: "TABLE 1 & 2 CAMERA", area: "tables", afterTable: 2, className: "camera-table12" },
+      { number: 2, title: "TABLE 3 / 4 / 5 CAMERA", area: "tables", afterTable: 5, className: "camera-table345" },
+      { number: 3, title: "ROOM 1 CAMERA", area: "rooms", afterRoom: 1, className: "camera-room" },
+      { number: 4, title: "ROOM 2 CAMERA", area: "rooms", afterRoom: 2, className: "camera-room" },
+      { number: 5, title: "ROOM 3 CAMERA", area: "rooms", afterRoom: 3, className: "camera-room" },
+      { number: 6, title: "RASSON 4 CAMERA 6", area: "tables", afterTable: 6 },
+      { number: 7, title: "RASSON 4 CAMERA 7", area: "tables", afterTable: 8 }
+    ]
+  };
+
+  const players = new Map();
+  let sdkPromise = null;
+  let observer = null;
+
+  function getBranch() {
+    return String(sessionStorage.getItem("branch") || "")
+      .toLowerCase().replace(/\s+/g, "").replace(/-/g, "");
+  }
+
+  function isCameraAdmin() {
+    const role = String(sessionStorage.getItem("role") || "")
+      .toLowerCase().trim().replace(/[_-]+/g, " ");
+    return ["admin", "super admin", "superadmin"].includes(role);
+  }
+
+  function ensureSdk() {
+    if (window.imouPlayer) return Promise.resolve();
+    if (sdkPromise) return sdkPromise;
+
+    sdkPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[data-rasson-imou-css="true"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = IMOU_CSS_URL;
+        link.dataset.rassonImouCss = "true";
+        document.head.appendChild(link);
+      }
+
+      const existing = document.querySelector('script[data-rasson-imou-sdk="true"]');
+      if (existing) {
+        if (window.imouPlayer) return resolve();
+        existing.addEventListener("load", resolve, { once: true });
+        existing.addEventListener("error", () => reject(new Error("Imou SDK load nahi hua.")), { once: true });
         return;
-    }
-
-
-    const videoId =
-        "cameraVideo_" + camera.id;
-
-    const fullscreenId =
-        "cameraFullscreen_" + camera.id;
-
-
-    const card =
-        document.createElement("div");
-
-    card.id = cardId;
-
-    card.className =
-        "rasson-camera-card";
-
-
-    card.innerHTML = `
-
-        <div class="rasson-camera-title">
-
-            <div>
-                <span
-                    class="camera-live-dot"
-                ></span>
-
-                ${camera.title}
-            </div>
-
-            <span
-                class="camera-live-text"
-            >
-                LIVE
-            </span>
-
-        </div>
-
-
-        <div
-            class="rasson-camera-video-wrap"
-            id="${fullscreenId}"
-        >
-
-            <video
-                id="${videoId}"
-                class="rasson-camera-video"
-                muted
-                autoplay
-                playsinline
-            ></video>
-
-            <div
-                class="camera-fullscreen-hint"
-            >
-                CLICK FOR FULL SCREEN
-            </div>
-
-        </div>
-    `;
-
-
-    /**************************************************
-     * RASSON 1
-     **************************************************/
-
-if (branch === "rasson1") {
-
-    const tablesGrid = document.getElementById("tablesGrid");
-    const roomsGrid = document.getElementById("roomsGrid");
-
-    // TABLE CAMERAS
-    if (
-        camera.id === "table12" ||
-        camera.id === "table34"
-    ) {
-
-        if (!tablesGrid) return;
-
-        const tableCards =
-            tablesGrid.querySelectorAll(".table-box");
-
-        if (camera.id === "table12") {
-
-            if (tableCards.length >= 2) {
-                tableCards[1].after(card);
-            } else {
-                tablesGrid.appendChild(card);
-            }
-
-        } else {
-
-            if (tableCards.length >= 4) {
-                tableCards[3].after(card);
-            } else {
-                tablesGrid.appendChild(card);
-            }
-
-        }
-
-    }
-
-    // ROOM CAMERAS
-    else if (
-        camera.id === "room1" ||
-        camera.id === "room2"
-    ) {
-
-        if (!roomsGrid) return;
-
-        card.classList.add("camera-room");
-
-        const roomCards =
-            roomsGrid.querySelectorAll(".table-box");
-
-        const roomNumber =
-            Number(camera.id.replace("room", ""));
-
-        const targetRoom =
-            roomCards[roomNumber - 1];
-
-        if (targetRoom) {
-            targetRoom.after(card);
-        } else {
-            roomsGrid.appendChild(card);
-        }
-
-    }
-
-}
-
-    /**************************************************
-     * RASSON 4 CAMERA MAPPING
-     **************************************************/
-
-    else if (branch === "rasson4") {
-
-        const tablesGrid =
-            document.getElementById(
-                "tablesGrid"
-            );
-
-        const roomsGrid =
-            document.getElementById(
-                "roomsGrid"
-            );
-
-
-        /*
-         * TABLE 1 + TABLE 2
-         * ke neeche
-         */
-        if (camera.id === "table1") {
-
-            if (!tablesGrid) return;
-
-            card.classList.add(
-                "camera-table12"
-            );
-
-            const tableCards =
-                tablesGrid.querySelectorAll(
-                    ".table-box"
-                );
-
-            if (tableCards.length >= 2) {
-
-                tableCards[1].after(card);
-
-            } else {
-
-                tablesGrid.appendChild(card);
-
-            }
-        }
-
-
-        /*
-         * TABLE 3 + TABLE 4 + TABLE 5
-         * ke neeche
-         */
-        else if (
-            camera.id === "table345"
-        ) {
-
-            if (!tablesGrid) return;
-
-            card.classList.add(
-                "camera-table345"
-            );
-
-            const tableCards =
-                tablesGrid.querySelectorAll(
-                    ".table-box"
-                );
-
-            if (tableCards.length >= 5) {
-
-                tableCards[4].after(card);
-
-            } else {
-
-                tablesGrid.appendChild(card);
-
-            }
-        }
-
-
-        /*
-         * ROOM 1 / ROOM 2 / ROOM 3
-         */
-        else if (
-            camera.id === "room1" ||
-            camera.id === "room2" ||
-            camera.id === "room3"
-        ) {
-
-            if (!roomsGrid) return;
-
-            card.classList.add(
-                "camera-room"
-            );
-
-            const roomNumber =
-                Number(
-                    camera.id.replace(
-                        "room",
-                        ""
-                    )
-                );
-
-            const roomCards =
-                roomsGrid.querySelectorAll(
-                    ".table-box"
-                );
-
-
-            const targetRoom =
-                roomCards[
-                    roomNumber - 1
-                ];
-
-
-            if (targetRoom) {
-
-                targetRoom.after(card);
-
-            } else {
-
-                roomsGrid.appendChild(card);
-
-            }
-        }
-
-    }
-
-
-    /*
-     * Camera start
-     */
-    startCamera(
-        camera.id,
-        videoId,
-        streamUrl
-    );
-
-
-    bindCameraFullscreen(
-        fullscreenId
-    );
-}
-
-    /******************************************************
-     * START CAMERA HLS
-     ******************************************************/
-
-    function startCamera(
-        cameraId,
-        videoId,
-        streamUrl
-    ) {
-
-        const video =
-            document.getElementById(
-                videoId
-            );
-
-
-        if (!video) {
-            return;
-        }
-
-
-        destroyCameraHls(cameraId);
-
-
-        /*
-         * Chrome / Edge
-         */
-        if (
-            window.Hls &&
-            Hls.isSupported()
-        ) {
-
-const hls =
-    new Hls({
-
-        // Mobile / external internet ke liye
-        // thora safe live buffer
-        liveSyncDurationCount: 5,
-        liveMaxLatencyDurationCount: 10,
-        
-        maxBufferLength: 20,
-        maxMaxBufferLength: 30,
-
-        maxLiveSyncPlaybackRate: 1.2,
-
-        backBufferLength: 5,
-
-        // Slow/mobile network par fragments ko
-        // jaldi fail na karo
-        fragLoadingTimeOut: 20000,
-        manifestLoadingTimeOut: 20000,
-
-        // Network retry
-        fragLoadingMaxRetry: 6,
-        manifestLoadingMaxRetry: 6,
-
-        enableWorker: true
-
+      }
+
+      const script = document.createElement("script");
+      script.src = IMOU_SDK_URL;
+      script.async = true;
+      script.dataset.rassonImouSdk = "true";
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Imou SDK load nahi hua. Central Monitor deployment check karein."));
+      document.head.appendChild(script);
+    }).catch(error => {
+      sdkPromise = null;
+      throw error;
     });
 
-            hlsInstances[cameraId] = hls;
+    return sdkPromise;
+  }
 
+  function setStatus(card, message, live = false) {
+    const status = card.querySelector(".imou-camera-status-text");
+    const liveText = card.querySelector(".camera-live-text");
+    const dot = card.querySelector(".camera-live-dot");
+    if (status) status.textContent = message;
+    if (liveText) liveText.textContent = live ? "LIVE" : "CONNECTING";
+    if (dot) dot.classList.toggle("is-live", live);
+    const overlay = card.querySelector(".imou-camera-overlay");
+    if (overlay) {
+      if (live) overlay.remove();
+      else {
+        const small = overlay.querySelector("small");
+        if (small) small.textContent = message;
+      }
+    }
+  }
 
-            hls.loadSource(
-                streamUrl
-            );
+  function makeCard(branch, camera) {
+    const card = document.createElement("div");
+    card.id = `imou-camera-${branch}-${camera.number}`;
+    card.className = "rasson-camera-card imou-camera-card";
+    if (camera.className) card.classList.add(camera.className);
 
+    const mountId = `imou-player-${branch}-${camera.number}`;
+    card.innerHTML = `
+      <div class="rasson-camera-title">
+        <div><span class="camera-live-dot"></span>${camera.title}</div>
+        <span class="camera-live-text">CONNECTING</span>
+      </div>
+      <div class="rasson-camera-video-wrap imou-camera-video-wrap" id="imou-wrap-${branch}-${camera.number}">
+        <div class="imou-camera-mount" id="${mountId}"></div>
+        <div class="imou-camera-overlay"><span class="imou-camera-spinner"></span><small>Imou se connection ho raha hai...</small></div>
+        <button class="imou-camera-zoom" type="button" aria-label="Fullscreen camera">⛶ FULL SCREEN</button>
+      </div>
+      <div class="imou-camera-status"><span class="imou-camera-status-text">Authorizing camera...</span><span>IMOU</span></div>
+    `;
 
-            hls.attachMedia(
-                video
-            );
+    const zoom = card.querySelector(".imou-camera-zoom");
+    zoom.addEventListener("click", () => {
+      const wrap = card.querySelector(".imou-camera-video-wrap");
+      if (wrap && wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(() => setStatus(card, "Fullscreen is not available in this browser."));
+      }
+    });
 
+    return card;
+  }
 
-        hls.on(
-            Hls.Events.MANIFEST_PARSED,
-            () => {
-        
-                /*
-                 * Start hamesha latest available
-                 * live edge ke qareeb se.
-                 */
-                if (
-                    video.seekable &&
-                    video.seekable.length > 0
-                ) {
-        
-                    const liveEdge =
-                        video.seekable.end(
-                            video.seekable.length - 1
-                        );
-        
-                    if (Number.isFinite(liveEdge)) {
-        
-                        video.currentTime =
-                            Math.max(
-                                0,
-                                liveEdge - 1
-                            );
-                    }
-                }
-        
-        
-                video
-                    .play()
-                    .catch(() => {});
-        
-            }
-        );
+  function placeCard(branch, camera, card) {
+    const grid = document.getElementById(camera.area === "rooms" ? "roomsGrid" : "tablesGrid");
+    if (!grid) return false;
 
+    if (camera.position === "first") {
+      const firstTable = grid.querySelector(".table-box");
+      if (firstTable) grid.insertBefore(card, firstTable);
+      else grid.appendChild(card);
+      return true;
+    }
 
+    const selector = ".table-box";
+    const cards = grid.querySelectorAll(selector);
+    const targetIndex = camera.area === "rooms" ? camera.afterRoom : camera.afterTable;
 
-        /*
- * LIVE EDGE WATCHDOG
- *
- * Agar browser kisi wajah se live stream se
- * bohat peeche chala jaye to automatically
- * latest edge par jump kare.
- */
-cameraWatchdogs[cameraId] =
-    setInterval(
-        () => {
+    if (targetIndex && cards.length >= targetIndex) {
+      cards[targetIndex - 1].after(card);
+    } else {
+      grid.appendChild(card);
+    }
+    return true;
+  }
 
-            if (
-                !video ||
-                !video.seekable ||
-                video.seekable.length === 0
-            ) {
-                return;
-            }
+  async function startCamera(branch, camera, card) {
+    try {
+      setStatus(card, "Imou token hasil kiya ja raha hai...");
+      const branchId = branch.replace("rasson", "rasson-");
+      const response = await fetch(
+        `/api/imou/kit-token?branchId=${encodeURIComponent(branchId)}&cameraNumber=${camera.number}`,
+        { method: "GET", cache: "no-store", credentials: "same-origin" }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Camera API error (${response.status})`);
 
+      await ensureSdk();
+      if (!card.isConnected) return;
+      const ImouPlayer = window.imouPlayer;
+      const mount = card.querySelector(".imou-camera-mount");
+      if (!ImouPlayer || !mount) throw new Error("Imou player initialize nahi ho saka.");
+      if (!ImouPlayer.setAssetVersion("1")) throw new Error("Imou video assets configure nahi huay.");
 
-            const liveEdge =
-                video.seekable.end(
-                    video.seekable.length - 1
-                );
-
-
-            const delay =
-                liveEdge -
-                video.currentTime;
-
-
-            /*
-             * 6 seconds se zyada peeche
-             * hone nahi dena.
-             */
-            if (
-                Number.isFinite(delay) &&
-                delay > 6
-            ) {
-
-                console.warn(
-                    "📷 Camera behind live edge:",
-                    cameraId,
-                    delay.toFixed(1),
-                    "seconds"
-                );
-
-
-                video.currentTime =
-                    Math.max(
-                        0,
-                        liveEdge - 1
-                    );
-            }
-
+      const width = Math.max(320, Math.floor(mount.clientWidth || 640));
+      const height = 343;
+      const player = new ImouPlayer({
+        id: mount.id,
+        WasmLibPath: IMOU_ASSET_ORIGIN + "/",
+        width,
+        height,
+        deviceId: data.deviceId,
+        channelId: data.channelId,
+        token: data.token,
+        type: Number(data.type || 1),
+        streamId: Number(data.streamId || 1),
+        domain: "https://openapi-sg.easy4ip.com",
+        controls: true,
+        autoplay: true,
+        muted: true,
+        threadMode: "singleThread",
+        handleCallBack: event => {
+          if (event && event.type === "playStart") setStatus(card, "Live video connected", true);
         },
-        3000
-    );
-            
-
-
-            
-
-            hls.on(
-                Hls.Events.ERROR,
-                (event, data) => {
-
-                    console.warn(
-                        "📷 Camera HLS:",
-                        cameraId,
-                        data
-                    );
-
-
-/*
- * NON-FATAL STALL RECOVERY
- *
- * Camera low-buffer ki wajah se ruk jaye
- * to refresh ki zarurat na pade.
- */
-if (!data.fatal) {
-
-    /*
-     * Small buffer stalls ko HLS.js
-     * khud recover karne do.
-     *
-     * Har stall par seek karne se
-     * 1-2 second repeat/jump hota tha.
-     */
-    if (
-        data.details ===
-        Hls.ErrorDetails.BUFFER_STALLED_ERROR
-    ) {
-
-        video
-            .play()
-            .catch(() => {});
-
+        handleError: event => {
+          setStatus(card, (event && event.errMsg) || `Imou player error ${(event && event.errCode) || ""}`);
+        }
+      });
+      players.set(card.id, player);
+      setStatus(card, "Camera authorized · live video start ho rahi hai...");
+    } catch (error) {
+      if (card.isConnected) setStatus(card, error instanceof Error ? error.message : "Camera start nahi ho saka.");
+      console.warn("[Rasson Imou]", branch, camera.number, error);
     }
+  }
 
-    return;
-}
+  function renderCameras() {
+    if (!isCameraAdmin()) return;
+    const branch = getBranch();
+    const cameras = CAMERA_CONFIG[branch];
+    if (!cameras) return;
 
-                    switch (data.type) {
+    cameras.forEach(camera => {
+      const id = `imou-camera-${branch}-${camera.number}`;
+      if (document.getElementById(id)) return;
+      const card = makeCard(branch, camera);
+      if (!placeCard(branch, camera, card)) return;
+      void startCamera(branch, camera, card);
+    });
+  }
 
-                        case Hls.ErrorTypes.NETWORK_ERROR:
-
-                            console.log(
-                                "📷 Network retry:",
-                                cameraId
-                            );
-
-                            hls.startLoad();
-
-                            break;
-
-
-                        case Hls.ErrorTypes.MEDIA_ERROR:
-
-                            console.log(
-                                "📷 Media recovery:",
-                                cameraId
-                            );
-
-                            hls.recoverMediaError();
-
-                            break;
-
-
-                        default:
-
-                            console.log(
-                                "📷 Camera restart:",
-                                cameraId
-                            );
-
-
-                            destroyCameraHls(
-                                cameraId
-                            );
-
-
-                            setTimeout(
-                                () => {
-
-                                    startCamera(
-                                        cameraId,
-                                        videoId,
-                                        streamUrl
-                                    );
-
-                                },
-                                3000
-                            );
-
-                            break;
-                    }
-
-                }
-            );
-
-        }
-
-
-        /*
-         * Safari native HLS
-         */
-        else if (
-            video.canPlayType(
-                "application/vnd.apple.mpegurl"
-            )
-        ) {
-
-            video.src = streamUrl;
-
-            video
-                .play()
-                .catch(() => {});
-
-        }
-
-
-        else {
-
-            console.error(
-                "❌ HLS playback not supported:",
-                cameraId
-            );
-
-        }
+  function cleanupRemovedPlayers() {
+    for (const [cardId, player] of players.entries()) {
+      if (document.getElementById(cardId)) continue;
+      try { player.destroy(); } catch (error) { console.warn("Imou player cleanup", error); }
+      players.delete(cardId);
     }
-
-
-    /******************************************************
-     * FULLSCREEN
-     ******************************************************/
-
-    function bindCameraFullscreen(
-        fullscreenId
-    ) {
-
-        const wrapper =
-            document.getElementById(
-                fullscreenId
-            );
-
-
-        if (!wrapper) {
-            return;
-        }
-
-
-        wrapper.addEventListener(
-            "click",
-            async () => {
-
-                try {
-
-                    if (
-                        document.fullscreenElement
-                    ) {
-
-                        await document
-                            .exitFullscreen();
-
-                        return;
-                    }
-
-
-                    if (
-                        wrapper.requestFullscreen
-                    ) {
-
-                        await wrapper
-                            .requestFullscreen();
-
-                    }
-
-                    else if (
-                        wrapper.webkitRequestFullscreen
-                    ) {
-
-                        wrapper
-                            .webkitRequestFullscreen();
-
-                    }
-
-                }
-                catch (error) {
-
-                    console.error(
-                        "Camera fullscreen error:",
-                        error
-                    );
-
-                }
-
-            }
-        );
-    }
-
-
-    /******************************************************
-     * RENDER CAMERAS
-     ******************************************************/
-
-    async function renderCameras() {
-
-        /*
-         * Prevent overlapping async renders
-         */
-        if (renderInProgress) {
-            return;
-        }
-
-
-        renderInProgress = true;
-
-
-        try {
-
-            const branch =
-                getCameraBranch();
-
-
-            /*
-             * Admin only
-             */
-            if (!isCameraAdmin()) {
-                return;
-            }
-
-
-            /*
-             * Sirf configured branches
-             */
-            const cameras =
-                CAMERA_CONFIG[branch];
-
-
-            if (
-                !cameras ||
-                !cameras.length
-            ) {
-                return;
-            }
-
-
-            const tablesGrid =
-                document.getElementById(
-                    "tablesGrid"
-                );
-
-
-            if (!tablesGrid) {
-                return;
-            }
-
-
-            /*
-             * Firestore se branch ka
-             * current Cloudflare URL
-             */
-            const baseUrl =
-                await getCameraBaseUrl(
-                    branch
-                );
-
-
-            console.log(
-                "📷 Camera Base URL:",
-                branch,
-                baseUrl
-            );
-
-
-            /*
-             * Branch ke saare cameras
-             */
-            cameras.forEach(
-                camera => {
-
-                    const streamUrl =
-                        baseUrl +
-                        camera.path;
-
-
-                    console.log(
-                        "📷 Camera Stream:",
-                        camera.id,
-                        streamUrl
-                    );
-
-
-                    createCameraCard(
-                        camera,
-                        streamUrl
-                    );
-
-                }
-            );
-
-        }
-        catch (error) {
-
-            console.error(
-                "❌ Camera render failed:",
-                error
-            );
-
-        }
-        finally {
-
-            renderInProgress = false;
-
-        }
-    }
-
-
-    /******************************************************
-     * WATCH TABLES.JS RENDER
-     ******************************************************/
-
-/******************************************************
- * WATCH TABLES.JS RENDER - STABLE FINAL
- ******************************************************/
-
-function watchTablesRender() {
-
-    const container =
-        document.getElementById(
-            "tablesContainer"
-        );
-
-    if (!container) {
-
-        setTimeout(
-            watchTablesRender,
-            500
-        );
-
-        return;
-    }
-
-
-    const observer =
-        new MutationObserver(
-            () => {
-
-                clearTimeout(
-                    window
-                        ._cameraRenderTimer
-                );
-
-
-                window._cameraRenderTimer =
-                    setTimeout(
-                        () => {
-
-                            renderCameras();
-
-                        },
-                        150
-                    );
-
-            }
-        );
-
-
-    observer.observe(
-        container,
-        {
-            childList: true,
-            subtree: true
-        }
-    );
-
-
-    /*
-     * Initial render
-     */
+  }
+
+  function init() {
+    if (!isCameraAdmin()) return;
+    const container = document.getElementById("tablesContainer");
+    if (!container) return;
     renderCameras();
-}
+    observer = new MutationObserver(() => {
+      renderCameras();
+      cleanupRemovedPlayers();
+    });
+    observer.observe(container, { childList: true, subtree: true });
+  }
 
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 
-    /******************************************************
-     * PAGE LOAD
-     ******************************************************/
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        () => {
-
-            watchTablesRender();
-
-        }
-    );
-
+  window.addEventListener("beforeunload", () => {
+    if (observer) observer.disconnect();
+    for (const player of players.values()) {
+      try { player.destroy(); } catch (_) {}
+    }
+    players.clear();
+  });
 })();
