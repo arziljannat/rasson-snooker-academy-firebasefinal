@@ -399,3 +399,81 @@
     }
 
 }
+
+
+/* IMOU player card additions — retain the original Rasson camera card design. */
+.imou-camera-card { position: relative; }
+.imou-camera-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.imou-camera-mount > div,
+.imou-camera-mount canvas,
+.imou-camera-mount video {
+  max-width: 100%;
+}
+.imou-camera-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+  background: rgba(0,0,0,.78);
+  color: #d8e4ee;
+  text-align: center;
+  font-size: 11px;
+  pointer-events: none;
+}
+.imou-camera-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(255,255,255,.22);
+  border-top-color: #00ffd5;
+  border-radius: 50%;
+  animation: rassonImouSpin .8s linear infinite;
+}
+@keyframes rassonImouSpin { to { transform: rotate(360deg); } }
+.imou-camera-zoom {
+  position: absolute;
+  z-index: 8;
+  top: 8px;
+  right: 8px;
+  padding: 6px 9px;
+  border: 1px solid rgba(0,255,213,.65);
+  border-radius: 6px;
+  background: rgba(0,0,0,.78);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.imou-camera-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 27px;
+  padding: 5px 10px;
+  color: #9db3bd;
+  font-size: 10px;
+}
+.imou-camera-status > span:last-child { color: #00ffd5; font-weight: 800; letter-spacing: 1px; }
+.camera-live-dot.is-live {
+  background: #16e58a;
+  box-shadow: 0 0 5px #16e58a, 0 0 10px rgba(22,229,138,.7);
+}
+.imou-camera-video-wrap:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
+.imou-camera-video-wrap:fullscreen .imou-camera-mount { height: 100%; }
