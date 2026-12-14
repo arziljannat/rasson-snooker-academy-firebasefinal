@@ -19,17 +19,15 @@
       { number: 5, title: "ROOM 2 CAMERA", area: "rooms", afterRoom: 2, className: "camera-room" }
     ],
     rasson3: [
-      { number: 2, title: "RASSON 3 CAMERA 2", area: "tables", afterTable: 4 },
-      { number: 3, title: "RASSON 3 CAMERA 3", area: "tables", afterTable: 6 }
+      { number: 2, title: "HALL CAMERA · TABLE 1–4", area: "tables", afterTable: 4 },
+      { number: 3, title: "ROOM CAMERA · TABLE 5–6", area: "tables", afterTable: 6 }
     ],
     rasson4: [
-      { number: 1, title: "TABLE 1 & 2 CAMERA", area: "tables", afterTable: 2, className: "camera-table12" },
+      { number: 1, title: "R4 COUNTER · TABLE 1 & 2 CAMERA", area: "tables", afterTable: 2, className: "camera-table12" },
       { number: 2, title: "TABLE 3 / 4 / 5 CAMERA", area: "tables", afterTable: 5, className: "camera-table345" },
       { number: 3, title: "ROOM 1 CAMERA", area: "rooms", afterRoom: 1, className: "camera-room" },
       { number: 4, title: "ROOM 2 CAMERA", area: "rooms", afterRoom: 2, className: "camera-room" },
-      { number: 5, title: "ROOM 3 CAMERA", area: "rooms", afterRoom: 3, className: "camera-room" },
-      { number: 6, title: "RASSON 4 CAMERA 6", area: "tables", afterTable: 6 },
-      { number: 7, title: "RASSON 4 CAMERA 7", area: "tables", afterTable: 8 }
+      { number: 5, title: "ROOM 3 CAMERA", area: "rooms", afterRoom: 3, className: "camera-room" }
     ]
   };
 
@@ -136,15 +134,7 @@
     const grid = document.getElementById(camera.area === "rooms" ? "roomsGrid" : "tablesGrid");
     if (!grid) return false;
 
-    if (camera.position === "first") {
-      const firstTable = grid.querySelector(".table-box");
-      if (firstTable) grid.insertBefore(card, firstTable);
-      else grid.appendChild(card);
-      return true;
-    }
-
-    const selector = ".table-box";
-    const cards = grid.querySelectorAll(selector);
+    const cards = grid.querySelectorAll(".table-box");
     const targetIndex = camera.area === "rooms" ? camera.afterRoom : camera.afterTable;
 
     if (targetIndex && cards.length >= targetIndex) {
