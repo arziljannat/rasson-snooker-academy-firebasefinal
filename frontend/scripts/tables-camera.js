@@ -13,14 +13,12 @@
 
   const CAMERA_CONFIG = {
     rasson1: [
-      { number: 1, title: "RASSON 1 COUNTER", area: "tables", position: "first" },
       { number: 2, title: "TABLE 1 & 2 CAMERA", area: "tables", afterTable: 2, className: "camera-table12" },
       { number: 3, title: "TABLE 3 & 4 CAMERA", area: "tables", afterTable: 4 },
       { number: 4, title: "ROOM 1 CAMERA", area: "rooms", afterRoom: 1, className: "camera-room" },
       { number: 5, title: "ROOM 2 CAMERA", area: "rooms", afterRoom: 2, className: "camera-room" }
     ],
     rasson3: [
-      { number: 1, title: "RASSON 3 CAMERA 1", area: "tables", afterTable: 2 },
       { number: 2, title: "RASSON 3 CAMERA 2", area: "tables", afterTable: 4 },
       { number: 3, title: "RASSON 3 CAMERA 3", area: "tables", afterTable: 6 }
     ],
