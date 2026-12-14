@@ -7,6 +7,15 @@
 (() => {
   "use strict";
 
+  // TEMPORARY SWITCH: keep Imou disabled until resource pricing/quota is confirmed.
+  // Set to true later to restore camera playback.
+  const IMOU_ENABLED = false;
+
+  if (!IMOU_ENABLED) {
+    console.info("[Rasson Imou] Temporarily disabled; main monitor remains available.");
+    return;
+  }
+
   const IMOU_ASSET_ORIGIN = "https://rasson-central-monitor.vercel.app";
   const IMOU_SDK_URL = IMOU_ASSET_ORIGIN + "/imou-player.js";
   const IMOU_CSS_URL = IMOU_ASSET_ORIGIN + "/imou-player.css";
