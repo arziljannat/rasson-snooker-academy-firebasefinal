@@ -10,6 +10,8 @@
   const IMOU_ASSET_ORIGIN = "https://rasson-central-monitor.vercel.app";
   const IMOU_SDK_URL = IMOU_ASSET_ORIGIN + "/imou-player.js";
   const IMOU_CSS_URL = IMOU_ASSET_ORIGIN + "/imou-player.css";
+  // Serve Worker/Wasm assets through this app origin; browsers block cross-origin Workers.
+  const IMOU_WASM_BASE = "/api/imou/assets/";
 
   const CAMERA_CONFIG = {
     rasson1: [
@@ -167,7 +169,7 @@
       const height = 343;
       const player = new ImouPlayer({
         id: mount.id,
-        WasmLibPath: IMOU_ASSET_ORIGIN + "/",
+        WasmLibPath: IMOU_WASM_BASE,
         width,
         height,
         deviceId: data.deviceId,
