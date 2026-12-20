@@ -12899,3 +12899,89 @@ and (max-width: 900px) {
 .game-section .second-row button[id^="shiftBtn-"]::before {
     flex: 0 0 auto !important;
 }
+
+
+/* ============================================================
+   MAIN TABLE CONTROLS — MATCHING MONTE CARLO / TWO-CORNER STYLE
+   Visual-only: button IDs, labels, handlers and shift logic untouched.
+============================================================ */
+
+/* Page-top controls: Add Table, Shift 1/2 Close, Day Close,
+   Day History and Table History. */
+.page-top-area > button#addTableBtn,
+.page-top-area > button#shiftCloseBtn,
+.page-top-area > button#dayHistoryBtn,
+.page-top-area > button#tableHistoryBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    border-radius: 10px 0 10px 0 !important;
+    font-family: 'MonteCarlo', cursive !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    padding: 8px 13px !important;
+    vertical-align: middle !important;
+}
+
+/* Table card actions: Check In, Check Out and View Bill.
+   Keep the existing button width/layout, but contain every glyph. */
+.table-actions .big-btn-row > button.big-btn,
+.table-actions .dual-btn-row > button.big-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: 10px 0 10px 0 !important;
+    font-family: 'MonteCarlo', cursive !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    padding: 8px 10px !important;
+}
+
+/* Prevent any existing icon/pseudo-icon from pushing outside the border. */
+.page-top-area > button#addTableBtn::before,
+.page-top-area > button#shiftCloseBtn::before,
+.page-top-area > button#dayHistoryBtn::before,
+.page-top-area > button#tableHistoryBtn::before,
+.table-actions .big-btn-row > button.big-btn::before,
+.table-actions .dual-btn-row > button.big-btn::before,
+.table-actions .big-btn-row > button.big-btn::after,
+.table-actions .dual-btn-row > button.big-btn::after {
+    flex: 0 0 auto !important;
+    max-width: 1.2em !important;
+}
+
+/* Keep the top controls neat when the available width gets tight. */
+@media (max-width: 700px) {
+    .page-top-area > button#addTableBtn,
+    .page-top-area > button#shiftCloseBtn,
+    .page-top-area > button#dayHistoryBtn,
+    .page-top-area > button#tableHistoryBtn {
+        font-size: 15px !important;
+        padding: 7px 8px !important;
+        margin: 3px 2px !important;
+    }
+
+    .table-actions .big-btn-row > button.big-btn,
+    .table-actions .dual-btn-row > button.big-btn {
+        font-size: 16px !important;
+        padding: 7px 6px !important;
+    }
+}
