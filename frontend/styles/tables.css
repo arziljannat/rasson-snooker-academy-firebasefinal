@@ -12710,48 +12710,60 @@ and (max-width: 900px) {
 
 
 /* ============================================================
-   REAL RASSON SNOOKER ACADEMY CUE UNDERLINES
-   Transparent cue only — remove inherited heading capsule styling.
-   Decorative only; no app logic changed.
+   CUE UNDERLINE — TRANSPARENT, WIDER, NO HEADING CAPSULE
 ============================================================ */
+.game-section .game-section-title,
 .game-section-title {
     position: relative !important;
     display: table !important;
     width: fit-content !important;
-    max-width: 100%;
-    margin: 0 auto 30px !important;
-    padding: 0 0 48px !important;
+    max-width: 100% !important;
+    margin: 0 auto 38px !important;
+    padding: 0 0 58px !important;
     background: transparent !important;
     border: 0 !important;
+    border-width: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     outline: 0 !important;
     overflow: visible !important;
 }
 
+.game-section .game-section-title::after,
 .game-section-title::after {
     content: "" !important;
     position: absolute !important;
+    display: block !important;
     left: 50% !important;
-    bottom: -3px !important;
-    width: clamp(210px, 27vw, 310px) !important;
-    height: 48px !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: clamp(300px, 38vw, 440px) !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
     transform: translateX(-50%) !important;
+    background-color: transparent !important;
     background-image: url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
-    filter: drop-shadow(0 2px 5px rgba(218, 169, 73, .48)) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 2px 5px rgba(218, 169, 73, .42)) !important;
     pointer-events: none !important;
 }
 
 @media (max-width: 600px) {
+    .game-section .game-section-title,
     .game-section-title {
-        margin-bottom: 24px !important;
-        padding-bottom: 40px !important;
+        margin-bottom: 28px !important;
+        padding-bottom: 46px !important;
     }
+    .game-section .game-section-title::after,
     .game-section-title::after {
-        width: 220px !important;
-        height: 40px !important;
+        width: min(88vw, 340px) !important;
+        height: 44px !important;
     }
 }
