@@ -16,12 +16,13 @@
     z-index: 1;
     left: 50%;
     top: 49%;
-    width: 164px;
-    height: 132px;
+    width: 94%;
+    max-width: 292px;
+    height: 184px;
     transform: translate(-50%, -50%);
     pointer-events: none;
     user-select: none;
-    opacity: .78;
+    opacity: .94;
 }
 #tablesContainer .snooker-ball-orbit {
     position: absolute;
@@ -32,11 +33,11 @@
 }
 #tablesContainer .snooker-float-ball {
     position: absolute;
-    width: 66px;
-    height: 66px;
+    width: 104px;
+    height: 104px;
     object-fit: contain;
     opacity: 0;
-    filter: drop-shadow(0 0 9px rgba(255,255,255,.25));
+    filter: brightness(.72) contrast(1.18) saturate(1.22) drop-shadow(0 5px 12px rgba(0,0,0,.72)) drop-shadow(0 0 8px rgba(70,210,220,.22));
     animation: rassonBallCycle 40s linear infinite;
 }
 #tablesContainer .ball-white  { animation-delay: 0s; }
@@ -58,13 +59,13 @@
     box-shadow: 0 0 9px rgba(0,255,220,.22), inset 0 0 9px rgba(0,255,220,.13);
 }
 #tablesContainer .snooker-holo-ring-outer {
-    width: 148px;
-    height: 72px;
+    width: 248px;
+    height: 116px;
     animation: rassonHoloSpin 8s linear infinite;
 }
 #tablesContainer .snooker-holo-ring-inner {
-    width: 112px;
-    height: 54px;
+    width: 194px;
+    height: 90px;
     border-color: rgba(150,220,255,.55);
     box-shadow: 0 0 8px rgba(100,210,255,.2), inset 0 0 8px rgba(100,210,255,.12);
     animation: rassonHoloSpinReverse 6s linear infinite;
@@ -73,7 +74,7 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 104px;
+    width: 164px;
     height: 1px;
     transform: translate(-50%, -50%);
     background: linear-gradient(90deg, transparent, rgba(120,255,238,.8), transparent);
@@ -81,7 +82,7 @@
     animation: rassonHoloScan 2.8s ease-in-out infinite;
 }
 @keyframes rassonBallCycle {
-    0%, 11% { opacity: .92; transform: scale(1); }
+    0%, 11% { opacity: .98; transform: scale(1); }
     13%, 100% { opacity: 0; transform: scale(.82); }
 }
 @keyframes rassonBallHover {
@@ -98,7 +99,7 @@
 }
 @keyframes rassonHoloScan {
     0%, 100% { opacity: .2; width: 72px; }
-    50% { opacity: .95; width: 122px; }
+    50% { opacity: .95; width: 184px; }
 }
 @media (max-width: 600px) {
     #tablesContainer .snooker-ball-hologram {
