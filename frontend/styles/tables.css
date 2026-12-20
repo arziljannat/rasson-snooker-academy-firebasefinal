@@ -12710,25 +12710,28 @@ and (max-width: 900px) {
 
 
 /* ============================================================
-   CUE UNDERLINE — TRANSPARENT, WIDER, NO HEADING CAPSULE
+   RASSON CUE UNDERLINES — PAGE TITLE + TABLES / ROOMS / POOL
 ============================================================ */
+.tables-heading,
 .game-section .game-section-title,
 .game-section-title {
     position: relative !important;
     display: table !important;
     width: fit-content !important;
     max-width: 100% !important;
-    margin: 0 auto 38px !important;
-    padding: 0 0 58px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 42px !important;
+    padding: 0 0 60px !important;
     background: transparent !important;
     border: 0 !important;
-    border-width: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     outline: 0 !important;
     overflow: visible !important;
 }
 
+.tables-heading::after,
 .game-section .game-section-title::after,
 .game-section-title::after {
     content: "" !important;
@@ -12738,8 +12741,8 @@ and (max-width: 900px) {
     right: auto !important;
     top: auto !important;
     bottom: 0 !important;
-    width: clamp(300px, 38vw, 440px) !important;
-    height: 54px !important;
+    width: clamp(320px, 42vw, 480px) !important;
+    height: 56px !important;
     margin: 0 !important;
     padding: 0 !important;
     transform: translateX(-50%) !important;
@@ -12756,14 +12759,16 @@ and (max-width: 900px) {
 }
 
 @media (max-width: 600px) {
+    .tables-heading,
     .game-section .game-section-title,
     .game-section-title {
-        margin-bottom: 28px !important;
-        padding-bottom: 46px !important;
+        margin-bottom: 30px !important;
+        padding-bottom: 48px !important;
     }
+    .tables-heading::after,
     .game-section .game-section-title::after,
     .game-section-title::after {
-        width: min(88vw, 340px) !important;
+        width: min(90vw, 360px) !important;
         height: 44px !important;
     }
 }
