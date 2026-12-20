@@ -12710,65 +12710,96 @@ and (max-width: 900px) {
 
 
 /* ============================================================
-   RASSON CUE UNDERLINES — PAGE TITLE + TABLES / ROOMS / POOL
+   RASSON CUE UNDERLINES — PAGE TITLE + EACH TABLE / ROOM / POOL CARD
 ============================================================ */
-.tables-heading,
-.game-section .game-section-title,
-.game-section-title {
+
+/* Keep the page heading visible; cue is sized to this heading. */
+.tables-heading {
     position: relative !important;
     display: table !important;
     width: fit-content !important;
     max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-bottom: 42px !important;
-    padding: 0 0 60px !important;
-    background: transparent !important;
+    margin: 0 auto 34px !important;
+    padding: 0 0 48px !important;
+    color: #f3d28a !important;
+    -webkit-text-fill-color: #f3d28a !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: 0 0 10px rgba(232,185,95,.35) !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     outline: 0 !important;
-    overflow: visible !important;
 }
 
-.tables-heading::after,
-.game-section .game-section-title::after,
-.game-section-title::after {
+.tables-heading::after {
     content: "" !important;
     position: absolute !important;
     display: block !important;
     left: 50% !important;
     right: auto !important;
-    top: auto !important;
     bottom: 0 !important;
-    width: clamp(320px, 42vw, 480px) !important;
-    height: 56px !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    width: clamp(230px, 28vw, 340px) !important;
+    height: 42px !important;
     transform: translateX(-50%) !important;
-    background-color: transparent !important;
-    background-image: url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: contain !important;
+    background: transparent url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") center / contain no-repeat !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    filter: drop-shadow(0 2px 5px rgba(218, 169, 73, .42)) !important;
+    filter: drop-shadow(0 2px 4px rgba(218,169,73,.38)) !important;
+    pointer-events: none !important;
+}
+
+/* Individual cards: TABLE 1, ROOM 1, POOL, etc. */
+.game-section .table-title {
+    position: relative !important;
+    display: table !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto 20px !important;
+    padding: 0 0 36px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.game-section .table-title::after {
+    content: "" !important;
+    position: absolute !important;
+    display: block !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 0 !important;
+    width: clamp(155px, 17vw, 215px) !important;
+    height: 32px !important;
+    transform: translateX(-50%) !important;
+    background: transparent url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") center / contain no-repeat !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 1px 3px rgba(218,169,73,.34)) !important;
     pointer-events: none !important;
 }
 
 @media (max-width: 600px) {
-    .tables-heading,
-    .game-section .game-section-title,
-    .game-section-title {
-        margin-bottom: 30px !important;
-        padding-bottom: 48px !important;
+    .tables-heading {
+        margin-bottom: 28px !important;
+        padding-bottom: 42px !important;
+        font-size: 26px !important;
     }
-    .tables-heading::after,
-    .game-section .game-section-title::after,
-    .game-section-title::after {
-        width: min(90vw, 360px) !important;
-        height: 44px !important;
+    .tables-heading::after {
+        width: min(78vw, 290px) !important;
+        height: 36px !important;
+    }
+    .game-section .table-title {
+        padding-bottom: 32px !important;
+        margin-bottom: 16px !important;
+    }
+    .game-section .table-title::after {
+        width: min(62vw, 185px) !important;
+        height: 28px !important;
     }
 }
