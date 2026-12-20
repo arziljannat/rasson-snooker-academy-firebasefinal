@@ -13012,3 +13012,39 @@ and (max-width: 900px) {
     padding-left: 2px !important;
     padding-right: 2px !important;
 }
+
+
+/* FINAL SAFE OVERRIDES — button typography + JS visibility
+   Use the actual generated second-row buttons without assuming a card wrapper.
+   Keep the existing JavaScript .hidden class authoritative for every table action. */
+.second-row > button[id^="historyBtn-"],
+.second-row > button[id^="editBtn-"],
+.second-row > button[id^="deleteBtn-"],
+.second-row > button[id^="canteenBtn-"],
+.second-row > button[id^="shiftBtn-"] {
+    font-family: "MonteCarlo", cursive !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    border-radius: 10px 0 10px 0 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0 !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+}
+.second-row > button[id^="canteenBtn-"],
+.second-row > button[id^="shiftBtn-"] {
+    font-size: 11px !important;
+}
+
+/* IMPORTANT: later layout rules must never make a JS-hidden button visible. */
+.table-actions .hidden,
+.table-actions button.hidden,
+.table-actions .dual-btn-row.hidden,
+.table-actions .big-btn.hidden,
+.table-actions .small-btn.hidden {
+    display: none !important;
+}
