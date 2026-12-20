@@ -12740,7 +12740,7 @@ and (max-width: 900px) {
     left: 50% !important;
     right: auto !important;
     bottom: 0 !important;
-    width: clamp(360px, 48vw, 560px) !important;
+    width: 780px !important;
     height: 48px !important;
     transform: translateX(-50%) !important;
     background: transparent url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") center / contain no-repeat !important;
@@ -12851,7 +12851,7 @@ and (max-width: 900px) {
 
 @media (max-width: 600px) {
     .tables-heading::after {
-        width: min(94vw, 390px) !important;
+        width: min(94vw, 780px) !important;
         height: 40px !important;
     }
     .game-section > .game-section-title {
