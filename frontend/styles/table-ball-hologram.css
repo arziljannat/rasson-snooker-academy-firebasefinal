@@ -185,3 +185,9 @@
     }
     #tablesContainer .snooker-float-ball.ball-white { opacity: .9; }
 }
+
+/* TEMPORARILY HIDE THE DECORATIVE BALLS + HOLOGRAM RINGS.
+   Keep the complete animation and styling above intact for easy re-enable later. */
+#tablesContainer .snooker-ball-hologram {
+    display: none !important;
+}
