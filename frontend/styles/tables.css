@@ -12965,3 +12965,99 @@ and (max-width: 900px) {
         font-size: 9px !important;
     }
 }
+
+
+/* SNOOKER ACTION BUTTONS — REFINED PREMIUM BALL LOOK */
+.table-box .second-row {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.table-box .second-row button[id^="historyBtn-"],
+.table-box .second-row button[id^="editBtn-"],
+.table-box .second-row button[id^="deleteBtn-"],
+.table-box .second-row button[id^="canteenBtn-"],
+.table-box .second-row button[id^="shiftBtn-"] {
+    position: relative !important;
+    isolation: isolate !important;
+    width: 58px !important;
+    min-width: 58px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    flex: 0 0 58px !important;
+    aspect-ratio: 1 / 1 !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    padding: 5px 3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    text-align: center !important;
+    line-height: 1.05 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: .15px !important;
+    color: #fff9e9 !important;
+    -webkit-text-fill-color: #fff9e9 !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.95) !important;
+    border: 1px solid rgba(255,255,255,.38) !important;
+    outline: 1px solid rgba(0,0,0,.65) !important;
+    box-shadow:
+        inset 2px 3px 5px rgba(255,255,255,.48),
+        inset -5px -7px 10px rgba(0,0,0,.52),
+        0 3px 7px rgba(0,0,0,.62) !important;
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+.table-box .second-row button[id^="historyBtn-"] {
+    background: radial-gradient(ellipse at 32% 23%, #fff4bd 0%, #e8c45e 13%, #b88720 43%, #76500d 78%, #3b2605 100%) !important;
+}
+.table-box .second-row button[id^="editBtn-"] {
+    background: radial-gradient(ellipse at 32% 23%, #fff2a8 0%, #e7c82d 13%, #b28b0c 43%, #715405 78%, #382800 100%) !important;
+}
+.table-box .second-row button[id^="deleteBtn-"] {
+    background: radial-gradient(ellipse at 32% 23%, #ffc0b8 0%, #ee6259 13%, #bd2729 43%, #761016 78%, #39060b 100%) !important;
+}
+.table-box .second-row button[id^="canteenBtn-"] {
+    background: radial-gradient(ellipse at 32% 23%, #ffd0a0 0%, #f29a4a 13%, #c45d1b 43%, #78320b 78%, #3a1604 100%) !important;
+}
+.table-box .second-row button[id^="shiftBtn-"] {
+    background: radial-gradient(ellipse at 32% 23%, #caffd0 0%, #65d987 13%, #20964c 43%, #0c5b30 78%, #032b17 100%) !important;
+}
+.table-box .second-row button[id^="historyBtn-"]:hover,
+.table-box .second-row button[id^="editBtn-"]:hover,
+.table-box .second-row button[id^="deleteBtn-"]:hover,
+.table-box .second-row button[id^="canteenBtn-"]:hover,
+.table-box .second-row button[id^="shiftBtn-"]:hover {
+    transform: translateY(-2px) scale(1.06) !important;
+    filter: brightness(1.12) !important;
+    box-shadow:
+        inset 2px 3px 5px rgba(255,255,255,.55),
+        inset -5px -7px 10px rgba(0,0,0,.45),
+        0 5px 10px rgba(0,0,0,.7),
+        0 0 9px rgba(231,194,107,.28) !important;
+}
+.table-box .second-row button[id^="historyBtn-"]:active,
+.table-box .second-row button[id^="editBtn-"]:active,
+.table-box .second-row button[id^="deleteBtn-"]:active,
+.table-box .second-row button[id^="canteenBtn-"]:active,
+.table-box .second-row button[id^="shiftBtn-"]:active {
+    transform: scale(.95) !important;
+}
+@media (max-width: 600px) {
+    .table-box .second-row button[id^="historyBtn-"],
+    .table-box .second-row button[id^="editBtn-"],
+    .table-box .second-row button[id^="deleteBtn-"],
+    .table-box .second-row button[id^="canteenBtn-"],
+    .table-box .second-row button[id^="shiftBtn-"] {
+        width: 54px !important;
+        min-width: 54px !important;
+        height: 54px !important;
+        min-height: 54px !important;
+        flex-basis: 54px !important;
+        font-size: 8px !important;
+    }
+}
