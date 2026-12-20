@@ -12710,74 +12710,42 @@ and (max-width: 900px) {
 
 
 /* ============================================================
-   SNOOKER CUE UNDERLINES — TABLES / ROOMS / POOL
-   Decorative CSS only; section headings and app behavior unchanged.
+   REAL RASSON SNOOKER ACADEMY CUE UNDERLINES
+   Uses the transparent cue artwork already stored in assets/balls.
+   Decorative only; no app logic changed.
 ============================================================ */
 .game-section-title {
     position: relative !important;
     display: table !important;
     width: fit-content !important;
     max-width: 100%;
-    margin: 0 auto 30px !important;
-    padding: 0 18px 15px !important;
+    margin: 0 auto 24px !important;
+    padding: 0 18px 42px !important;
 }
 
 .game-section-title::after {
     content: "" !important;
     position: absolute !important;
     left: 50% !important;
-    bottom: 0 !important;
-    width: clamp(125px, 19vw, 205px) !important;
-    height: 7px !important;
-    transform: translateX(-50%) rotate(-1deg) !important;
-    transform-origin: center !important;
-    border-radius: 999px !important;
-    background: linear-gradient(90deg,
-        #f8f2df 0%,
-        #d9c49a 7%,
-        #8d6330 13%,
-        #f5d58b 24%,
-        #bd8739 72%,
-        #f9e4b1 92%,
-        #fff9e9 100%) !important;
-    box-shadow: 0 0 5px rgba(232,185,95,.55),
-                0 0 13px rgba(232,185,95,.28) !important;
-    clip-path: polygon(0 38%, 7% 24%, 88% 0, 100% 38%, 100% 62%, 88% 100%, 7% 76%, 0 62%) !important;
-    animation: rassonCueShimmer 3.8s ease-in-out infinite !important;
+    bottom: -2px !important;
+    width: clamp(190px, 25vw, 290px) !important;
+    height: 86px !important;
+    transform: translateX(-50%) !important;
+    background-image: url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+    filter: drop-shadow(0 2px 5px rgba(218, 169, 73, .48)) !important;
     pointer-events: none !important;
-}
-
-.tables-section .game-section-title::after {
-    box-shadow: 0 0 6px rgba(0,255,136,.55),
-                0 0 14px rgba(232,185,95,.35) !important;
-}
-
-.rooms-section .game-section-title::after {
-    background: linear-gradient(90deg,
-        #fff7dc 0%, #d6b66f 12%, #8b642d 20%,
-        #f7d98f 48%, #c18a39 84%, #fff0c4 100%) !important;
-}
-
-.pool-section .game-section-title::after {
-    background: linear-gradient(90deg,
-        #e8fcff 0%, #7bdff1 10%, #287f9b 19%,
-        #b7f6ff 48%, #258eae 84%, #e8fcff 100%) !important;
-    box-shadow: 0 0 6px rgba(32,201,232,.62),
-                0 0 14px rgba(32,201,232,.32) !important;
-}
-
-@keyframes rassonCueShimmer {
-    0%, 100% { filter: brightness(.92); }
-    50% { filter: brightness(1.28); }
 }
 
 @media (max-width: 600px) {
     .game-section-title {
-        margin-bottom: 24px !important;
-        padding-bottom: 13px !important;
+        margin-bottom: 20px !important;
+        padding-bottom: 34px !important;
     }
     .game-section-title::after {
-        width: 132px !important;
-        height: 6px !important;
+        width: 205px !important;
+        height: 68px !important;
     }
 }
