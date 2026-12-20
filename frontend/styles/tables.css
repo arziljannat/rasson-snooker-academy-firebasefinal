@@ -12865,18 +12865,37 @@ and (max-width: 900px) {
 }
 
 
-/* TABLE CARD ACTION BUTTONS — TWO-CORNER CUT + MONTE CARLO LABEL */
-@import url('https://fonts.googleapis.com/css2?family=MonteCarlo&display=swap');
 
+/* TABLE CARD ACTION BUTTONS — TWO-CORNER MONTE CARLO STYLE, TEXT KEPT INSIDE */
 .game-section .second-row button[id^="historyBtn-"],
 .game-section .second-row button[id^="editBtn-"],
 .game-section .second-row button[id^="deleteBtn-"],
 .game-section .second-row button[id^="canteenBtn-"],
 .game-section .second-row button[id^="shiftBtn-"] {
-    border-radius: 12px 0 12px 0 !important;
+    border-radius: 10px 0 10px 0 !important;
     font-family: 'MonteCarlo', cursive !important;
-    font-size: 17px !important;
-    font-weight: 700 !important;
-    letter-spacing: .25px !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,.45) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 5px 3px !important;
+    gap: 3px !important;
+}
+.game-section .second-row button[id^="canteenBtn-"],
+.game-section .second-row button[id^="shiftBtn-"] {
+    font-size: 11px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}
+.game-section .second-row button[id^="historyBtn-"]::before,
+.game-section .second-row button[id^="editBtn-"]::before,
+.game-section .second-row button[id^="deleteBtn-"]::before,
+.game-section .second-row button[id^="canteenBtn-"]::before,
+.game-section .second-row button[id^="shiftBtn-"]::before {
+    flex: 0 0 auto !important;
 }
