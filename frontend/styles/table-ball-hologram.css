@@ -1,0 +1,116 @@
+/* =========================================================
+   RASSON TABLE CARD — FLOATING SNOOKER BALL + HOLOGRAM
+   Decorative only: does not affect card controls or layout.
+========================================================= */
+#tablesContainer .table-box {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+}
+#tablesContainer .table-box > :not(.snooker-ball-hologram) {
+    position: relative;
+    z-index: 2;
+}
+#tablesContainer .snooker-ball-hologram {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 49%;
+    width: 164px;
+    height: 132px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    opacity: .78;
+}
+#tablesContainer .snooker-ball-orbit {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    animation: rassonBallHover 4.8s ease-in-out infinite;
+}
+#tablesContainer .snooker-float-ball {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    opacity: 0;
+    filter: drop-shadow(0 0 9px rgba(255,255,255,.25));
+    animation: rassonBallCycle 40s linear infinite;
+}
+#tablesContainer .ball-white  { animation-delay: 0s; }
+#tablesContainer .ball-yellow { animation-delay: -5s; }
+#tablesContainer .ball-green  { animation-delay: -10s; }
+#tablesContainer .ball-brown  { animation-delay: -15s; }
+#tablesContainer .ball-blue   { animation-delay: -20s; }
+#tablesContainer .ball-pink   { animation-delay: -25s; }
+#tablesContainer .ball-black  { animation-delay: -30s; }
+#tablesContainer .ball-red    { animation-delay: -35s; }
+
+#tablesContainer .snooker-holo-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 1px solid rgba(75,255,220,.58);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(68deg);
+    box-shadow: 0 0 9px rgba(0,255,220,.22), inset 0 0 9px rgba(0,255,220,.13);
+}
+#tablesContainer .snooker-holo-ring-outer {
+    width: 148px;
+    height: 72px;
+    animation: rassonHoloSpin 8s linear infinite;
+}
+#tablesContainer .snooker-holo-ring-inner {
+    width: 112px;
+    height: 54px;
+    border-color: rgba(150,220,255,.55);
+    box-shadow: 0 0 8px rgba(100,210,255,.2), inset 0 0 8px rgba(100,210,255,.12);
+    animation: rassonHoloSpinReverse 6s linear infinite;
+}
+#tablesContainer .snooker-holo-scan {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 104px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, transparent, rgba(120,255,238,.8), transparent);
+    box-shadow: 0 0 8px rgba(0,255,220,.55);
+    animation: rassonHoloScan 2.8s ease-in-out infinite;
+}
+@keyframes rassonBallCycle {
+    0%, 11% { opacity: .92; transform: scale(1); }
+    13%, 100% { opacity: 0; transform: scale(.82); }
+}
+@keyframes rassonBallHover {
+    0%, 100% { transform: translateY(5px) rotate(-3deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes rassonHoloSpin {
+    from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg); }
+    to   { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+}
+@keyframes rassonHoloSpinReverse {
+    from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+    to   { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg); }
+}
+@keyframes rassonHoloScan {
+    0%, 100% { opacity: .2; width: 72px; }
+    50% { opacity: .95; width: 122px; }
+}
+@media (max-width: 600px) {
+    #tablesContainer .snooker-ball-hologram {
+        transform: translate(-50%, -50%) scale(.82);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #tablesContainer .snooker-float-ball,
+    #tablesContainer .snooker-ball-orbit,
+    #tablesContainer .snooker-holo-ring,
+    #tablesContainer .snooker-holo-scan {
+        animation: none !important;
+    }
+    #tablesContainer .snooker-float-ball.ball-white { opacity: .9; }
+}
