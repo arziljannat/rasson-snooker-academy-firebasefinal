@@ -54,10 +54,10 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    border: 2px solid rgba(75,255,220,.82);
+    border: 2px solid rgba(255,205,92,.92);
     border-radius: 50%;
     transform: translate(-50%, -50%) rotateX(68deg);
-    box-shadow: 0 0 9px rgba(0,255,220,.22), inset 0 0 9px rgba(0,255,220,.13);
+    box-shadow: 0 0 8px rgba(255,190,65,.42), 0 0 20px rgba(255,177,55,.22), inset 0 0 12px rgba(255,205,92,.2);
 }
 #tablesContainer .snooker-holo-ring-outer {
     width: 246px;
@@ -67,8 +67,8 @@
 #tablesContainer .snooker-holo-ring-inner {
     width: 194px;
     height: 88px;
-    border: 2px solid rgba(150,220,255,.78);
-    box-shadow: 0 0 8px rgba(100,210,255,.2), inset 0 0 8px rgba(100,210,255,.12);
+    border: 1px solid rgba(255,231,166,.9);
+    box-shadow: 0 0 12px rgba(255,200,90,.36), inset 0 0 10px rgba(255,224,155,.22);
     animation: rassonHoloSpinReverse 6s linear infinite;
 }
 /* Extra floor ring directly beneath the floating ball */
@@ -79,11 +79,11 @@
     top: calc(50% + 65px);
     width: 140px;
     height: 30px;
-    border: 2px solid rgba(70,255,225,.9);
+    border: 2px solid rgba(255,211,112,.98);
     border-radius: 50%;
     transform: translate(-50%, -50%) rotateX(62deg);
-    background: radial-gradient(ellipse, rgba(0,255,220,.2) 0%, rgba(0,255,220,.06) 48%, transparent 72%);
-    box-shadow: 0 0 12px rgba(0,255,220,.55), inset 0 0 10px rgba(0,255,220,.28);
+    background: radial-gradient(ellipse, rgba(255,195,75,.28) 0%, rgba(255,177,55,.1) 48%, transparent 72%);
+    box-shadow: 0 0 14px rgba(255,190,65,.72), 0 0 30px rgba(255,174,45,.25), inset 0 0 12px rgba(255,220,140,.34);
     animation: rassonFloorRingPulse 2.4s ease-in-out infinite;
 }
 #tablesContainer .snooker-holo-scan {
@@ -93,8 +93,8 @@
     width: 164px;
     height: 1px;
     transform: translate(-50%, -50%);
-    background: linear-gradient(90deg, transparent, rgba(120,255,238,.8), transparent);
-    box-shadow: 0 0 8px rgba(0,255,220,.55);
+    background: linear-gradient(90deg, transparent, rgba(255,226,157,.98), rgba(255,183,60,.9), transparent);
+    box-shadow: 0 0 8px rgba(255,197,83,.8), 0 0 18px rgba(255,177,55,.35);
     animation: rassonHoloScan 2.8s ease-in-out infinite;
 }
 @keyframes rassonFloorRingPulse {
