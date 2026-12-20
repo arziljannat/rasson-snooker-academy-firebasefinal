@@ -12985,3 +12985,30 @@ and (max-width: 900px) {
         padding: 7px 6px !important;
     }
 }
+
+
+/* FIX: table cards are .table-box elements; do not depend on a
+   .game-section ancestor for their Monte Carlo action-button font. */
+.table-box .second-row > button[id^="historyBtn-"],
+.table-box .second-row > button[id^="editBtn-"],
+.table-box .second-row > button[id^="deleteBtn-"],
+.table-box .second-row > button[id^="canteenBtn-"],
+.table-box .second-row > button[id^="shiftBtn-"] {
+    font-family: "MonteCarlo", cursive !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    border-radius: 10px 0 10px 0 !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
+    line-height: 1.05 !important;
+    padding: 5px 3px !important;
+}
+.table-box .second-row > button[id^="canteenBtn-"],
+.table-box .second-row > button[id^="shiftBtn-"] {
+    font-size: 11px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}
