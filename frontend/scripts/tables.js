@@ -878,6 +878,23 @@ sortedTables.forEach(t => {
 
             <div class="table-title">${t.name}</div>
 
+            <!-- Decorative snooker ball hologram; no interaction or game logic -->
+            <div class="snooker-ball-hologram" aria-hidden="true">
+                <div class="snooker-holo-ring snooker-holo-ring-outer"></div>
+                <div class="snooker-holo-ring snooker-holo-ring-inner"></div>
+                <div class="snooker-ball-orbit">
+                    <img class="snooker-float-ball ball-white" src="../assets/balls/white.png" alt="">
+                    <img class="snooker-float-ball ball-yellow" src="../assets/balls/yellow.png" alt="">
+                    <img class="snooker-float-ball ball-green" src="../assets/balls/green.png" alt="">
+                    <img class="snooker-float-ball ball-brown" src="../assets/balls/brown.png" alt="">
+                    <img class="snooker-float-ball ball-blue" src="../assets/balls/blue.png" alt="">
+                    <img class="snooker-float-ball ball-pink" src="../assets/balls/pink.png" alt="">
+                    <img class="snooker-float-ball ball-black" src="../assets/balls/black.png" alt="">
+                    <img class="snooker-float-ball ball-red" src="../assets/balls/red.png" alt="">
+                </div>
+                <div class="snooker-holo-scan"></div>
+            </div>
+
 
 <!-- 🔥 PLAYER NAMES -->
 <div class="player-names-box">
