@@ -12711,7 +12711,7 @@ and (max-width: 900px) {
 
 /* ============================================================
    REAL RASSON SNOOKER ACADEMY CUE UNDERLINES
-   Uses the transparent cue artwork already stored in assets/balls.
+   Transparent cue only — remove inherited heading capsule styling.
    Decorative only; no app logic changed.
 ============================================================ */
 .game-section-title {
@@ -12719,33 +12719,39 @@ and (max-width: 900px) {
     display: table !important;
     width: fit-content !important;
     max-width: 100%;
-    margin: 0 auto 24px !important;
-    padding: 0 18px 42px !important;
+    margin: 0 auto 30px !important;
+    padding: 0 0 48px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    overflow: visible !important;
 }
 
 .game-section-title::after {
     content: "" !important;
     position: absolute !important;
     left: 50% !important;
-    bottom: -2px !important;
-    width: clamp(190px, 25vw, 290px) !important;
-    height: 86px !important;
+    bottom: -3px !important;
+    width: clamp(210px, 27vw, 310px) !important;
+    height: 48px !important;
     transform: translateX(-50%) !important;
     background-image: url("../assets/balls/Rasson%20Snooker%20Academy%20Cue.png") !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
-    background-size: 100% 100% !important;
+    background-size: contain !important;
     filter: drop-shadow(0 2px 5px rgba(218, 169, 73, .48)) !important;
     pointer-events: none !important;
 }
 
 @media (max-width: 600px) {
     .game-section-title {
-        margin-bottom: 20px !important;
-        padding-bottom: 34px !important;
+        margin-bottom: 24px !important;
+        padding-bottom: 40px !important;
     }
     .game-section-title::after {
-        width: 205px !important;
-        height: 68px !important;
+        width: 220px !important;
+        height: 40px !important;
     }
 }
