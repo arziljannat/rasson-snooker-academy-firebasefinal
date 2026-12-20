@@ -12863,3 +12863,105 @@ and (max-width: 900px) {
         height: 34px !important;
     }
 }
+
+
+/* ============================================================
+   SNOOKER BALL ACTION BUTTONS — TABLE CARD ONLY (PREVIEW)
+   Edit / Delete / History / Canteen / Shift Table
+   CSS-only: preserve onclick handlers and .hidden visibility.
+============================================================ */
+.table-box .second-row {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+}
+
+.table-box .second-row button[id^="historyBtn-"],
+.table-box .second-row button[id^="editBtn-"],
+.table-box .second-row button[id^="deleteBtn-"],
+.table-box .second-row button[id^="canteenBtn-"],
+.table-box .second-row button[id^="shiftBtn-"] {
+    width: 68px !important;
+    min-width: 68px !important;
+    height: 68px !important;
+    min-height: 68px !important;
+    aspect-ratio: 1 / 1 !important;
+    flex: 0 0 68px !important;
+    box-sizing: border-box !important;
+    display: inline-flex;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px !important;
+    border-radius: 50% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+    line-height: 1.05 !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: .25px !important;
+    color: #fff8df !important;
+    -webkit-text-fill-color: #fff8df !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.9) !important;
+    border: 2px solid rgba(255,255,255,.62) !important;
+    box-shadow:
+        inset -5px -7px 10px rgba(0,0,0,.48),
+        inset 3px 4px 8px rgba(255,255,255,.38),
+        0 4px 9px rgba(0,0,0,.55),
+        0 0 10px rgba(255,215,120,.18) !important;
+    transition: transform .22s ease, filter .22s ease, box-shadow .22s ease !important;
+}
+
+.table-box .second-row button[id^="historyBtn-"] {
+    background: radial-gradient(circle at 30% 24%, #fff0ad 0%, #d6a832 27%, #9a650c 68%, #4c2e04 100%) !important;
+}
+.table-box .second-row button[id^="editBtn-"] {
+    background: radial-gradient(circle at 30% 24%, #fff6a8 0%, #e4bd25 28%, #a77a08 70%, #513800 100%) !important;
+}
+.table-box .second-row button[id^="deleteBtn-"] {
+    background: radial-gradient(circle at 30% 24%, #ffb0a5 0%, #e83b32 28%, #a70d17 70%, #4a050b 100%) !important;
+}
+.table-box .second-row button[id^="canteenBtn-"] {
+    background: radial-gradient(circle at 30% 24%, #ffc58a 0%, #e87922 28%, #9d3d0c 70%, #431704 100%) !important;
+}
+.table-box .second-row button[id^="shiftBtn-"] {
+    background: radial-gradient(circle at 30% 24%, #b9ffc1 0%, #25b95b 28%, #087337 70%, #02351a 100%) !important;
+}
+
+.table-box .second-row button[id^="historyBtn-"]:hover,
+.table-box .second-row button[id^="editBtn-"]:hover,
+.table-box .second-row button[id^="deleteBtn-"]:hover,
+.table-box .second-row button[id^="canteenBtn-"]:hover,
+.table-box .second-row button[id^="shiftBtn-"]:hover {
+    transform: translateY(-3px) scale(1.07) !important;
+    filter: brightness(1.18) saturate(1.12) !important;
+    box-shadow:
+        inset -5px -7px 10px rgba(0,0,0,.38),
+        inset 3px 4px 8px rgba(255,255,255,.48),
+        0 7px 14px rgba(0,0,0,.58),
+        0 0 16px rgba(255,215,120,.35) !important;
+}
+
+.table-box .second-row button[id^="historyBtn-"]:active,
+.table-box .second-row button[id^="editBtn-"]:active,
+.table-box .second-row button[id^="deleteBtn-"]:active,
+.table-box .second-row button[id^="canteenBtn-"]:active,
+.table-box .second-row button[id^="shiftBtn-"]:active {
+    transform: scale(.94) !important;
+}
+
+@media (max-width: 600px) {
+    .table-box .second-row button[id^="historyBtn-"],
+    .table-box .second-row button[id^="editBtn-"],
+    .table-box .second-row button[id^="deleteBtn-"],
+    .table-box .second-row button[id^="canteenBtn-"],
+    .table-box .second-row button[id^="shiftBtn-"] {
+        width: 62px !important;
+        min-width: 62px !important;
+        height: 62px !important;
+        min-height: 62px !important;
+        flex-basis: 62px !important;
+        font-size: 9px !important;
+    }
+}
