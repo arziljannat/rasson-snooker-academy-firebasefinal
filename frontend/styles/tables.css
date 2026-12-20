@@ -13048,3 +13048,31 @@ and (max-width: 900px) {
 .table-actions .small-btn.hidden {
     display: none !important;
 }
+
+
+/* DEFINITIVE TABLE-CARD BUTTON FIX
+   The previous display:flex rule had higher specificity than .hidden.
+   These state selectors intentionally outrank it while leaving JS untouched. */
+#tablesContainer .table-actions .big-btn-row > button[id^="checkinBtn-"].hidden,
+#tablesContainer .table-actions .big-btn-row > button[id^="checkoutBtn-"].hidden,
+#tablesContainer .table-actions .dual-btn-row.hidden,
+#tablesContainer .table-actions .dual-btn-row > button.hidden,
+#tablesContainer .table-actions .second-row > button.hidden {
+    display: none !important;
+}
+
+/* Explicitly load the requested script font on EVERY table-card action button. */
+#tablesContainer .table-actions .big-btn-row > button[id^="checkinBtn-"],
+#tablesContainer .table-actions .big-btn-row > button[id^="checkoutBtn-"],
+#tablesContainer .table-actions .dual-btn-row > button,
+#tablesContainer .table-actions .second-row > button {
+    font-family: "MonteCarlo", cursive !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    border-radius: 10px 0 10px 0 !important;
+}
+
+/* Keep the original button icons in their own symbol font. */
+#tablesContainer .table-actions button::before {
+    flex-shrink: 0 !important;
+}
